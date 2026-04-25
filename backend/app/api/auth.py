@@ -1,4 +1,5 @@
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -45,6 +46,18 @@ async def register(
 async def login(payload: UserLogin, db: Session = Depends(get_db)):
     user = db.scalar(select(User).where(User.email == payload.email))
     if not user or not verify_password(payload.password, user.hashed_password):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="invalid credentials")
+    return TokenResponse(access_token=create_access_token(str(user.id)))
+
+
+@router.post("/token", response_model=TokenResponse, include_in_schema=False)
+async def token_swagger(
+    form: OAuth2PasswordRequestForm = Depends(),
+    db: Session = Depends(get_db),
+):
+    """OAuth2-совместимый эндпоинт для Swagger UI (принимает form-data)."""
+    user = db.scalar(select(User).where(User.email == form.username))
+    if not user or not verify_password(form.password, user.hashed_password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="invalid credentials")
     return TokenResponse(access_token=create_access_token(str(user.id)))
 

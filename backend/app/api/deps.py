@@ -8,7 +8,7 @@ from app.core.security import decode_token
 from app.database import SessionLocal
 from app.models import User
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
 
 
 def get_db() -> Generator[Session, None, None]:
