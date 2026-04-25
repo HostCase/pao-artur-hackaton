@@ -186,6 +186,14 @@ async def build_day_schedule(
         return DayScheduleOut(date=day, lessons=[], banner=DayBanner(text="Группа не указана"))
 
     lessons = lessons_for_day(db, user.etu_group, day)
+
+    if not lessons:
+        # БД пустая для этого дня — тянем из ETU API и кэшируем
+        raw = await ETUClient().fetch_day_schedule(user.etu_group, day)
+        if raw:
+            _cache_raw_lessons(db, user.etu_group, raw)
+            lessons = lessons_for_day(db, user.etu_group, day)
+
     active = [l for l in lessons if not l.is_cancelled]
     yandex = yandex or YandexClient()
 
@@ -276,3 +284,23 @@ async def _calc_leave_banner(
 
 def _building(db: Session, code: str) -> Optional[Building]:
     return db.scalar(select(Building).where(Building.code == code))
+
+
+def _cache_raw_lessons(db: Session, group: str, raw: List[RawLesson]) -> None:
+    """Сохраняет уроки из ETU API в БД (insert-or-ignore по etu_lesson_id + group)."""
+    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+
+    existing_ids = {
+        row[0] for row in db.execute(
+            select(Lesson.etu_lesson_id).where(Lesson.etu_group == group)
+        )
+    }
+    for item in raw:
+        if item.etu_lesson_id in existing_ids:
+            continue
+        db.add(_to_model(group, item, item.fingerprint()))
+
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()

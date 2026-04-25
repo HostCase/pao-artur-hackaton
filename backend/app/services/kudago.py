@@ -29,6 +29,9 @@ CAREER_KEYWORDS = (
     "стажиров",
 )
 
+# Категории для свободного времени: выставки, экскурсии, показы
+WINDOW_CATEGORIES = "exhibition,cinema,tour,performance,show,education,science"
+
 
 @dataclass
 class RawKudaGoEvent:
@@ -97,6 +100,44 @@ class KudaGoClient:
                         break
         except Exception as exc:
             logger.warning("KudaGo fetch failed: %s", exc)
+        return results
+
+    async def fetch_window_events(
+        self,
+        actual_since: datetime,
+        actual_until: datetime,
+    ) -> List[RawKudaGoEvent]:
+        """Загружает события КудаГо, которые начинаются в заданном интервале (для окна в расписании).
+
+        Возвращает только физические события с координатами места.
+        """
+        results: List[RawKudaGoEvent] = []
+        params = {
+            "location": "spb",
+            "lang": "ru",
+            "categories": WINDOW_CATEGORIES,
+            "expand": "place,tags",
+            "fields": "id,title,description,dates,place,tags,price,is_free,site_url",
+            "page_size": 50,
+            "actual_since": int(actual_since.timestamp()),
+            "actual_before": int(actual_until.timestamp()),
+        }
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                r = await client.get(f"{self.base_url}/events/", params=params)
+                r.raise_for_status()
+                for item in r.json().get("results", []):
+                    try:
+                        event = self._parse_one(item)
+                        # Only keep events with a physical location and coords
+                        place = item.get("place") or {}
+                        coords = place.get("coords") or {}
+                        if coords.get("lat") and coords.get("lon"):
+                            results.append(event)
+                    except Exception as exc:
+                        logger.debug("KudaGo window event skip: %s", exc)
+        except Exception as exc:
+            logger.warning("KudaGo fetch_window_events failed: %s", exc)
         return results
 
     @staticmethod
