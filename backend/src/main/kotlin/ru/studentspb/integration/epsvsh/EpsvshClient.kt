@@ -8,8 +8,6 @@ import org.springframework.web.reactive.function.client.bodyToMono
 /**
  * Клиент к API мероприятий ЕПНиВШ.
  * Документация: https://researchinspb.ru/api/v1/public/event/
- * Поддерживает фильтрацию: membersStatuses=student&isPublished=true
- * Пагинация: 20 записей на страницу, ~10 страниц (191 событие)
  */
 @Component
 class EpsvshClient(
@@ -20,45 +18,18 @@ class EpsvshClient(
         .defaultHeader("Accept", "application/json")
         .build()
 
-    /**
-     * Получить все мероприятия для студентов (с пагинацией).
-     */
-    fun getAllStudentEvents(): List<EpsvshEventDto> {
-        val result = mutableListOf<EpsvshEventDto>()
-        var page = 1
-        var hasMore = true
-
-        while (hasMore) {
-            val response = try {
-                client.get()
-                    .uri { uri ->
-                        uri.path("/public/event/")
-                            .queryParam("membersStatuses", "student")
-                            .queryParam("isPublished", "true")
-                            .queryParam("page", page)
-                            .build()
-                    }
-                    .retrieve()
-                    .bodyToMono<EpsvshPageDto>()
-                    .block()
-            } catch (e: Exception) {
-                null
-            }
-
-            if (response == null || response.results.isEmpty()) {
-                hasMore = false
-            } else {
-                result.addAll(response.results)
-                hasMore = response.next != null
-                page++
-            }
+    fun getEvents(page: Int = 1, pageSize: Int = 20): EpsvshPageDto {
+        return try {
+            client.get()
+                .uri("/public/event/?page={p}&page_size={s}", page, pageSize)
+                .retrieve()
+                .bodyToMono<EpsvshPageDto>()
+                .block() ?: EpsvshPageDto(0, null, null, emptyList())
+        } catch (e: Exception) {
+            EpsvshPageDto(0, null, null, emptyList())
         }
-
-        return result
     }
 }
-
-// ─── DTO для ответа ЕПНиВШ API ───────────────────────────────────────────────
 
 data class EpsvshPageDto(
     val count: Int,
@@ -73,25 +44,14 @@ data class EpsvshEventDto(
     val titleEng: String?,
     val cypher: String?,
     val organizer: String?,
-    val type: String?,
-    val eventFormat: String?,
-    val registrationPeriod: EpsvshPeriodDto?,
-    val periods: List<EpsvshPeriodDto>?,
+    val eventType: String?,
+    val format: String?,
+    val regStart: String?,
+    val regEnd: String?,
+    val startsAt: String?,
+    val endsAt: String?,
     val location: String?,
-    val locationEng: String?,
-    val coordinates: EpsvshCoordsDto?,
-    val membersStatuses: List<String>?,
-    val placesNumber: Int?,
-    val isPublished: Boolean?,
-    val status: String?
-)
-
-data class EpsvshPeriodDto(
-    val start: String?,
-    val end: String?
-)
-
-data class EpsvshCoordsDto(
     val lat: Double?,
-    val lon: Double?
+    val lon: Double?,
+    val placesNumber: Int?
 )

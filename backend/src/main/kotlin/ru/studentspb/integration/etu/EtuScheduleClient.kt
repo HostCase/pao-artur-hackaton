@@ -18,36 +18,31 @@ class EtuScheduleClient(
         .defaultHeader("Accept", "application/json")
         .build()
 
-    /**
-     * Получить расписание группы на неделю.
-     * GET /schedule/groups/{groupId}/week/{weekNum}
-     */
-    fun getGroupWeekSchedule(groupId: String, weekNum: Int): EtuWeekScheduleDto? {
+    fun getGroupSchedule(groupNumber: String): List<EtuScheduleObjectDto> {
         return try {
             client.get()
-                .uri("/schedule/groups/{groupId}/week/{weekNum}", groupId, weekNum)
+                .uri("/schedule/objects/publicated?groupNumber={g}", groupNumber)
                 .retrieve()
-                .bodyToMono<EtuWeekScheduleDto>()
-                .block()
+                .bodyToMono<List<EtuScheduleObjectDto>>()
+                .block() ?: emptyList()
         } catch (e: Exception) {
-            // Graceful degradation: API недоступен → возвращаем null, берём из кеша
-            null
+            emptyList()
         }
     }
 }
 
-// ─── DTO для ответа ЛЭТИ API ─────────────────────────────────────────────────
-// TODO: заполнить реальные поля после изучения Swagger digital.etu.ru/api/docs-public/
+// ─── DTO внешнего API ЛЭТИ (сокращённые поля) ────────────────────────────────
 
-data class EtuWeekScheduleDto(
-    val lessons: List<EtuLessonDto> = emptyList()
+data class EtuScheduleObjectDto(
+    val id: Long?,
+    val lesson: EtuLessonDto? = null,
+    val semesterSeasons: List<Any> = emptyList()
 )
 
 data class EtuLessonDto(
-    val time: String?,
-    val subject: String?,
-    val teacher: String?,
-    val room: String?,
-    val building: String?,
-    val type: String?
+    val subject: Map<String, Any>? = null,
+    val teacher: Map<String, Any>? = null,
+    val newTeacher: Map<String, Any>? = null,
+    val auditoriumReservation: Map<String, Any>? = null,
+    val newAuditoriumReservation: Map<String, Any>? = null
 )

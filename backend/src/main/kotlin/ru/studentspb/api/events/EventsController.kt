@@ -7,39 +7,26 @@ import org.springframework.web.bind.annotation.*
 import ru.studentspb.api.events.dto.*
 
 @RestController
-@RequestMapping("/api/v1/events")
+@RequestMapping("/api/v1")
 class EventsController(
     private val eventsService: EventsService
 ) {
 
-    /**
-     * GET /api/v1/events/recommended?limit=20
-     * Топ-N релевантных мероприятий для пользователя
-     */
-    @GetMapping("/recommended")
+    @GetMapping("/events/recommended")
     fun getRecommended(
         @RequestParam(defaultValue = "20") limit: Int
     ): ResponseEntity<RecommendedEventsResponse> {
-        // TODO: взять userId из JWT
-        val userId = 1L
+        val userId = 1L  // TODO: из JWT
         return ResponseEntity.ok(eventsService.getRecommended(userId, limit))
     }
 
-    /**
-     * GET /api/v1/events/{id}
-     * Полная карточка события
-     */
-    @GetMapping("/{id}")
+    @GetMapping("/events/{id}")
     fun getById(@PathVariable id: Long): ResponseEntity<EventDto> {
         val event = eventsService.getById(id) ?: return ResponseEntity.notFound().build()
         return ResponseEntity.ok(event)
     }
 
-    /**
-     * POST /api/v1/events/{id}/attend
-     * Отметить участие
-     */
-    @PostMapping("/{id}/attend")
+    @PostMapping("/events/{id}/attend")
     fun attend(
         @PathVariable id: Long,
         @RequestBody request: AttendRequest
@@ -49,10 +36,6 @@ class EventsController(
         return ResponseEntity.ok(mapOf("saved" to true))
     }
 
-    /**
-     * GET /api/v1/portfolio.pdf
-     * Портфолио студента в PDF
-     */
     @GetMapping("/portfolio.pdf")
     fun getPortfolio(): ResponseEntity<ByteArray> {
         val userId = 1L  // TODO: из JWT

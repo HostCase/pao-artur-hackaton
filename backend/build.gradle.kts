@@ -10,7 +10,12 @@ plugins {
 
 group = "ru.studentspb"
 version = "0.0.1-SNAPSHOT"
-java.sourceCompatibility = JavaVersion.VERSION_21
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
 
 repositories {
     mavenCentral()
@@ -36,10 +41,10 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.8.0")
 
-    // DB
+    // DB — production uses PostgreSQL, dev uses H2
     runtimeOnly("org.postgresql:postgresql")
+    runtimeOnly("com.h2database:h2")
     implementation("org.flywaydb:flyway-core")
-    implementation("org.flywaydb:flyway-database-postgresql")
 
     // HTTP Client
     implementation("org.springframework.boot:spring-boot-starter-webflux")
@@ -47,6 +52,9 @@ dependencies {
 
     // PDF
     implementation("com.github.librepdf:openpdf:1.3.43")
+
+    // Swagger / OpenAPI UI
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0")
 
     // Tests
     testImplementation("org.springframework.boot:spring-boot-starter-test")
@@ -59,7 +67,7 @@ dependencies {
 tasks.withType<KotlinCompile> {
     kotlinOptions {
         freeCompilerArgs += "-Xjsr305=strict"
-        jvmTarget = "21"
+        jvmTarget = "17"
     }
 }
 

@@ -15,7 +15,7 @@ data class Lesson(
     @Column(name = "week_num")
     val weekNum: Int,
 
-    val weekday: Int,           // 1=пн, 7=вс
+    val weekday: Int,
 
     @Column(name = "time_start")
     val timeStart: LocalTime,
@@ -31,5 +31,5 @@ data class Lesson(
     val buildingId: Int? = null,
 
     @Column(name = "lesson_type")
-    val lessonType: String? = null  // лекция | практика | лаб
+    val lessonType: String? = null
 )

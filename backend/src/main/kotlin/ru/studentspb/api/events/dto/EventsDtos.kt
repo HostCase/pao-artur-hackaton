@@ -13,15 +13,15 @@ data class EventDto(
     val id: Long,
     val title: String,
     val type: String?,
-    val format: String?,              // offline | online | mixed
+    val format: String?,
     val startsAt: OffsetDateTime?,
     val endsAt: OffsetDateTime?,
     val registration: RegistrationDto?,
     val organizer: String?,
     val location: EventLocationDto?,
-    val score: Double,                // релевантность (0–10)
-    val matchReasons: List<String>,   // ["Программная инженерия", "ML"]
-    val userStatus: String            // none | going | attended | skipped
+    val score: Double,
+    val matchReasons: List<String>,
+    val userStatus: String
 )
 
 data class RegistrationDto(
@@ -41,7 +41,7 @@ data class EventCoordsDto(val lat: Double, val lon: Double)
 // ─── Request: POST /api/v1/events/{id}/attend ───────────────────────────────
 
 data class AttendRequest(
-    val status: String,    // going | attended | skipped
-    val role: String?,     // participant | speaker | winner | null
+    val status: String,
+    val role: String?,
     val comment: String?
 )

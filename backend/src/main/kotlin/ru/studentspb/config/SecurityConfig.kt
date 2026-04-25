@@ -7,6 +7,8 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.http.SessionCreationPolicy
 import org.springframework.security.web.SecurityFilterChain
 
+// JWT-авторизация — TODO для продакшена.
+// Сейчас все эндпоинты открыты, чтобы frontend/Android работали без токена.
 @Configuration
 @EnableWebSecurity
 class SecurityConfig {
@@ -15,17 +17,9 @@ class SecurityConfig {
     fun filterChain(http: HttpSecurity): SecurityFilterChain {
         http
             .csrf { it.disable() }
+            .cors { }
             .sessionManagement { it.sessionCreationPolicy(SessionCreationPolicy.STATELESS) }
-            .authorizeHttpRequests {
-                it.requestMatchers(
-                    "/api/v1/auth/**",
-                    "/internal/**",
-                    "/actuator/health",
-                    "/ws/**"
-                ).permitAll()
-                it.anyRequest().authenticated()
-            }
-        // TODO: добавить JwtAuthFilter перед UsernamePasswordAuthenticationFilter
+            .authorizeHttpRequests { it.anyRequest().permitAll() }
         return http.build()
     }
 }

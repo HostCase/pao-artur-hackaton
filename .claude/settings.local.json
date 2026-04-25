@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker compose *)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 5432 | Select-Object LocalAddress, LocalPort, State, OwningProcess | ForEach-Object { $_ | Add-Member -NotePropertyName ProcessName -NotePropertyValue \\(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue\\).Name; $_ } | Format-Table -AutoSize)",
+      "Bash(docker exec *)",
+      "Bash(./gradlew compileKotlin --no-daemon)",
+      "Bash(./gradlew build *)",
+      "Bash(timeout 25 java -jar build/libs/student-spb-backend-0.0.1-SNAPSHOT.jar --spring.profiles.active=dev)",
+      "Bash(curl -s http://localhost:8080/api/v1/schedule/today)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s http://localhost:8080/api/v1/events/recommended)",
+      "Bash(curl -s http://localhost:8080/api/v1/programs/1)",
+      "Bash(curl -s http://localhost:8080/actuator/health)",
+      "Bash(curl -s http://localhost:8080/api/v1/programs/1/graph)",
+      "Bash(./gradlew bootJar --no-daemon -q)",
+      "Bash(curl -s http://localhost:8080/v3/api-docs)"
+    ]
+  }
+}

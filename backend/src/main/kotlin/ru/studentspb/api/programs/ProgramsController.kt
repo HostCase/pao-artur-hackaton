@@ -10,34 +10,18 @@ class ProgramsController(
     private val programsService: ProgramsService
 ) {
 
-    /**
-     * GET /api/v1/programs/{id}
-     * Полный учебный план
-     */
     @GetMapping("/{id}")
-    fun getProgram(@PathVariable id: Int): ResponseEntity<ProgramResponse> {
-        val program = programsService.getProgram(id) ?: return ResponseEntity.notFound().build()
-        return ResponseEntity.ok(program)
-    }
+    fun getProgram(@PathVariable id: Int): ResponseEntity<ProgramResponse> =
+        ResponseEntity.ok(programsService.getProgram(id))
 
-    /**
-     * GET /api/v1/programs/{id}/graph
-     * DAG-граф связей дисциплин
-     */
     @GetMapping("/{id}/graph")
-    fun getGraph(@PathVariable id: Int): ResponseEntity<ProgramGraphResponse> {
-        return ResponseEntity.ok(programsService.buildGraph(id))
-    }
+    fun getGraph(@PathVariable id: Int): ResponseEntity<ProgramGraphResponse> =
+        ResponseEntity.ok(programsService.buildGraph(id))
 
-    /**
-     * GET /api/v1/programs/{id}/electives?semester=5
-     * Сравнение элективов семестра
-     */
     @GetMapping("/{id}/electives")
     fun getElectives(
         @PathVariable id: Int,
-        @RequestParam semester: Int
-    ): ResponseEntity<List<DisciplineDto>> {
-        return ResponseEntity.ok(programsService.getElectives(id, semester))
-    }
+        @RequestParam(defaultValue = "5") semester: Int
+    ): ResponseEntity<List<DisciplineDto>> =
+        ResponseEntity.ok(programsService.getElectives(id, semester))
 }

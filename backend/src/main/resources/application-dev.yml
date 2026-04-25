@@ -1,0 +1,36 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Профиль "dev" — для запуска в IntelliJ IDEA без Docker.
+# Использует H2 in-memory DB и встроенный кеш. Не нужны PostgreSQL и Redis.
+#
+# Как включить в IntelliJ IDEA:
+#   Run/Debug Configurations → Spring Boot → Active profiles: dev
+# ──────────────────────────────────────────────────────────────────────────────
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:studentspb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+  cache:
+    type: simple
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+
+logging:
+  level:
+    ru.studentspb: DEBUG
+    org.springframework.web: INFO

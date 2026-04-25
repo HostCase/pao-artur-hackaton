@@ -1,11 +1,9 @@
 package ru.studentspb.api.programs.dto
 
-// ─── Response: GET /api/v1/programs/{id} ────────────────────────────────────
-
 data class ProgramResponse(
     val id: Int,
-    val code: String,             // "09.03.04"
-    val name: String,             // "Программная инженерия"
+    val code: String,
+    val name: String,
     val direction: String?,
     val durationYears: Int,
     val disciplines: List<DisciplineDto>
@@ -20,12 +18,10 @@ data class DisciplineDto(
     val hoursLect: Int,
     val hoursPract: Int,
     val hoursSelf: Int,
-    val controlForm: String?,     // "экзамен" | "зачёт" | "кр"
+    val controlForm: String?,
     val isElective: Boolean,
     val competencies: List<String>
 )
-
-// ─── Response: GET /api/v1/programs/{id}/graph ──────────────────────────────
 
 data class ProgramGraphResponse(
     val nodes: List<GraphNode>,
@@ -42,6 +38,6 @@ data class GraphNode(
 data class GraphEdge(
     val from: Int,
     val to: Int,
-    val type: String,    // "prerequisite"
-    val reason: String   // "общий корень в названии"
+    val type: String,
+    val reason: String
 )

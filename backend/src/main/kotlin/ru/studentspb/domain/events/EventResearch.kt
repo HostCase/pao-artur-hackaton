@@ -1,8 +1,6 @@
 package ru.studentspb.domain.events
 
 import jakarta.persistence.*
-import org.hibernate.annotations.JdbcTypeCode
-import org.hibernate.type.SqlTypes
 import java.time.OffsetDateTime
 
 @Entity
@@ -15,17 +13,12 @@ data class EventResearch(
     val externalId: Int,
 
     val title: String,
-
-    @Column(name = "title_eng")
-    val titleEng: String? = null,
-
-    val cypher: String? = null,
     val organizer: String? = null,
 
     @Column(name = "event_type")
     val eventType: String? = null,
 
-    val format: String? = null,  // offline | online | mixed
+    val format: String? = null,
 
     @Column(name = "reg_start")
     val regStart: OffsetDateTime? = null,
@@ -42,16 +35,6 @@ data class EventResearch(
     val lat: Double? = null,
     val lon: Double? = null,
     val location: String? = null,
-
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "members_statuses")
-    val membersStatuses: List<String> = emptyList(),
-
-    @Column(name = "places_number")
-    val placesNumber: Int? = null,
-
-    @JdbcTypeCode(SqlTypes.JSON)
-    val raw: Map<String, Any>? = null,
 
     @Column(name = "synced_at")
     val syncedAt: OffsetDateTime = OffsetDateTime.now()

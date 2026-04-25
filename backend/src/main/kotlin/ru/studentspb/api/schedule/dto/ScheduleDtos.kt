@@ -1,25 +1,25 @@
 package ru.studentspb.api.schedule.dto
 
-import java.time.OffsetDateTime
-
 // ─── Response: GET /api/v1/schedule/today ───────────────────────────────────
+// JSON сериализуется в snake_case глобально через application.yml
 
 data class TodayScheduleResponse(
-    val date: String,                     // "2026-04-25"
+    val date: String,
     val lessons: List<LessonDto>,
-    val departure: DepartureDto?          // null если уроков нет или дом не указан
+    val departure: DepartureDto?
 )
 
 data class LessonDto(
     val id: Long,
-    val timeStart: String,                // "09:00"
-    val timeEnd: String,                  // "10:30"
+    val timeStart: String,
+    val timeEnd: String,
     val subject: String,
-    val type: String?,                    // "лекция" | "практика" | "лаб"
+    val type: String?,
     val teacher: String?,
     val room: String?,
     val building: BuildingDto?,
-    val transitionFromPrev: TransitionDto? // null для первой пары
+    val isRemote: Boolean = false,
+    val transitionFromPrev: TransitionDto?
 )
 
 data class BuildingDto(
@@ -33,20 +33,20 @@ data class CoordsDto(val lat: Double, val lon: Double)
 
 data class TransitionDto(
     val durationMin: Int,
-    val mode: String,        // "walking"
-    val warning: String?     // "мало времени!"
+    val mode: String,
+    val warning: String?
 )
 
 data class DepartureDto(
-    val leaveAt: String,         // "08:12"
-    val arriveBy: String,        // "08:50"
+    val leaveAt: String,
+    val arriveBy: String,
     val durationMin: Int,
     val legs: List<RouteLegDto>
 )
 
 data class RouteLegDto(
-    val mode: String,            // "walking" | "bus" | "metro" | "tram"
-    val route: String?,          // "191", "M2" — null для пешком
+    val mode: String,
+    val route: String?,
     val from: String,
     val to: String,
     val durationMin: Int
@@ -56,13 +56,13 @@ data class RouteLegDto(
 
 data class WeekScheduleResponse(
     val weekNum: Int,
-    val days: Map<String, List<LessonDto>>  // "monday" -> [...]
+    val days: Map<String, List<LessonDto>>
 )
 
 // ─── Request: POST /api/v1/schedule/subscribe ───────────────────────────────
 
 data class SubscribeRequest(
-    val channels: List<String>,           // ["telegram", "fcm"]
+    val channels: List<String>,
     val fcmToken: String?,
     val notifyDeparture: Boolean = true,
     val notifyChanges: Boolean = true,
