@@ -3,6 +3,12 @@ import { getCareerFeed, setParticipation, refreshCareer } from '../api'
 import type { EventOut } from '../api/types'
 import Spinner from '../components/Spinner'
 
+const SOURCE_LABEL: Record<string, string> = {
+  timepad:       'Timepad',
+  kudago:        'KudaGo',
+  researchinspb: 'РИС',
+}
+
 function fmt(iso: string | null): string {
   if (!iso) return '—'
   return new Date(iso).toLocaleDateString('ru-RU', {
@@ -11,9 +17,9 @@ function fmt(iso: string | null): string {
 }
 
 const STATUS_META: Record<string, { label: string; color: string }> = {
-  going:    { label: 'Пойду',    color: 'var(--blue)' },
-  attended: { label: 'Был',      color: 'var(--green)' },
-  planning: { label: 'В планах', color: 'var(--amber)' },
+  going:    { label: 'Пойду',     color: 'var(--blue)' },
+  attended: { label: 'Был',       color: 'var(--green)' },
+  planning: { label: 'В планах',  color: 'var(--amber)' },
   skipped:  { label: 'Пропустил', color: 'var(--muted)' },
 }
 
@@ -24,6 +30,7 @@ function EventCard({ event, onStatusChange }: {
   const [expanded, setExpanded] = useState(false)
   const [saving, setSaving] = useState(false)
   const statusMeta = event.user_status ? STATUS_META[event.user_status] : null
+  const sourceLabel = event.source ? (SOURCE_LABEL[event.source] ?? event.source) : null
 
   async function handleStatus(status: string) {
     if (!event.id) return
@@ -40,6 +47,7 @@ function EventCard({ event, onStatusChange }: {
     <div className={`event-card ${event.deadline_burning ? 'burning' : ''}`}>
       <div className="event-header" onClick={() => setExpanded((v) => !v)}>
         <div className="event-badges">
+          {event.is_it_event && <span className="badge badge-it">💻 IT</span>}
           {event.is_online && <span className="badge badge-online">Онлайн</span>}
           {event.has_prize && <span className="badge badge-prize">🏆 Призы</span>}
           {event.deadline_burning && <span className="badge badge-burning">🔥 Срочно</span>}
@@ -53,14 +61,27 @@ function EventCard({ event, onStatusChange }: {
         <div className="event-meta">
           {event.location && <span>📍 {event.location}</span>}
           {event.starts_at && <span>📅 {fmt(event.starts_at)}</span>}
-          {event.source && <span className="event-source">{event.source}</span>}
+          {event.price && (
+            <span className={`event-price ${event.price === 'Бесплатно' ? 'event-price-free' : ''}`}>
+              🎟 {event.price}
+            </span>
+          )}
+          {sourceLabel && <span className="event-source">{sourceLabel}</span>}
         </div>
       </div>
 
       {expanded && (
         <div className="event-body">
+          {event.registration_deadline && (
+            <p className="event-deadline">
+              ⏰ Регистрация до: <strong>{fmt(event.registration_deadline)}</strong>
+            </p>
+          )}
           {event.description && (
-            <p className="event-desc">{event.description.slice(0, 400)}{event.description.length > 400 ? '...' : ''}</p>
+            <p className="event-desc">
+              {event.description.slice(0, 500)}
+              {event.description.length > 500 ? '...' : ''}
+            </p>
           )}
           {event.tags && (
             <div className="event-tags">
@@ -74,7 +95,6 @@ function EventCard({ event, onStatusChange }: {
               Открыть →
             </a>
           )}
-
           {event.id && (
             <div className="event-actions">
               <span className="event-actions-label">Статус:</span>
@@ -102,15 +122,20 @@ export default function CareerPage() {
   const [error, setError] = useState('')
   const [onlyUpcoming, setOnlyUpcoming] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [debugInfo, setDebugInfo] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
     setError('')
+    setDebugInfo('')
     try {
       const feed = await getCareerFeed(onlyUpcoming)
       setEvents(feed.items)
+      setDebugInfo(`Загружено: ${feed.items.length} из ${feed.total}`)
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Ошибка загрузки')
+      const msg = e instanceof Error ? e.message : String(e)
+      setError(msg)
+      console.error('[CareerPage] load error:', e)
     } finally {
       setLoading(false)
     }
@@ -120,9 +145,15 @@ export default function CareerPage() {
 
   async function handleRefresh() {
     setRefreshing(true)
+    setDebugInfo('')
     try {
       await refreshCareer()
+      setDebugInfo('Синхронизация завершена')
       await load()
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : String(e)
+      setError(`Ошибка синхронизации: ${msg}`)
+      console.error('[CareerPage] refresh error:', e)
     } finally {
       setRefreshing(false)
     }
@@ -138,8 +169,8 @@ export default function CareerPage() {
     <div className="page">
       <div className="page-header">
         <div>
-          <h2 className="page-title">Карьерные события</h2>
-          <p className="page-subtitle">{events.length} мероприятий</p>
+          <h2 className="page-title">Мероприятия</h2>
+          <p className="page-subtitle">{events.length} найдено</p>
         </div>
         <div className="page-actions">
           <label className="toggle">
@@ -151,19 +182,27 @@ export default function CareerPage() {
             <span>Только предстоящие</span>
           </label>
           <button className="btn btn-ghost" onClick={handleRefresh} disabled={refreshing}>
-            {refreshing ? '⏳' : '🔄 Обновить'}
+            {refreshing ? '⏳ Загрузка...' : '🔄 Обновить'}
           </button>
         </div>
       </div>
 
+      {debugInfo && <div className="debug-info">{debugInfo}</div>}
       {loading && <Spinner />}
-      {error && <div className="alert alert-error">{error}</div>}
+      {error && (
+        <div className="alert alert-error">
+          <strong>Ошибка:</strong> {error}
+        </div>
+      )}
 
       {!loading && !error && events.length === 0 && (
         <div className="empty-state">
           <div style={{ fontSize: 48 }}>📭</div>
           <p>Событий не найдено</p>
-          <button className="btn btn-primary" onClick={handleRefresh}>Загрузить</button>
+          <p className="empty-hint">Нажмите «Обновить» для загрузки мероприятий</p>
+          <button className="btn btn-primary" onClick={handleRefresh} disabled={refreshing}>
+            {refreshing ? '⏳' : 'Загрузить'}
+          </button>
         </div>
       )}
 

@@ -3,6 +3,7 @@ import type {
   CareerFeed,
   DayScheduleOut,
   EventOut,
+  HomeRouteOut,
   ParticipationIn,
   ParticipationOut,
   PlaceOut,
@@ -52,6 +53,9 @@ export const getScheduleDay = (date: string): Promise<DayScheduleOut> =>
 export const getScheduleWeek = (weekStart?: string): Promise<WeekScheduleOut> =>
   api.get(`/api/schedule/week${weekStart ? `?week_start=${weekStart}` : ''}`)
 
+export const getHomeRoute = (date?: string): Promise<HomeRouteOut> =>
+  api.get(`/api/schedule/home-route${date ? `?date=${date}` : ''}`)
+
 export const refreshSchedule = (): Promise<void> =>
   api.post('/api/schedule/refresh')
 
@@ -63,8 +67,14 @@ export const getWindowDay = (date: string): Promise<WindowResponse> =>
   api.get(`/api/v1/window/day?date=${date}`)
 
 // ── Career ───────────────────────────────────────────────────────────────────
-export const getCareerFeed = (onlyUpcoming = true): Promise<CareerFeed> =>
-  api.get(`/api/career/feed?only_upcoming=${onlyUpcoming}&limit=50`)
+export const getCareerFeed = (
+  onlyUpcoming = true,
+  category?: 'it' | null
+): Promise<CareerFeed> => {
+  const params = new URLSearchParams({ only_upcoming: String(onlyUpcoming), limit: '50' })
+  if (category) params.set('category', category)
+  return api.get(`/api/career/feed?${params}`)
+}
 
 export const getEventDetail = (id: number): Promise<EventOut> =>
   api.get(`/api/career/events/${id}`)

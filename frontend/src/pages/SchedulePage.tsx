@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
-import { getScheduleDay, getScheduleWeek, refreshSchedule } from '../api'
-import type { DayScheduleOut, WeekScheduleOut } from '../api/types'
+import { getScheduleDay, getScheduleWeek, getHomeRoute, refreshSchedule } from '../api'
+import type { DayScheduleOut, HomeRouteOut, WeekScheduleOut } from '../api/types'
 import Spinner from '../components/Spinner'
 
 type View = 'day' | 'week'
@@ -79,6 +79,59 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
           )
         })}
       </div>
+    </div>
+  )
+}
+
+function HomeRouteCard({ date }: { date: string }) {
+  const [route, setRoute] = useState<HomeRouteOut | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setRoute(null)
+    setError('')
+    setLoading(true)
+    getHomeRoute(date)
+      .then(setRoute)
+      .catch((e: unknown) => {
+        const msg = e instanceof Error ? e.message : String(e)
+        // Не показываем ошибку "адрес не задан" — просто скрываем блок
+        if (!msg.includes('400')) setError(msg)
+      })
+      .finally(() => setLoading(false))
+  }, [date])
+
+  if (loading) return <div className="home-route-card"><Spinner /></div>
+  if (error) return null
+  if (!route) return null
+
+  const km = route.distance_m ? (route.distance_m / 1000).toFixed(1) : null
+
+  return (
+    <div className="home-route-card">
+      <div className="home-route-header">
+        <span className="home-route-icon">🏠</span>
+        <div>
+          <div className="home-route-title">Дорога домой</div>
+          <div className="home-route-meta">от {route.from_address}</div>
+        </div>
+        {route.travel_minutes != null && (
+          <div className="home-route-time">
+            <span className="home-route-min">~{route.travel_minutes} мин</span>
+            {km && <span className="home-route-km">{km} км</span>}
+          </div>
+        )}
+      </div>
+      <a
+        href={route.maps_url}
+        target="_blank"
+        rel="noreferrer"
+        className="btn btn-ghost btn-sm"
+        style={{ marginTop: 10 }}
+      >
+        🗺 Открыть маршрут
+      </a>
     </div>
   )
 }
@@ -173,6 +226,7 @@ export default function SchedulePage() {
         <>
           <p className="date-label">{fmtDate(date)}</p>
           <DayView schedule={dayData} />
+          <HomeRouteCard date={date} />
         </>
       )}
 

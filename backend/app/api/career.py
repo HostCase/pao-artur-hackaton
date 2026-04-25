@@ -24,6 +24,10 @@ async def feed(
     current: User = Depends(get_current_user),
     limit: int = Query(50, ge=1, le=200),
     only_upcoming: bool = Query(True),
+    category: Optional[str] = Query(
+        default=None,
+        description="Категория фильтра: 'it' — только IT-мероприятия",
+    ),
     lat: Optional[float] = Query(default=None, description="Широта для гео-фильтра"),
     lon: Optional[float] = Query(default=None, description="Долгота для гео-фильтра"),
     radius_km: Optional[float] = Query(
@@ -33,6 +37,7 @@ async def feed(
     """
     Без lat/lon/radius_km — возвращает мероприятия из базы (весь СПб).
     С lat+lon+radius_km — живой запрос к KudaGo с гео-фильтром по радиусу.
+    ?category=it — только IT-мероприятия (Timepad + KudaGo с IT-ключевыми словами).
     """
     if lat is not None and lon is not None and radius_km is not None:
         raw = await KudaGoClient().fetch_events(
@@ -41,12 +46,16 @@ async def feed(
         items = [_raw_to_out(r) for r in raw][:limit]
         return CareerFeed(items=items, total=len(items))
 
-    scored = relevant_events_for_user(db, current, only_upcoming=only_upcoming, limit=limit)
+    scored = relevant_events_for_user(
+        db, current, only_upcoming=only_upcoming, limit=limit, category=category
+    )
     if not scored:
         # Lazy bootstrap: если база ещё не синхронизировалась фоновым джобом,
         # пробуем подтянуть события прямо при первом открытии ленты.
         await refresh_events(db)
-        scored = relevant_events_for_user(db, current, only_upcoming=only_upcoming, limit=limit)
+        scored = relevant_events_for_user(
+            db, current, only_upcoming=only_upcoming, limit=limit, category=category
+        )
     items = attach_user_state(db, current, [e for e, _ in scored])
     return CareerFeed(items=items, total=len(items))
 

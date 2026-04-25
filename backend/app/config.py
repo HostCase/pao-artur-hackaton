@@ -19,6 +19,8 @@ class Settings(BaseSettings):
 
     researchinspb_api_base: str = "https://researchinspb.ru/api/v1/public"
     kudago_api_base: str = "https://kudago.com/public-api/v1.4"
+    timepad_api_base: str = "https://api.timepad.ru/v1"
+    timepad_api_token: str = ""
     twogis_api_key: str = "demo"
 
     jwt_secret: str = "change-me-please"

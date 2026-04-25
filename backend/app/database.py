@@ -26,3 +26,18 @@ def init_db() -> None:
     from app.models import building, event, lesson, user  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
+    _run_migrations()
+
+
+def _run_migrations() -> None:
+    """Безопасно добавляет колонки, которых нет в существующей БД."""
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(engine)
+    with engine.connect() as conn:
+        # career_events.price
+        if "career_events" in inspector.get_table_names():
+            cols = {c["name"] for c in inspector.get_columns("career_events")}
+            if "price" not in cols:
+                conn.execute(text("ALTER TABLE career_events ADD COLUMN price VARCHAR(128)"))
+                conn.commit()

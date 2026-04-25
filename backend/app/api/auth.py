@@ -105,12 +105,17 @@ async def register_token(
 
 
 async def _resolve_home_coords(user: User) -> None:
-    from app.services.yandex import YandexClient
+    from app.services import petersburg_geo
+
+    # Сбрасываем старые координаты, чтобы не использовались при смене адреса
+    user.home_lat = None
+    user.home_lon = None
 
     if not user.home_address:
         return
-    client = YandexClient()
-    point = await client.geocode(user.home_address)
+
+    point = await petersburg_geo.geocode(user.home_address)
+
     if point:
         user.home_lat = point.lat
         user.home_lon = point.lon

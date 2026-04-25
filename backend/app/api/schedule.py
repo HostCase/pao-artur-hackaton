@@ -7,11 +7,12 @@ from app.api.deps import get_current_user, get_db
 from app.core.schedule_logic import (
     build_day_schedule,
     build_day_schedule_for_group,
+    build_home_route,
     build_week_schedule,
     refresh_group_schedule,
 )
 from app.models import User
-from app.schemas.schedule import DayScheduleOut, PublicDayScheduleOut, WeekScheduleOut
+from app.schemas.schedule import DayScheduleOut, HomeRouteOut, PublicDayScheduleOut, WeekScheduleOut
 from app.services.notifications import NotificationService
 
 router = APIRouter(prefix="/api/schedule", tags=["schedule"])
@@ -60,6 +61,24 @@ async def by_group(
     current: User = Depends(get_current_user),
 ):
     return await build_day_schedule_for_group(db, group, target or date.today())
+
+
+@router.get("/home-route", response_model=HomeRouteOut)
+async def home_route(
+    target: date | None = Query(default=None, alias="date"),
+    db: Session = Depends(get_db),
+    current: User = Depends(get_current_user),
+):
+    """Маршрут от последней пары (или главного корпуса) до домашнего адреса."""
+    if not current.home_address:
+        raise HTTPException(status_code=400, detail="Домашний адрес не задан в профиле")
+    result = await build_home_route(db, current, target or date.today())
+    if not result:
+        raise HTTPException(
+            status_code=400,
+            detail="Невозможно найти адрес. Возможно, вы указали адрес за административными границами Санкт-Петербурга или не указали улицу!",
+        )
+    return result
 
 
 @router.post("/refresh", status_code=202)

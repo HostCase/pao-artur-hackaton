@@ -4,7 +4,10 @@ import type { PlaceOut } from '../api/types'
 import Spinner from '../components/Spinner'
 import { mapsUrl } from '../utils/maps'
 
-const LETI = { lat: 59.9722, lon: 30.3223 }
+const PRESETS = [
+  { label: '🎓 ЛЭТИ (гл.)',   lat: 59.9722, lon: 30.3223 },
+  { label: '🏫 ЛЭТИ 6 корп.', lat: 59.971,  lon: 30.298  },
+]
 
 function PlaceCard({ place }: { place: PlaceOut }) {
   const url = mapsUrl(place.lat, place.lon, place.address, place.title)
@@ -31,8 +34,9 @@ function PlaceCard({ place }: { place: PlaceOut }) {
 }
 
 export default function PlacesPage() {
-  const [lat, setLat] = useState(LETI.lat)
-  const [lon, setLon] = useState(LETI.lon)
+  const [lat, setLat] = useState(PRESETS[0].lat)
+  const [lon, setLon] = useState(PRESETS[0].lon)
+  const [locationLabel, setLocationLabel] = useState(PRESETS[0].label)
   const [radius, setRadius] = useState(1.5)
   const [places, setPlaces] = useState<PlaceOut[]>([])
   const [loading, setLoading] = useState(false)
@@ -59,9 +63,16 @@ export default function PlacesPage() {
       (pos) => {
         setLat(pos.coords.latitude)
         setLon(pos.coords.longitude)
+        setLocationLabel('📌 Моя геопозиция')
       },
       () => setError('Геолокация недоступна')
     )
+  }
+
+  function applyPreset(preset: typeof PRESETS[0]) {
+    setLat(preset.lat)
+    setLon(preset.lon)
+    setLocationLabel(preset.label)
   }
 
   return (
@@ -74,46 +85,34 @@ export default function PlacesPage() {
       </div>
 
       <form onSubmit={handleSearch} className="places-form card">
-        <div className="places-coords">
-          <div className="field">
-            <label>Широта</label>
-            <input
-              type="number"
-              step="0.0001"
-              value={lat}
-              onChange={(e) => setLat(Number(e.target.value))}
-              required
-            />
-          </div>
-          <div className="field">
-            <label>Долгота</label>
-            <input
-              type="number"
-              step="0.0001"
-              value={lon}
-              onChange={(e) => setLon(Number(e.target.value))}
-              required
-            />
-          </div>
-          <div className="field">
-            <label>Радиус: {radius} км</label>
-            <input
-              type="range"
-              min={0.1}
-              max={5}
-              step={0.1}
-              value={radius}
-              onChange={(e) => setRadius(Number(e.target.value))}
-            />
-          </div>
+        <div className="places-location-row">
+          <span className="places-location-label">📍 {locationLabel}</span>
+        </div>
+        <div className="field">
+          <label>Радиус: {radius} км</label>
+          <input
+            type="range"
+            min={0.1}
+            max={5}
+            step={0.1}
+            value={radius}
+            onChange={(e) => setRadius(Number(e.target.value))}
+          />
         </div>
         <div className="places-btns">
           <button type="button" className="btn btn-ghost" onClick={useCurrentLocation}>
             📌 Моя геопозиция
           </button>
-          <button type="button" className="btn btn-ghost" onClick={() => { setLat(LETI.lat); setLon(LETI.lon) }}>
-            🎓 ЛЭТИ
-          </button>
+          {PRESETS.map((p) => (
+            <button
+              key={p.label}
+              type="button"
+              className={`btn btn-ghost ${locationLabel === p.label ? 'btn-ghost-active' : ''}`}
+              onClick={() => applyPreset(p)}
+            >
+              {p.label}
+            </button>
+          ))}
           <button type="submit" className="btn btn-primary" disabled={loading}>
             Найти
           </button>

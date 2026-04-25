@@ -5,16 +5,18 @@ import logging
 from datetime import datetime, timedelta
 from typing import List, Optional, Tuple
 
-from sqlalchemy import select
+from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
+
 from app.models import CareerEvent, EventParticipation, User
-from app.schemas.event import EventOut
+from app.schemas.event import EventOut, _detect_it
 from app.services.etu import ETUClient
 from app.services.kudago import KudaGoClient, RawKudaGoEvent
 from app.services.notifications import NotificationService, PushPayload
 from app.services.researchinspb import RawCareerEvent, ResearchInSpbClient
+from app.services.timepad import RawTimepadEvent, TimepadClient
 
 logger = logging.getLogger(__name__)
 settings = get_settings()
@@ -24,33 +26,65 @@ async def refresh_events(db: Session) -> int:
     existing = {e.external_id: e for e in db.scalars(select(CareerEvent)).all()}
     saved = 0
 
-    # --- Источник 1: researchinspb (мероприятия ЕПНиВШ / ПНВШ) ---
-    research_events = await ResearchInSpbClient().fetch_events()
-    for raw in research_events:
-        if not raw.external_id:
-            continue
-        target = existing.get(raw.external_id)
-        if target is None:
-            target = CareerEvent(external_id=raw.external_id)
-            db.add(target)
-            existing[raw.external_id] = target
-        _apply_research_raw(target, raw)
-        saved += 1
+    # --- Источник 1: researchinspb ---
+    try:
+        research_events = await ResearchInSpbClient().fetch_events()
+        logger.info("researchinspb: получено %d событий", len(research_events))
+        for raw in research_events:
+            if not raw.external_id:
+                continue
+            target = existing.get(raw.external_id)
+            if target is None:
+                target = CareerEvent(external_id=raw.external_id)
+                db.add(target)
+                existing[raw.external_id] = target
+            _apply_research_raw(target, raw)
+            saved += 1
+    except Exception:
+        logger.exception("researchinspb: ошибка при синхронизации")
 
-    # --- Источник 2: KudaGo (лекции, конференции, воркшопы в СПб) ---
-    kudago_events = await KudaGoClient().fetch_events()
-    for raw in kudago_events:
-        if not raw.external_id:
-            continue
-        target = existing.get(raw.external_id)
-        if target is None:
-            target = CareerEvent(external_id=raw.external_id)
-            db.add(target)
-            existing[raw.external_id] = target
-        _apply_kudago_raw(target, raw)
-        saved += 1
+    # --- Источник 2: KudaGo ---
+    try:
+        kudago_events = await KudaGoClient().fetch_events()
+        logger.info("kudago: получено %d событий", len(kudago_events))
+        for raw in kudago_events:
+            if not raw.external_id:
+                continue
+            target = existing.get(raw.external_id)
+            if target is None:
+                target = CareerEvent(external_id=raw.external_id)
+                db.add(target)
+                existing[raw.external_id] = target
+            _apply_kudago_raw(target, raw)
+            saved += 1
+    except Exception:
+        logger.exception("kudago: ошибка при синхронизации")
 
-    db.commit()
+    # --- Источник 3: Timepad ---
+    try:
+        timepad_events = await TimepadClient().fetch_events()
+        logger.info("timepad: получено %d событий", len(timepad_events))
+        for raw in timepad_events:
+            if not raw.external_id:
+                continue
+            target = existing.get(raw.external_id)
+            if target is None:
+                target = CareerEvent(external_id=raw.external_id)
+                db.add(target)
+                existing[raw.external_id] = target
+            _apply_timepad_raw(target, raw)
+            saved += 1
+    except Exception:
+        logger.exception("timepad: ошибка при синхронизации")
+
+    try:
+        db.commit()
+        logger.info("refresh_events: сохранено/обновлено %d событий", saved)
+    except Exception:
+        logger.exception("refresh_events: db.commit() упал")
+        db.rollback()
+        raise
+
     return saved
 
 
@@ -67,6 +101,26 @@ def _apply_research_raw(model: CareerEvent, raw: RawCareerEvent) -> None:
     model.location = raw.location
     model.direction = raw.direction
     model.tags = raw.tags
+    try:
+        model.raw_payload = json.dumps(raw.raw, ensure_ascii=False)[:8000]
+    except Exception:
+        model.raw_payload = None
+
+
+def _apply_timepad_raw(model: CareerEvent, raw: RawTimepadEvent) -> None:
+    model.source = "timepad"
+    model.title = raw.title
+    model.description = raw.description
+    model.url = raw.url
+    model.starts_at = raw.starts_at
+    model.ends_at = raw.ends_at
+    model.registration_deadline = raw.registration_deadline
+    model.is_online = raw.is_online
+    model.has_prize = False
+    model.location = raw.location
+    model.direction = "it"
+    model.tags = raw.tags
+    model.price = raw.price
     try:
         model.raw_payload = json.dumps(raw.raw, ensure_ascii=False)[:8000]
     except Exception:
@@ -104,11 +158,19 @@ async def sync_user_trajectory(db: Session, user: User) -> None:
     db.commit()
 
 
+_IT_SQL_KEYWORDS = [
+    "it", "ai", "python", "java", "хакатон", "hackathon",
+    "программир", "разработ", "технолог", "цифров", "data",
+    "devops", "backend", "frontend", "mobile", "нейросет",
+]
+
+
 def relevant_events_for_user(
     db: Session,
     user: User,
     only_upcoming: bool = True,
     limit: int = 100,
+    category: Optional[str] = None,
 ) -> List[Tuple[CareerEvent, float]]:
     stmt = select(CareerEvent)
     if only_upcoming:
@@ -116,6 +178,12 @@ def relevant_events_for_user(
         stmt = stmt.where(
             (CareerEvent.starts_at == None) | (CareerEvent.starts_at >= cutoff)  # noqa: E711
         )
+    if category == "it":
+        it_conditions = [CareerEvent.source == "timepad", CareerEvent.direction == "it"]
+        for kw in _IT_SQL_KEYWORDS:
+            it_conditions.append(CareerEvent.title.ilike(f"%{kw}%"))
+            it_conditions.append(CareerEvent.tags.ilike(f"%{kw}%"))
+        stmt = stmt.where(or_(*it_conditions))
     candidates = db.scalars(stmt).all()
 
     user_keywords = _user_keywords(user)
@@ -190,7 +258,9 @@ def attach_user_state(
                 direction=ev.direction,
                 tags=ev.tags,
                 source=ev.source,
+                price=ev.price,
                 deadline_burning=burning,
+                is_it_event=_detect_it(ev.source, ev.direction, ev.tags, ev.title),
                 user_status=part.status if part else None,
                 user_role=part.role if part else None,
             )

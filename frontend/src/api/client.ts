@@ -30,17 +30,28 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (res.status === 204) return {} as T
 
-  const data = await res.json()
+  const text = await res.text()
 
   if (!res.ok) {
-    throw new Error(
-      typeof data.detail === 'string'
-        ? data.detail
-        : JSON.stringify(data.detail) ?? `Ошибка ${res.status}`
-    )
+    let detail: string
+    try {
+      const err = JSON.parse(text)
+      detail = typeof err.detail === 'string'
+        ? err.detail
+        : JSON.stringify(err.detail)
+    } catch {
+      detail = text.slice(0, 200)
+    }
+    console.error(`[API] ${options.method ?? 'GET'} ${path} → ${res.status}:`, detail)
+    throw new Error(`[${res.status}] ${detail}`)
   }
 
-  return data as T
+  try {
+    return JSON.parse(text) as T
+  } catch {
+    console.error(`[API] Не удалось распарсить JSON от ${path}:`, text.slice(0, 200))
+    throw new Error(`Сервер вернул не-JSON ответ: ${text.slice(0, 100)}`)
+  }
 }
 
 export const api = {

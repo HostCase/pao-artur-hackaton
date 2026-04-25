@@ -100,6 +100,13 @@ export interface WindowResponse {
   windows: ScheduleWindow[]
 }
 
+export interface HomeRouteOut {
+  travel_minutes: number | null
+  distance_m: number | null
+  from_address: string
+  maps_url: string
+}
+
 // ── Career ───────────────────────────────────────────────────────────────────
 export interface EventOut {
   id: number | null
@@ -109,13 +116,16 @@ export interface EventOut {
   url: string | null
   starts_at: string | null
   ends_at: string | null
+  registration_deadline: string | null
   is_online: boolean
   has_prize: boolean
   location: string | null
   direction: string | null
   tags: string | null
   source: string | null
+  price: string | null
   deadline_burning: boolean
+  is_it_event: boolean
   user_status: string | null
   user_role: string | null
 }

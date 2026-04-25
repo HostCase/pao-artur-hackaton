@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Building, Lesson, ScheduleSnapshot, User
-from app.schemas.schedule import DayBanner, DayScheduleOut, LessonOut, PublicDayScheduleOut, PublicLessonOut, TransitionInfo, WeekScheduleOut
+from app.schemas.schedule import DayBanner, DayScheduleOut, HomeRouteOut, LessonOut, PublicDayScheduleOut, PublicLessonOut, TransitionInfo, WeekScheduleOut
 from app.services.etu import ETUClient, RawLesson
 from app.services.notifications import NotificationService, PushPayload
 from app.services.yandex import GeoPoint, YandexClient
@@ -245,6 +245,96 @@ async def _calc_transitions(
             )
         )
     return out
+
+
+_LETI_MAIN = GeoPoint(lat=59.9722, lon=30.3223)
+_LETI_MAIN_ADDRESS = "ул. Профессора Попова, 5, Санкт-Петербург"
+
+# Хардкод координат общежитий ЛЭТИ — работают без ключа Яндекса
+_KNOWN_ADDRESSES: list[tuple[str, GeoPoint]] = [
+    ("1-й муринский проспект, 1",      GeoPoint(60.0012, 30.3418)),
+    ("студенческая улица, 3",          GeoPoint(60.0014, 30.3421)),
+    ("набережная реки карповки, 34",   GeoPoint(59.9727, 30.3080)),
+    ("проспект испытателей, 10",       GeoPoint(60.0028, 30.2536)),
+    ("торжковская улица, 15",          GeoPoint(59.9962, 30.3177)),
+    ("новоизмайловский проспект, 16",  GeoPoint(59.8684, 30.3076)),
+    ("кузнецовская улица, 9",          GeoPoint(59.8698, 30.3112)),
+]
+
+
+def _lookup_known_address(address: str) -> Optional[GeoPoint]:
+    """Ищет адрес в хардкод-таблице (без ключа Яндекса)."""
+    normalized = address.lower().strip()
+    for pattern, point in _KNOWN_ADDRESSES:
+        if pattern in normalized:
+            return point
+    return None
+
+
+async def build_home_route(
+    db: Session,
+    user: User,
+    day: date,
+    yandex: Optional[YandexClient] = None,
+) -> Optional[HomeRouteOut]:
+    """Маршрут от последнего корпуса дня до домашнего адреса пользователя."""
+    if not user.home_address:
+        return None
+
+    yandex = yandex or YandexClient()
+
+    # Определяем координаты дома: профиль → хардкод → Петербург геокодер → Яндекс
+    home: Optional[GeoPoint] = None
+    if user.home_lat is not None and user.home_lon is not None:
+        home = GeoPoint(user.home_lat, user.home_lon)
+    if home is None:
+        home = _lookup_known_address(user.home_address)
+    if home is None:
+        from app.services import petersburg_geo
+        home = await petersburg_geo.geocode(user.home_address)
+
+    # Определяем откуда едем: последний корпус дня или главный ЛЭТИ
+    origin = _LETI_MAIN
+    from_address = _LETI_MAIN_ADDRESS
+    if user.etu_group:
+        try:
+            raw_lessons = await ETUClient().fetch_day_schedule(user.etu_group, day)
+            active = [l for l in raw_lessons if not l.is_cancelled]
+            if active:
+                last = active[-1]
+                if last.building_code:
+                    building = _building(db, last.building_code)
+                    if building:
+                        origin = GeoPoint(building.lat, building.lon)
+                        from_address = building.address
+        except Exception:
+            pass  # Если расписание недоступно — едем от главного корпуса
+
+    # Ссылка на карты — работает всегда (даже без координат дома)
+    if home:
+        maps_url = (
+            f"https://yandex.ru/maps/?rtext={origin.lat},{origin.lon}"
+            f"~{home.lat},{home.lon}&rtt=mt"
+        )
+    else:
+        maps_url = (
+            f"https://yandex.ru/maps/?rtext={origin.lat},{origin.lon}"
+            f"~{user.home_address}&rtt=mt"
+        )
+
+    if home is None:
+        return None
+
+    route = await yandex.route(origin, home, mode="transit")
+    travel_min = max(1, route.duration_sec // 60) if route else None
+    distance_m = route.distance_m if route else None
+
+    return HomeRouteOut(
+        travel_minutes=travel_min,
+        distance_m=distance_m,
+        from_address=from_address,
+        maps_url=maps_url,
+    )
 
 
 async def _calc_leave_banner(

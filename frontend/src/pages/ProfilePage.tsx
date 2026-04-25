@@ -1,7 +1,17 @@
 import { useState, useEffect, FormEvent } from 'react'
-import { getMe, updateMe } from '../api'
-import type { UserProfile } from '../api/types'
+import { getMe, updateMe, getHomeRoute } from '../api'
+import type { HomeRouteOut, UserProfile } from '../api/types'
 import Spinner from '../components/Spinner'
+
+const DORMS = [
+  { label: 'Общ. №1/2/3 — 1-й Муринский пр., 1',   address: '1-й Муринский проспект, 1, Санкт-Петербург' },
+  { label: 'Общ. №4 — Студенческая ул., 3',          address: 'Студенческая улица, 3, Санкт-Петербург' },
+  { label: 'Общ. №6 — наб. Карповки, 34',            address: 'набережная реки Карповки, 34, Санкт-Петербург' },
+  { label: 'Общ. №7 — пр. Испытателей, 10',          address: 'проспект Испытателей, 10, Санкт-Петербург' },
+  { label: 'Общ. №8 — Торжковская ул., 15',          address: 'Торжковская улица, 15, Санкт-Петербург' },
+  { label: 'МСГ — Новоизмайловский пр., 16',         address: 'Новоизмайловский проспект, 16, Санкт-Петербург' },
+  { label: 'Общ. АТТ — Кузнецовская ул., 9к3',       address: 'Кузнецовская улица, 9 корпус 3, Санкт-Петербург' },
+]
 
 export default function ProfilePage() {
   const [profile, setProfile] = useState<UserProfile | null>(null)
@@ -9,6 +19,8 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [homeRoute, setHomeRoute] = useState<HomeRouteOut | null>(null)
+  const [homeRouteError, setHomeRouteError] = useState('')
 
   const [form, setForm] = useState({
     full_name: '',
@@ -16,6 +28,11 @@ export default function ProfilePage() {
     home_address: '',
     leave_buffer_minutes: 10,
   })
+
+  function extractApiError(e: unknown): string {
+    const msg = e instanceof Error ? e.message : 'Ошибка загрузки маршрута'
+    return msg.replace(/^\[\d+\]\s*/, '')
+  }
 
   useEffect(() => {
     getMe()
@@ -27,6 +44,11 @@ export default function ProfilePage() {
           home_address: p.home_address ?? '',
           leave_buffer_minutes: p.leave_buffer_minutes,
         })
+        if (p.home_address) {
+          getHomeRoute()
+            .then((r) => { setHomeRoute(r); setHomeRouteError('') })
+            .catch((e) => { setHomeRoute(null); setHomeRouteError(extractApiError(e)) })
+        }
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false))
@@ -46,6 +68,13 @@ export default function ProfilePage() {
       })
       setProfile(updated)
       setSuccess('Профиль обновлён ✓')
+      setHomeRoute(null)
+      setHomeRouteError('')
+      if (form.home_address) {
+        getHomeRoute()
+          .then((r) => { setHomeRoute(r); setHomeRouteError('') })
+          .catch((e) => { setHomeRoute(null); setHomeRouteError(extractApiError(e)) })
+      }
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Ошибка сохранения')
     } finally {
@@ -103,6 +132,21 @@ export default function ProfilePage() {
             onChange={(e) => setForm((f) => ({ ...f, home_address: e.target.value }))}
             placeholder="ул. Ленина, 1, Санкт-Петербург"
           />
+          <div className="dorm-select-row">
+            <span className="dorm-select-hint">Живёте в общежитии?</span>
+            <select
+              className="dorm-select"
+              value={DORMS.find((d) => d.address === form.home_address)?.address ?? ''}
+              onChange={(e) => {
+                setForm((f) => ({ ...f, home_address: e.target.value }))
+              }}
+            >
+              <option value="">— выбрать общежитие —</option>
+              {DORMS.map((d) => (
+                <option key={d.address} value={d.address}>{d.label}</option>
+              ))}
+            </select>
+          </div>
         </div>
         <div className="field">
           <label>
@@ -128,6 +172,43 @@ export default function ProfilePage() {
           {saving ? 'Сохраняем...' : 'Сохранить'}
         </button>
       </form>
+
+      {homeRouteError && (
+        <div className="alert alert-error" style={{ marginTop: 16 }}>
+          {homeRouteError}
+        </div>
+      )}
+
+      {homeRoute && (
+        <div className="home-route-card" style={{ marginTop: 16 }}>
+          <div className="home-route-header">
+            <span className="home-route-icon">🏠</span>
+            <div>
+              <div className="home-route-title">Дорога домой от ЛЭТИ</div>
+              <div className="home-route-meta">{homeRoute.from_address}</div>
+            </div>
+            {homeRoute.travel_minutes != null && (
+              <div className="home-route-time">
+                <span className="home-route-min">~{homeRoute.travel_minutes} мин</span>
+                {homeRoute.distance_m && (
+                  <span className="home-route-km">
+                    {(homeRoute.distance_m / 1000).toFixed(1)} км
+                  </span>
+                )}
+              </div>
+            )}
+          </div>
+          <a
+            href={homeRoute.maps_url}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-ghost btn-sm"
+            style={{ marginTop: 10 }}
+          >
+            🗺 Открыть маршрут
+          </a>
+        </div>
+      )}
     </div>
   )
 }

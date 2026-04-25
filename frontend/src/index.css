@@ -365,6 +365,28 @@ input, button, select { font-family: inherit; font-size: inherit; }
 .stat-key { display: block; font-size: 11px; color: var(--text-muted); }
 .stat-sep { width: 1px; height: 1px; }
 
+/* ── Tabs ───────────────────────────────────────────────────────────────── */
+.tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 20px;
+}
+.tab {
+  padding: 8px 18px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s, border-color .15s;
+}
+.tab:hover { color: var(--text); }
+.tab-active { color: var(--accent); border-bottom-color: var(--accent); }
+
 /* ── Events ─────────────────────────────────────────────────────────────── */
 .events-list { display: flex; flex-direction: column; gap: 10px; }
 
@@ -395,6 +417,10 @@ input, button, select { font-family: inherit; font-size: inherit; }
   text-transform: uppercase;
   letter-spacing: .5px;
 }
+.event-price { font-weight: 600; color: var(--text); }
+.event-price-free { color: var(--success); }
+.event-deadline { font-size: 13px; color: var(--amber); margin-top: 10px; }
+.badge-it { background: #ede9fe; color: #5b21b6; }
 
 .event-body {
   padding: 0 18px 16px;
@@ -502,8 +528,10 @@ input, button, select { font-family: inherit; font-size: inherit; }
 
 /* ── Places ─────────────────────────────────────────────────────────────── */
 .places-form { display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px; }
-.places-coords { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .places-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.places-location-row { display: flex; align-items: center; }
+.places-location-label { font-size: 14px; font-weight: 600; color: var(--text); }
+.btn-ghost-active { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
 
 /* ── Alerts ─────────────────────────────────────────────────────────────── */
 .alert {
@@ -514,6 +542,17 @@ input, button, select { font-family: inherit; font-size: inherit; }
 }
 .alert-error { background: var(--danger-light); color: var(--danger); }
 .alert-success { background: var(--success-light); color: var(--success); }
+
+.debug-info {
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  font-family: monospace;
+}
 
 /* ── Spinner ────────────────────────────────────────────────────────────── */
 .spinner-wrap {
@@ -553,6 +592,53 @@ input, button, select { font-family: inherit; font-size: inherit; }
   color: var(--text-muted);
 }
 .toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+/* ── Home route card ────────────────────────────────────────────────────── */
+.home-route-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 16px;
+  box-shadow: var(--shadow);
+}
+.home-route-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.home-route-icon { font-size: 28px; flex-shrink: 0; }
+.home-route-title { font-weight: 600; font-size: 15px; }
+.home-route-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+.home-route-time {
+  margin-left: auto;
+  text-align: right;
+  flex-shrink: 0;
+}
+.home-route-min { display: block; font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1; }
+.home-route-km  { display: block; font-size: 12px; color: var(--text-muted); }
+
+/* ── Dorm select ────────────────────────────────────────────────────────── */
+.dorm-select-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+.dorm-select-hint { font-size: 13px; color: var(--text-muted); white-space: nowrap; }
+.dorm-select {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+.dorm-select:focus { border-color: var(--accent); outline: none; }
 
 /* ── Day view ───────────────────────────────────────────────────────────── */
 .day-view { display: flex; flex-direction: column; gap: 0; }

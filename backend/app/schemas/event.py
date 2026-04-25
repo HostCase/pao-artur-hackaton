@@ -4,6 +4,20 @@ from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
+_IT_KEYWORDS = frozenset(
+    ["it", "ai", "python", "java", "c++", "golang", "программир", "разработ",
+     "хакатон", "hackathon", "технолог", "цифров", "data", "machine learning",
+     "нейросет", "кибербезопасн", "devops", "backend", "frontend", "mobile"]
+)
+
+
+def _detect_it(source: Optional[str], direction: Optional[str], tags: Optional[str], title: str) -> bool:
+    if source == "timepad":
+        return True
+    haystack = " ".join(filter(None, [title, direction or "", tags or ""])).lower()
+    return any(kw in haystack for kw in _IT_KEYWORDS)
+
+
 class EventOut(BaseModel):
     id: Optional[int] = None
     external_id: str
@@ -19,7 +33,9 @@ class EventOut(BaseModel):
     direction: Optional[str]
     tags: Optional[str]
     source: Optional[str] = None
+    price: Optional[str] = None
     deadline_burning: bool = False
+    is_it_event: bool = False
     user_status: Optional[str] = None
     user_role: Optional[str] = None
 

@@ -28,6 +28,7 @@ class CareerEvent(Base):
     tags: Mapped[Optional[str]] = mapped_column(String(1024), nullable=True)
     direction: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     source: Mapped[Optional[str]] = mapped_column(String(64), nullable=True, index=True)
+    price: Mapped[Optional[str]] = mapped_column(String(128), nullable=True)
 
     raw_payload: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     updated_at: Mapped[datetime] = mapped_column(

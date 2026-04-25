@@ -44,6 +44,13 @@ class WeekScheduleOut(BaseModel):
     days: List[DayScheduleOut]
 
 
+class HomeRouteOut(BaseModel):
+    travel_minutes: Optional[int] = None   # None если нет координат (только ссылка)
+    distance_m: Optional[int] = None
+    from_address: str
+    maps_url: str
+
+
 class PublicLessonOut(BaseModel):
     subject: str
     kind: Optional[str]
