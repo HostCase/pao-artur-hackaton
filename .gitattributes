@@ -1,0 +1,10 @@
+# Нормализация переносов строк: LF везде (для Linux/Docker окружения)
+* text=auto eol=lf
+
+# Бинарники — не трогать
+*.png binary
+*.jpg binary
+*.pdf binary
+*.zip binary
+*.jar binary
+*.keystore binary

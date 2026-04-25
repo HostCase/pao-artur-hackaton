@@ -1,0 +1,153 @@
+# ================================================================
+# .gitignore — «Студент СПб»
+# Стек: Kotlin/Spring Boot · React/Vite · Python · Android · Docker
+# ================================================================
+
+# ─── СЕКРЕТЫ (никогда не коммитить!) ────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example        # шаблон — коммитим
+
+# ─── JVM / Kotlin / Spring Boot ─────────────────────────────────
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# Gradle
+.gradle/
+build/
+out/
+!**/src/**/build/    # исключение: папки build внутри src
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# Kotlin компилятор
+.kotlin/
+kotlin-js-store/
+
+# Spring Boot dev-tools перезапуск
+spring-devtools.properties
+
+# ─── Android ────────────────────────────────────────────────────
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/captures/
+android/.externalNativeBuild/
+android/.cxx/
+
+# Ключи подписи — СЕКРЕТЫ
+android/*.keystore
+android/keystore.properties
+android/release/
+
+# ─── Node / React / Vite ────────────────────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+.eslintcache
+.stylelintcache
+
+# pnpm / yarn / npm lock — оставляем один нужный
+# package-lock.json  ← раскомментировать если используем pnpm
+# yarn.lock          ← раскомментировать если используем npm
+
+# ─── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.Python
+
+# Тесты и типизация
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Сборка
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter (если вдруг)
+.ipynb_checkpoints/
+
+# ─── Docker ─────────────────────────────────────────────────────
+docker-compose.override.yml   # локальные переопределения
+
+# ─── Базы данных (локальные дампы) ──────────────────────────────
+*.sql.gz
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+
+# Папка с данными Postgres/Redis если монтируется локально
+postgres_data/
+redis_data/
+
+# ─── Логи ───────────────────────────────────────────────────────
+*.log
+*.log.*
+logs/
+log/
+
+# ─── Временные файлы ────────────────────────────────────────────
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# ─── OS ─────────────────────────────────────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+.fuse_hidden*
+.Trash-*
+
+# ─── Редакторы ──────────────────────────────────────────────────
+# VS Code (оставляем settings.json если нужен общий конфиг)
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Vim / Emacs
+*.vim
+Session.vim
+.netrwhist
+\#*\#
+/.emacs.desktop
+
+# ─── CI / Тесты ─────────────────────────────────────────────────
+coverage/
+.coverage
+htmlcov/
+test-results/
+*.xml           # JUnit reports

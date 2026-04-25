@@ -1,0 +1,58 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/studentspb}
+    username: ${POSTGRES_USER:studentspb}
+    password: ${POSTGRES_PASSWORD:password}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  data:
+    redis:
+      url: ${REDIS_URL:redis://localhost:6379/0}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-secret-change-in-production}
+    expiration-ms: 86400000  # 24h
+
+  etu:
+    api-base: ${ETU_API_BASE:https://digital.etu.ru/api}
+    trajectories-base: ${ETU_TRAJ_API_BASE:https://digital.etu.ru/trajectories/api}
+
+  epsvsh:
+    api-base: ${EPSVSH_API_BASE:https://researchinspb.ru/api/v1}
+
+  gtfs:
+    feed-url: ${GTFS_FEED_URL:https://transport.orgp.spb.ru/Portal/transport/internalapi/gtfs/feed.zip}
+    realtime-base: ${GTFS_RT_BASE:https://transport.orgp.spb.ru/Portal/transport/internalapi/gtfs/realtime}
+
+  geocoder:
+    base: ${GEOCODER_SPB_BASE:https://api.petersburg.ru/geocoder}
+
+  kudago:
+    # ⚠️ Нестабильный API — используется с graceful degradation
+    base: ${KUDAGO_API_BASE:https://kudago.com/public-api/v1.4}
+    enabled: ${KUDAGO_ENABLED:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    ru.studentspb: DEBUG
+    org.springframework.web: INFO

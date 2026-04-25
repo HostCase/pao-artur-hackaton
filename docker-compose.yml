@@ -1,0 +1,145 @@
+version: "3.9"
+
+services:
+
+  # ─── Инфраструктура ─────────────────────────────────────────────────────────
+
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-studentspb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      POSTGRES_DB: ${POSTGRES_DB:-studentspb}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-studentspb}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+
+  # ─── Mock-сервер (VC1) — для разработки frontend и Android ─────────────────
+
+  mock:
+    build: ./mock
+    ports:
+      - "8001:8001"
+    environment:
+      - PYTHONPATH=/app
+    profiles: ["dev"]   # docker compose --profile dev up mock
+
+  # ─── Backend (BC + BI) ──────────────────────────────────────────────────────
+
+  backend:
+    build: ./backend
+    ports:
+      - "8080:8080"
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-studentspb}
+      POSTGRES_USER: ${POSTGRES_USER:-studentspb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password}
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:-dev-secret}
+      ETU_API_BASE: ${ETU_API_BASE:-https://digital.etu.ru/api}
+      ETU_TRAJ_API_BASE: ${ETU_TRAJ_API_BASE:-https://digital.etu.ru/trajectories/api}
+      EPSVSH_API_BASE: ${EPSVSH_API_BASE:-https://researchinspb.ru/api/v1}
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis:    { condition: service_healthy }
+    profiles: ["prod"]
+
+  # ─── Frontend (FE) ──────────────────────────────────────────────────────────
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    profiles: ["prod"]
+
+  # ─── Telegram-бот (VC1) ─────────────────────────────────────────────────────
+
+  bot:
+    build: ./bot
+    environment:
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      BACKEND_URL: http://backend:8080
+    depends_on:
+      - backend
+    profiles: ["prod"]
+
+  # ─── Воркеры (VC2) ──────────────────────────────────────────────────────────
+
+  worker-schedule-sync:
+    build:
+      context: .
+      dockerfile: workers/schedule_sync/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+      ETU_API_BASE: ${ETU_API_BASE:-https://digital.etu.ru/api}
+      ACTIVE_GROUPS: ${ACTIVE_GROUPS:-0304,0305}
+    depends_on:
+      - backend
+    profiles: ["prod", "workers"]
+
+  worker-epsvsh-sync:
+    build:
+      context: .
+      dockerfile: workers/epsvsh_sync/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+      EPSVSH_API_BASE: ${EPSVSH_API_BASE:-https://researchinspb.ru/api/v1}
+    depends_on:
+      - backend
+    profiles: ["prod", "workers"]
+
+  worker-gtfs-importer:
+    build:
+      context: .
+      dockerfile: workers/gtfs_importer/Dockerfile
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-studentspb}:${POSTGRES_PASSWORD:-password}@postgres:5432/${POSTGRES_DB:-studentspb}
+      GTFS_FEED_URL: ${GTFS_FEED_URL}
+    depends_on:
+      postgres: { condition: service_healthy }
+    profiles: ["prod", "workers"]
+
+  worker-notify-departure:
+    build:
+      context: .
+      dockerfile: workers/notify_departure/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+    depends_on:
+      - backend
+    profiles: ["prod", "workers"]
+
+  worker-deadline-notify:
+    build:
+      context: .
+      dockerfile: workers/deadline_notify/Dockerfile
+    environment:
+      BACKEND_URL: http://backend:8080
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+    depends_on:
+      - backend
+    profiles: ["prod", "workers"]
+
+volumes:
+  postgres_data:
+  redis_data:
