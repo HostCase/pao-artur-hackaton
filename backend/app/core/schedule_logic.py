@@ -139,6 +139,26 @@ def _notify_changes(
         notifier.send_to_tokens(tokens, payload)
 
 
+async def get_or_refresh_group(db: Session, group: str) -> None:
+    interval = timedelta(minutes=settings.schedule_refresh_interval_min)
+    latest = db.scalar(
+        select(ScheduleSnapshot)
+        .where(ScheduleSnapshot.etu_group == group)
+        .order_by(ScheduleSnapshot.fetched_at.desc())
+    )
+    if latest is None or datetime.utcnow() - latest.fetched_at > interval:
+        await refresh_group_schedule(db, group)
+
+
+async def build_day_schedule_for_group(db: Session, group: str, day: date) -> DayScheduleOut:
+    await get_or_refresh_group(db, group)
+    lessons = lessons_for_day(db, group, day)
+    return DayScheduleOut(
+        date=day,
+        lessons=[LessonOut.model_validate(l) for l in lessons],
+    )
+
+
 def lessons_for_day(db: Session, group: str, day: date) -> List[Lesson]:
     start = datetime.combine(day, time.min)
     end = datetime.combine(day, time.max)

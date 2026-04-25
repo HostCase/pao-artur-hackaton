@@ -32,7 +32,7 @@ class YandexClient:
         self.router_key = s.yandex_router_api_key
 
     async def geocode(self, address: str) -> Optional[GeoPoint]:
-        if not address:
+        if not address or not self.geocoder_key:
             return None
         params = {
             "apikey": self.geocoder_key,
@@ -66,7 +66,7 @@ class YandexClient:
         destination: GeoPoint,
         mode: str = "driving",
     ) -> Optional[RouteInfo]:
-        if not origin or not destination:
+        if not origin or not destination or not self.router_key:
             return None
 
         params = {

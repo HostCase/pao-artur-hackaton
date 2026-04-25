@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_db
 from app.core.schedule_logic import (
     build_day_schedule,
+    build_day_schedule_for_group,
     build_week_schedule,
     refresh_group_schedule,
 )
@@ -49,6 +50,16 @@ async def week(
         today_ = date.today()
         week_start = today_ - timedelta(days=today_.weekday())
     return await build_week_schedule(db, current, week_start)
+
+
+@router.get("/by-group", response_model=DayScheduleOut)
+async def by_group(
+    group: str = Query(..., description="Номер группы ЛЭТИ, например 1234"),
+    target: date | None = Query(default=None, alias="date"),
+    db: Session = Depends(get_db),
+    current: User = Depends(get_current_user),
+):
+    return await build_day_schedule_for_group(db, group, target or date.today())
 
 
 @router.post("/refresh", status_code=202)
