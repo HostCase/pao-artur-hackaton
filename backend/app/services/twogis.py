@@ -57,7 +57,12 @@ class TwoGisClient:
                             continue
                         seen.add(item_id)
                         try:
-                            results.append(_parse(item))
+                            place = _parse(item)
+                            # 2GIS demo key ignores radius — filter by haversine distance
+                            if place.lat is not None and place.lon is not None:
+                                if _distance_m(lat, lon, place.lat, place.lon) > radius_m:
+                                    continue
+                            results.append(place)
                         except Exception as exc:
                             logger.debug("2GIS skip item: %s", exc)
                 except Exception as exc:
@@ -109,3 +114,12 @@ def _parse(item: dict) -> TwoGisPlace:
         phone=phone,
         rubrics=rubrics,
     )
+
+
+def _distance_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    from math import asin, cos, radians, sin, sqrt
+    r = 6371000.0
+    p1, p2 = radians(lat1), radians(lat2)
+    dp, dl = radians(lat2 - lat1), radians(lon2 - lon1)
+    a = sin(dp / 2) ** 2 + cos(p1) * cos(p2) * sin(dl / 2) ** 2
+    return 2 * r * asin(sqrt(a))

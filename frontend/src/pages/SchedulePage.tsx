@@ -1,0 +1,191 @@
+import { useState, useEffect, useCallback } from 'react'
+import { getScheduleDay, getScheduleWeek, refreshSchedule } from '../api'
+import type { DayScheduleOut, WeekScheduleOut } from '../api/types'
+import Spinner from '../components/Spinner'
+
+type View = 'day' | 'week'
+
+function today(): string {
+  return new Date().toISOString().slice(0, 10)
+}
+
+function fmt(iso: string): string {
+  return new Date(iso).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+}
+
+function fmtDate(iso: string): string {
+  return new Date(iso).toLocaleDateString('ru-RU', { weekday: 'long', day: 'numeric', month: 'long' })
+}
+
+function kindLabel(kind: string | null): string {
+  const map: Record<string, string> = {
+    lecture: 'Лек', lab: 'Лаб', practice: 'Пр', seminar: 'Сем',
+  }
+  return kind ? (map[kind] ?? kind) : ''
+}
+
+function DayView({ schedule }: { schedule: DayScheduleOut }) {
+  const active = schedule.lessons.filter((l) => !l.is_cancelled)
+
+  if (schedule.lessons.length === 0) {
+    return <div className="empty-state">Пар нет — можно отдыхать 🎉</div>
+  }
+
+  return (
+    <div className="day-view">
+      {schedule.banner && (
+        <div className="banner">
+          <span className="banner-icon">🏠</span>
+          <span>{schedule.banner.text}</span>
+        </div>
+      )}
+
+      <div className="lessons-list">
+        {schedule.lessons.map((lesson, i) => {
+          const trans = schedule.transitions.find(
+            (t) => t.from_building === lesson.building_code
+          )
+          return (
+            <div key={lesson.id ?? i}>
+              <div className={`lesson-card ${lesson.is_cancelled ? 'cancelled' : ''}`}>
+                <div className="lesson-time">
+                  <span className="time-start">{fmt(lesson.starts_at)}</span>
+                  <span className="time-sep">–</span>
+                  <span className="time-end">{fmt(lesson.ends_at)}</span>
+                </div>
+                <div className="lesson-body">
+                  <div className="lesson-subject">
+                    {lesson.is_cancelled && <span className="badge badge-cancelled">Отменена</span>}
+                    {lesson.subject}
+                  </div>
+                  <div className="lesson-meta">
+                    {lesson.kind && <span className="badge badge-kind">{kindLabel(lesson.kind)}</span>}
+                    {lesson.teacher && <span className="lesson-teacher">{lesson.teacher}</span>}
+                    {lesson.room && (
+                      <span className="lesson-room">
+                        {lesson.building_code && `к.${lesson.building_code} `}{lesson.room}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+              {trans && i < active.length - 1 && (
+                <div className="transition">
+                  <span>🚶 {trans.minutes} мин до {trans.to_building} корпуса</span>
+                  <span className="transition-dist">{trans.distance_m} м</span>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+export default function SchedulePage() {
+  const [view, setView] = useState<View>('day')
+  const [date, setDate] = useState(today())
+  const [dayData, setDayData] = useState<DayScheduleOut | null>(null)
+  const [weekData, setWeekData] = useState<WeekScheduleOut | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [refreshing, setRefreshing] = useState(false)
+
+  const loadDay = useCallback(async (d: string) => {
+    setLoading(true)
+    setError('')
+    try {
+      setDayData(await getScheduleDay(d))
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Ошибка загрузки')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  const loadWeek = useCallback(async (d: string) => {
+    setLoading(true)
+    setError('')
+    try {
+      // week_start = Monday of the week containing d
+      const dt = new Date(d)
+      dt.setDate(dt.getDate() - dt.getDay() + 1)
+      const ws = dt.toISOString().slice(0, 10)
+      setWeekData(await getScheduleWeek(ws))
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Ошибка загрузки')
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (view === 'day') loadDay(date)
+    else loadWeek(date)
+  }, [view, date, loadDay, loadWeek])
+
+  async function handleRefresh() {
+    setRefreshing(true)
+    try {
+      await refreshSchedule()
+      if (view === 'day') loadDay(date)
+      else loadWeek(date)
+    } finally {
+      setRefreshing(false)
+    }
+  }
+
+  return (
+    <div className="page">
+      <div className="page-header">
+        <h2 className="page-title">Расписание</h2>
+        <div className="page-actions">
+          <div className="segmented">
+            <button
+              className={view === 'day' ? 'active' : ''}
+              onClick={() => setView('day')}
+            >День</button>
+            <button
+              className={view === 'week' ? 'active' : ''}
+              onClick={() => setView('week')}
+            >Неделя</button>
+          </div>
+          <input
+            type="date"
+            className="date-input"
+            value={date}
+            onChange={(e) => setDate(e.target.value)}
+          />
+          <button className="btn btn-ghost" onClick={() => setDate(today())}>
+            Сегодня
+          </button>
+          <button className="btn btn-ghost" onClick={handleRefresh} disabled={refreshing}>
+            {refreshing ? '⏳' : '🔄'}
+          </button>
+        </div>
+      </div>
+
+      {loading && <Spinner />}
+      {error && <div className="alert alert-error">{error}</div>}
+
+      {!loading && !error && view === 'day' && dayData && (
+        <>
+          <p className="date-label">{fmtDate(date)}</p>
+          <DayView schedule={dayData} />
+        </>
+      )}
+
+      {!loading && !error && view === 'week' && weekData && (
+        <div className="week-view">
+          {weekData.days.map((day) => (
+            <div key={day.date} className="week-day">
+              <h3 className="week-day-title">{fmtDate(day.date)}</h3>
+              <DayView schedule={day} />
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}

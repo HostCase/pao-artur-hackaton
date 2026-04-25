@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from datetime import date, datetime, time, timedelta
+import asyncio
+from datetime import date, datetime, timedelta
 from typing import Iterable, List, Optional, Tuple
 
 from sqlalchemy import select
@@ -163,19 +164,6 @@ async def build_day_schedule_for_group(db: Session, group: str, day: date) -> Pu
     return PublicDayScheduleOut(date=day, lessons=items)
 
 
-def lessons_for_day(db: Session, group: str, day: date) -> List[Lesson]:
-    start = datetime.combine(day, time.min)
-    end = datetime.combine(day, time.max)
-    stmt = (
-        select(Lesson)
-        .where(Lesson.etu_group == group)
-        .where(Lesson.starts_at >= start)
-        .where(Lesson.starts_at <= end)
-        .order_by(Lesson.starts_at.asc())
-    )
-    return list(db.scalars(stmt).all())
-
-
 async def build_day_schedule(
     db: Session,
     user: User,
@@ -185,16 +173,9 @@ async def build_day_schedule(
     if not user.etu_group:
         return DayScheduleOut(date=day, lessons=[], banner=DayBanner(text="Группа не указана"))
 
-    lessons = lessons_for_day(db, user.etu_group, day)
+    raw_lessons = await ETUClient().fetch_day_schedule(user.etu_group, day)
 
-    if not lessons:
-        # БД пустая для этого дня — тянем из ETU API и кэшируем
-        raw = await ETUClient().fetch_day_schedule(user.etu_group, day)
-        if raw:
-            _cache_raw_lessons(db, user.etu_group, raw)
-            lessons = lessons_for_day(db, user.etu_group, day)
-
-    active = [l for l in lessons if not l.is_cancelled]
+    active = [l for l in raw_lessons if not l.is_cancelled]
     yandex = yandex or YandexClient()
 
     transitions = await _calc_transitions(db, active, yandex)
@@ -202,9 +183,22 @@ async def build_day_schedule(
 
     return DayScheduleOut(
         date=day,
-        lessons=[LessonOut.model_validate(l) for l in lessons],
+        lessons=[_raw_to_lesson_out(l) for l in raw_lessons],
         transitions=transitions,
         banner=banner,
+    )
+
+
+def _raw_to_lesson_out(raw: RawLesson) -> LessonOut:
+    return LessonOut(
+        subject=raw.subject,
+        kind=raw.kind,
+        teacher=raw.teacher,
+        starts_at=raw.starts_at,
+        ends_at=raw.ends_at,
+        building_code=raw.building_code,
+        room=raw.room,
+        is_cancelled=raw.is_cancelled,
     )
 
 
@@ -214,14 +208,16 @@ async def build_week_schedule(
     week_start: date,
     yandex: Optional[YandexClient] = None,
 ) -> WeekScheduleOut:
-    days: List[DayScheduleOut] = []
-    for i in range(7):
-        days.append(await build_day_schedule(db, user, week_start + timedelta(days=i), yandex))
-    return WeekScheduleOut(week_start=week_start, days=days)
+    yandex = yandex or YandexClient()
+    days = await asyncio.gather(*[
+        build_day_schedule(db, user, week_start + timedelta(days=i), yandex)
+        for i in range(7)
+    ])
+    return WeekScheduleOut(week_start=week_start, days=list(days))
 
 
 async def _calc_transitions(
-    db: Session, lessons: List[Lesson], yandex: YandexClient
+    db: Session, lessons: List[RawLesson], yandex: YandexClient
 ) -> List[TransitionInfo]:
     out: List[TransitionInfo] = []
     for prev, nxt in zip(lessons, lessons[1:]):
@@ -252,7 +248,7 @@ async def _calc_transitions(
 
 
 async def _calc_leave_banner(
-    db: Session, user: User, lessons: List[Lesson], yandex: YandexClient
+    db: Session, user: User, lessons: List[RawLesson], yandex: YandexClient
 ) -> Optional[DayBanner]:
     if not lessons:
         return None
@@ -286,21 +282,3 @@ def _building(db: Session, code: str) -> Optional[Building]:
     return db.scalar(select(Building).where(Building.code == code))
 
 
-def _cache_raw_lessons(db: Session, group: str, raw: List[RawLesson]) -> None:
-    """Сохраняет уроки из ETU API в БД (insert-or-ignore по etu_lesson_id + group)."""
-    from sqlalchemy.dialects.sqlite import insert as sqlite_insert
-
-    existing_ids = {
-        row[0] for row in db.execute(
-            select(Lesson.etu_lesson_id).where(Lesson.etu_group == group)
-        )
-    }
-    for item in raw:
-        if item.etu_lesson_id in existing_ids:
-            continue
-        db.add(_to_model(group, item, item.fingerprint()))
-
-    try:
-        db.commit()
-    except Exception:
-        db.rollback()

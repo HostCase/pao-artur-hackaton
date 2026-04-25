@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 import httpx
 
 from app.config import get_settings
+
+_publicated_cache: Dict[int, Tuple[float, list]] = {}
+_CACHE_TTL = 300  # 5 minutes
 
 logger = logging.getLogger(__name__)
 
@@ -143,6 +147,9 @@ class ETUClient:
             return None
 
     async def _fetch_publicated(self, semester_id: int) -> Optional[list]:
+        cached = _publicated_cache.get(semester_id)
+        if cached and time.monotonic() - cached[0] < _CACHE_TTL:
+            return cached[1]
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
                 r = await client.get(
@@ -150,10 +157,12 @@ class ETUClient:
                     params={"scheduleId": semester_id},
                 )
                 r.raise_for_status()
-                return r.json()
+                data = r.json()
         except Exception as exc:
             logger.warning("ETU schedule/objects/publicated failed: %s", exc)
-            return None
+            return cached[1] if cached else None
+        _publicated_cache[semester_id] = (time.monotonic(), data)
+        return data
 
     def _parse_day(
         self,

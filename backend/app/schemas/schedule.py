@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 
 class LessonOut(BaseModel):
-    id: int
+    id: Optional[int] = None
     subject: str
     kind: Optional[str]
     teacher: Optional[str]
