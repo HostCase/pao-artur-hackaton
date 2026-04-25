@@ -1,0 +1,44 @@
+from datetime import date, datetime
+from typing import List, Optional
+
+from pydantic import BaseModel
+
+
+class LessonOut(BaseModel):
+    id: int
+    subject: str
+    kind: Optional[str]
+    teacher: Optional[str]
+    starts_at: datetime
+    ends_at: datetime
+    building_code: Optional[str]
+    room: Optional[str]
+    is_cancelled: bool
+
+    class Config:
+        from_attributes = True
+
+
+class TransitionInfo(BaseModel):
+    from_building: str
+    to_building: str
+    minutes: int
+    distance_m: int
+
+
+class DayBanner(BaseModel):
+    leave_at: Optional[datetime] = None
+    travel_minutes: Optional[int] = None
+    text: str
+
+
+class DayScheduleOut(BaseModel):
+    date: date
+    lessons: List[LessonOut]
+    transitions: List[TransitionInfo] = []
+    banner: Optional[DayBanner] = None
+
+
+class WeekScheduleOut(BaseModel):
+    week_start: date
+    days: List[DayScheduleOut]
