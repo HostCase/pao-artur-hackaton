@@ -22,6 +22,11 @@ async def feed(
     only_upcoming: bool = Query(True),
 ):
     scored = relevant_events_for_user(db, current, only_upcoming=only_upcoming, limit=limit)
+    if not scored:
+        # Lazy bootstrap: если база ещё не синхронизировалась фоновым джобом,
+        # пробуем подтянуть события прямо при первом открытии ленты.
+        await refresh_events(db)
+        scored = relevant_events_for_user(db, current, only_upcoming=only_upcoming, limit=limit)
     items = attach_user_state(db, current, [e for e, _ in scored])
     return CareerFeed(items=items, total=len(items))
 

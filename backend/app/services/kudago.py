@@ -11,8 +11,23 @@ from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-# Категории KudaGo, релевантные для карьерного трекера студента
-CAREER_CATEGORIES = "education,business-events,science,tech"
+# KudaGo categories-slugs периодически меняются и могут ломать запрос 400.
+# Поэтому получаем актуальные события по СПб и фильтруем релевантные локально.
+CAREER_KEYWORDS = (
+    "лекц",
+    "конференц",
+    "воркшоп",
+    "мастер-класс",
+    "хакатон",
+    "карьер",
+    "бизнес",
+    "наук",
+    "тех",
+    "образован",
+    "it",
+    "ai",
+    "стажиров",
+)
 
 
 @dataclass
@@ -43,7 +58,6 @@ class KudaGoClient:
         params = {
             "location": "spb",
             "lang": "ru",
-            "categories": CAREER_CATEGORIES,
             "expand": "place,tags",
             "fields": "id,title,description,dates,place,tags,price,is_free,site_url",
             "page_size": 100,
@@ -61,7 +75,9 @@ class KudaGoClient:
                         break
                     for item in items:
                         try:
-                            results.append(self._parse_one(item))
+                            parsed = self._parse_one(item)
+                            if _is_career_relevant(parsed):
+                                results.append(parsed)
                         except Exception as exc:
                             logger.debug("KudaGo skip malformed event: %s", exc)
                     if not payload.get("next"):
@@ -120,3 +136,10 @@ def _strip_html(text: str) -> str:
     """Убирает HTML-теги из описания KudaGo."""
     import re
     return re.sub(r"<[^>]+>", "", text).strip()
+
+
+def _is_career_relevant(event: RawKudaGoEvent) -> bool:
+    haystack = " ".join(
+        filter(None, [event.title, event.description or "", event.tags or "", event.location or ""])
+    ).lower()
+    return any(keyword in haystack for keyword in CAREER_KEYWORDS)
