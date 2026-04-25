@@ -2,13 +2,19 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 import httpx
 
 from app.config import get_settings
 
 logger = logging.getLogger(__name__)
+
+# In-memory route cache: (lat1, lon1, lat2, lon2, mode) → RouteInfo
+# Координаты округляются до 4 знаков (~11 м) — достаточно для маршрутов по городу.
+_route_cache: Dict[Tuple, "RouteInfo"] = {}
+
+_PLACEHOLDER_KEYS = {"", "replace-me", "your-key-here"}
 
 
 @dataclass
@@ -31,8 +37,14 @@ class YandexClient:
         self.geocoder_key = s.yandex_geocoder_api_key
         self.router_key = s.yandex_router_api_key
 
+    def _router_key_valid(self) -> bool:
+        return self.router_key not in _PLACEHOLDER_KEYS
+
+    def _geocoder_key_valid(self) -> bool:
+        return bool(self.geocoder_key) and self.geocoder_key not in _PLACEHOLDER_KEYS
+
     async def geocode(self, address: str) -> Optional[GeoPoint]:
-        if not address or not self.geocoder_key:
+        if not address or not self._geocoder_key_valid():
             return None
         params = {
             "apikey": self.geocoder_key,
@@ -66,8 +78,22 @@ class YandexClient:
         destination: GeoPoint,
         mode: str = "driving",
     ) -> Optional[RouteInfo]:
-        if not origin or not destination or not self.router_key:
+        if not origin or not destination:
             return None
+
+        cache_key = (
+            round(origin.lat, 4), round(origin.lon, 4),
+            round(destination.lat, 4), round(destination.lon, 4),
+            mode,
+        )
+        if cache_key in _route_cache:
+            return _route_cache[cache_key]
+
+        # Если ключ не задан — сразу Haversine, без HTTP
+        if not self._router_key_valid():
+            result = self._fallback_route(origin, destination, mode)
+            _route_cache[cache_key] = result
+            return result
 
         params = {
             "apikey": self.router_key,
@@ -81,16 +107,21 @@ class YandexClient:
                 data = r.json()
         except Exception as exc:
             logger.warning("yandex route failed: %s, falling back to haversine estimate", exc)
-            return self._fallback_route(origin, destination, mode)
+            result = self._fallback_route(origin, destination, mode)
+            _route_cache[cache_key] = result
+            return result
 
         try:
             route = data["route"]
-            return RouteInfo(
+            result = RouteInfo(
                 duration_sec=int(route["duration"]),
                 distance_m=int(route["distance"]),
             )
         except (KeyError, TypeError):
-            return self._fallback_route(origin, destination, mode)
+            result = self._fallback_route(origin, destination, mode)
+
+        _route_cache[cache_key] = result
+        return result
 
     @staticmethod
     def _fallback_route(o: GeoPoint, d: GeoPoint, mode: str) -> RouteInfo:

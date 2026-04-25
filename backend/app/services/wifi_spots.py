@@ -48,7 +48,9 @@ async def fetch_wifi_spots() -> List[WifiSpot]:
 
 
 async def _fetch_from_api() -> List[WifiSpot]:
-    async with httpx.AsyncClient(timeout=15.0) as client:
+    # verify=False — api.petersburg.ru использует сертификат от российского CA,
+    # который не входит в стандартный набор доверенных корневых сертификатов.
+    async with httpx.AsyncClient(timeout=15.0, verify=False) as client:
         r = await client.get(_API_URL, params={"limit": 300, "offset": 0})
         r.raise_for_status()
         data = r.json()

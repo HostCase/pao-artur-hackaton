@@ -5,8 +5,6 @@ import re
 from dataclasses import dataclass
 from typing import List, Optional
 
-import httpx
-
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
@@ -86,77 +84,9 @@ _FALLBACK: List[LibraryInfo] = [
 
 
 async def fetch_libraries() -> List[LibraryInfo]:
-    """Пытается спарсить spblib.ru; при любой ошибке возвращает _FALLBACK."""
-    try:
-        return await _scrape_spblib()
-    except Exception as exc:
-        logger.warning("spblib scrape failed (%s) — using static fallback", exc)
-        return list(_FALLBACK)
+    """Возвращает список библиотек.
 
-
-async def _scrape_spblib() -> List[LibraryInfo]:
-    try:
-        from bs4 import BeautifulSoup
-    except ImportError as e:
-        raise RuntimeError("beautifulsoup4 not installed") from e
-
-    candidates_urls = [
-        "https://spblib.ru/about/branches",
-        "https://spblib.ru/about/filials",
-        "https://spblib.ru/about",
-    ]
-
-    html: Optional[str] = None
-    async with httpx.AsyncClient(timeout=15.0, follow_redirects=True) as client:
-        for url in candidates_urls:
-            try:
-                r = await client.get(url, headers={"Accept-Language": "ru,ru-RU;q=0.9"})
-                r.raise_for_status()
-                html = r.text
-                break
-            except Exception:
-                continue
-
-    if not html:
-        raise RuntimeError("All spblib.ru URLs failed")
-
-    soup = BeautifulSoup(html, "html.parser")
-    results: List[LibraryInfo] = []
-
-    # Try several generic card selectors — actual markup varies by site version
-    selectors = [
-        ".branch-card", ".library-item", "article.branch",
-        ".filial", ".library-card", "[class*='branch']",
-    ]
-    cards = []
-    for sel in selectors:
-        cards = soup.select(sel)
-        if cards:
-            break
-
-    for idx, card in enumerate(cards, start=1):
-        title_el = card.select_one("h2, h3, .title, .name, [class*='title'], [class*='name']")
-        addr_el  = card.select_one(".address, [class*='addr'], [itemprop='streetAddress']")
-        hours_el = card.select_one(".hours, .schedule, [class*='work'], [class*='hour'], [class*='sched']")
-
-        title    = title_el.get_text(" ", strip=True) if title_el else f"Библиотека {idx}"
-        address  = addr_el.get_text(" ",  strip=True) if addr_el  else ""
-        hrs_raw  = hours_el.get_text(" ", strip=True) if hours_el else None
-
-        if not address:
-            continue
-
-        results.append(LibraryInfo(
-            id=idx,
-            title=title,
-            address=address,
-            lat=0.0,
-            lon=0.0,
-            open_until=parse_open_until(hrs_raw) if hrs_raw else None,
-            working_hours_raw=hrs_raw,
-        ))
-
-    if not results:
-        raise ValueError("No library cards found — selectors need update")
-
-    return results
+    spblib.ru рендерит карточки через JavaScript — статический скрапинг недоступен.
+    Используем выверенный статический список библиотек рядом с ЛЭТИ.
+    """
+    return list(_FALLBACK)
