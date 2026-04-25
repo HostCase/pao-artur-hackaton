@@ -35,15 +35,59 @@ backend/
 
 ## Запуск
 
+### Требования
+
+- Python 3.10+
+
+### Шаги
+
+**1. Перейди в папку бэкенда:**
 ```bash
 cd backend
-python -m venv .venv && source .venv/bin/activate
+```
+
+**2. Создай и активируй виртуальное окружение:**
+
+```bash
+# Создать
+python -m venv .venv
+
+# Активировать — macOS/Linux:
+source .venv/bin/activate
+
+# Активировать — Windows (cmd/PowerShell):
+.venv\Scripts\activate
+```
+
+**3. Установи зависимости:**
+```bash
 pip install -r requirements.txt
-cp .env.example .env  # подставь свои API-ключи Яндекса
+```
+
+**4. Создай файл `.env`:**
+
+```bash
+# macOS/Linux:
+cp .env.example .env
+
+# Windows:
+copy .env.example .env
+```
+
+Открой `.env` и при необходимости подставь свои API-ключи Яндекса (`YANDEX_GEOCODER_API_KEY`, `YANDEX_ROUTER_API_KEY`). Без ключей сервер всё равно запустится — маршруты будут считаться приближённо.
+
+**5. Запусти сервер:**
+```bash
 python run.py
 ```
 
-OpenAPI/Swagger: `http://localhost:8000/docs`.
+После успешного запуска в консоли появится:
+```
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+```
+
+Swagger UI с документацией всех эндпоинтов: **http://localhost:8000/docs**
 
 ## Эндпоинты
 
