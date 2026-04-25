@@ -1,5 +1,5 @@
 from aiogram import Router
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
 from bot.api.client import get_today_schedule
 
@@ -7,9 +7,13 @@ router = Router()
 
 
 @router.message(Command("today"))
-async def cmd_today(message: Message):
-    # TODO: брать группу из БД по telegram_id
-    group = "0304"
+async def cmd_today(message: Message, command: CommandObject):
+    group = command.args.strip() if command.args else None
+
+    if not group:
+        # TODO: брать группу из БД по telegram_id
+        await message.answer("Укажи номер группы: /today 3372")
+        return
 
     try:
         data = await get_today_schedule(group)
@@ -20,7 +24,7 @@ async def cmd_today(message: Message):
     lessons = data.get("lessons", [])
 
     if not lessons:
-        await message.answer("🎉 Сегодня пар нет!")
+        await message.answer("🎉 Сегодня очных пар нет!")
         return
 
     lines: list[str] = []
@@ -34,6 +38,7 @@ async def cmd_today(message: Message):
 
     for lesson in lessons:
         building = lesson.get("building") or {}
+        is_remote = lesson.get("is_remote", False)
 
         line = (
             f"⏰ *{lesson['time_start']}–{lesson['time_end']}*\n"
@@ -41,7 +46,10 @@ async def cmd_today(message: Message):
         )
         if lesson.get("type"):
             line += f" ({lesson['type']})"
-        line += f"\n   📍 {building.get('name', '?')} · ауд. {lesson.get('room', '?')}"
+        if is_remote:
+            line += "\n   🌐 Дистанционно"
+        else:
+            line += f"\n   📍 {building.get('name', '?')} · ауд. {lesson.get('room', '?')}"
         if lesson.get("teacher"):
             line += f"\n   👤 {lesson['teacher']}"
 

@@ -1,0 +1,3883 @@
+{
+  "3372": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533731,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533732,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533733,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533734,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533735,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533736,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533737,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533465,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533466,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533467,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533468,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533469,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533470,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533471,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18533679,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532840,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532852,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Лек",
+          "teacher": "Мустафин Н.Г.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532288,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532943,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Пр",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532893,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1212",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532885,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531951,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531952,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531953,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531954,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532902,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Теория принятия решений",
+          "type": "Пр",
+          "teacher": "Пономарев А.В.",
+          "room": "1212",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [
+        {
+          "id": 18532933,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Лек",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533738,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533739,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533740,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533742,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533744,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533745,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533746,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533472,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533473,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533474,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533475,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533476,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533477,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533478,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  },
+  "3373": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533747,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533748,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533749,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533750,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533751,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533752,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533753,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533479,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533480,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533481,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533482,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533483,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533484,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533485,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18533697,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532842,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532854,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Лек",
+          "teacher": "Мустафин Н.Г.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532290,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532945,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Пр",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532887,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1213",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532904,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Пр",
+          "teacher": "Пономарев А.В.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531955,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531956,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531957,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531958,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532899,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [
+        {
+          "id": 18532935,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Лек",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532141,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Численное моделирование",
+          "type": "Лек",
+          "teacher": "Васильев В.А.",
+          "room": "3313",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532142,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Инженерная инфраструктура корпоративных сетей",
+          "type": "Лек",
+          "teacher": "Нисковский А.В.",
+          "room": "2132",
+          "building": {
+            "id": 2,
+            "name": "2 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 2",
+            "coords": {
+              "lat": 59.9723,
+              "lon": 30.3168
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532153,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Численное моделирование",
+          "type": "Пр",
+          "teacher": "Васильев В.А.",
+          "room": "3313",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532154,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Инженерная инфраструктура корпоративных сетей",
+          "type": "Пр",
+          "teacher": "Нисковский А.В.",
+          "room": "2132",
+          "building": {
+            "id": 2,
+            "name": "2 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 2",
+            "coords": {
+              "lat": 59.9723,
+              "lon": 30.3168
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533754,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533756,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533757,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533758,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533759,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533760,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533761,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533486,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533487,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533488,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533489,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533490,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533491,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533492,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  },
+  "3374": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533762,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533763,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533764,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533765,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533766,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533767,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533768,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533493,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533494,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533495,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533496,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533497,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533498,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533499,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18532925,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Социология",
+          "type": "Пр",
+          "teacher": "Дерюгин П.П.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533715,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532844,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532856,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Лек",
+          "teacher": "Мустафин Н.Г.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532292,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532947,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Большие данные",
+          "type": "Пр",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531854,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531900,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531901,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531902,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532906,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Теория принятия решений",
+          "type": "Пр",
+          "teacher": "Пономарев А.В.",
+          "room": "1212",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532891,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532897,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [
+        {
+          "id": 18532937,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Лек",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532962,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Инженерная инфраструктура корпоративных сетей",
+          "type": "Лек",
+          "teacher": "Нисковский А.В.",
+          "room": "2132",
+          "building": {
+            "id": 2,
+            "name": "2 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 2",
+            "coords": {
+              "lat": 59.9723,
+              "lon": 30.3168
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532972,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Инженерная инфраструктура корпоративных сетей",
+          "type": "Пр",
+          "teacher": "Нисковский А.В.",
+          "room": "2132",
+          "building": {
+            "id": 2,
+            "name": "2 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 2",
+            "coords": {
+              "lat": 59.9723,
+              "lon": 30.3168
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533769,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533770,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533771,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533772,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533773,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533774,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533775,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533500,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533501,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533502,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533503,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533504,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533505,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533506,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  },
+  "3375": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533776,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533777,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533778,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533779,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533780,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533781,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533782,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533507,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533508,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533509,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533510,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533511,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533512,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533513,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18532926,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Социология",
+          "type": "Пр",
+          "teacher": "Дерюгин П.П.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533718,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532846,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532858,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Лек",
+          "teacher": "Мустафин Н.Г.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532294,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532910,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532918,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Теория принятия решений",
+          "type": "Пр",
+          "teacher": "Пономарев А.В.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532949,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Большие данные",
+          "type": "Пр",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531903,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531904,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531905,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531906,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532895,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [
+        {
+          "id": 18532939,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Лек",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533783,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533785,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533786,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533787,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533788,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533789,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533790,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533331,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533332,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533333,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533334,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533335,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533336,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533337,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  },
+  "3376": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533791,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533792,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533793,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533795,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533796,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533797,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533798,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533338,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533339,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533340,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533341,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533342,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533343,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533344,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18533728,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532848,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532860,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Теория принятия решений",
+          "type": "Лек",
+          "teacher": "Мустафин Н.Г.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532296,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532920,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1212",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532908,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Теория принятия решений",
+          "type": "Пр",
+          "teacher": "Пономарев А.В.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531907,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531908,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531909,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531910,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532889,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1215",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [
+        {
+          "id": 18532941,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Большие данные",
+          "type": "Лек",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532951,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Большие данные",
+          "type": "Пр",
+          "teacher": "Холод И.И.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533799,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533800,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533801,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533802,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533804,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533805,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533806,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533345,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533346,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533347,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533348,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533349,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533350,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533351,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  },
+  "3395": {
+    "2026-04-25": {
+      "date": "2026-04-25",
+      "lessons": [
+        {
+          "id": 18533807,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533808,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533809,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533811,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533812,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533813,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533814,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533352,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533353,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533354,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533355,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533356,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533357,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533358,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-26": {
+      "date": "2026-04-26",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-04-27": {
+      "date": "2026-04-27",
+      "lessons": [
+        {
+          "id": 18533743,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Лек",
+          "teacher": "Падерно П.И.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532850,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Лек",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1246",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-28": {
+      "date": "2026-04-28",
+      "lessons": [
+        {
+          "id": 18532299,
+          "time_start": "8:00",
+          "time_end": "15:00",
+          "subject": "Военно-морская подготовка",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-29": {
+      "date": "2026-04-29",
+      "lessons": [
+        {
+          "id": 18532900,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532914,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Методы и средства проектирования информационных систем",
+          "type": "Пр",
+          "teacher": "Дубенецкий В.А.",
+          "room": "1214",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532916,
+          "time_start": "11:40",
+          "time_end": "13:10",
+          "subject": "Качество информационных систем и технологий",
+          "type": "Пр",
+          "teacher": "Падерно П.И.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532924,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы компьютерного дизайна",
+          "type": "Пр",
+          "teacher": "Назаренко Н.А.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-04-30": {
+      "date": "2026-04-30",
+      "lessons": [
+        {
+          "id": 18531911,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Правовые основы профессиональной деятельности и защиты прав на объекты интеллектуальной собственности",
+          "type": "Пр",
+          "teacher": "Новикова И.Ф.",
+          "room": "3426",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531912,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Межличностные коммуникации в малых группах и организациях",
+          "type": "Пр",
+          "teacher": "Пашковский Е.А.",
+          "room": "3428",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531913,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Тайм-менеджмент",
+          "type": "Пр",
+          "teacher": "Сорвина Т.А.",
+          "room": "3427",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18531914,
+          "time_start": "8:00",
+          "time_end": "9:30",
+          "subject": "Культура профессиональной коммуникации",
+          "type": "Пр",
+          "teacher": "Пирайнен Е.В.",
+          "room": "3302",
+          "building": {
+            "id": 3,
+            "name": "3 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 3",
+            "coords": {
+              "lat": 59.9722,
+              "lon": 30.3172
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18532922,
+          "time_start": "9:50",
+          "time_end": "11:20",
+          "subject": "Основы компьютерного дизайна",
+          "type": "Лек",
+          "teacher": "Назаренко Н.А.",
+          "room": "1211",
+          "building": {
+            "id": 1,
+            "name": "1 корпус",
+            "address": "ул. Профессора Попова, 5, корп. 1",
+            "coords": {
+              "lat": 59.9725,
+              "lon": 30.3165
+            }
+          },
+          "is_remote": false,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    },
+    "2026-05-01": {
+      "date": "2026-05-01",
+      "lessons": [],
+      "departure": null
+    },
+    "2026-05-02": {
+      "date": "2026-05-02",
+      "lessons": [
+        {
+          "id": 18533815,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Лек",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533816,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Глубокое обучение",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533817,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Анализ требований ч.2",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533818,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Лек",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533819,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Лек",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533820,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Лек",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533821,
+          "time_start": "13:30",
+          "time_end": "15:00",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Лек",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533359,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Промышленное тестирование программного обеспечения",
+          "type": "Пр",
+          "teacher": "Калишенко Е.Л.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533360,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Глубокое обучение",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533361,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Анализ требований ч.2",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533362,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Мобильная разработка на Android ч.2",
+          "type": "Пр",
+          "teacher": "Шестопалов Р.П.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533363,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы бэкенд-разработки на Python ч.2",
+          "type": "Пр",
+          "teacher": "Иванов Д.В.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533364,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Основы фронтенд-разработки ч.2",
+          "type": "Пр",
+          "teacher": "Беляев С.А.",
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        },
+        {
+          "id": 18533365,
+          "time_start": "15:20",
+          "time_end": "16:50",
+          "subject": "Программируемые логические контроллеры в задачах автоматизации",
+          "type": "Пр",
+          "teacher": null,
+          "room": null,
+          "building": null,
+          "is_remote": true,
+          "transition_from_prev": null
+        }
+      ],
+      "departure": null
+    }
+  }
+}
