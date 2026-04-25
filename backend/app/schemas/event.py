@@ -18,6 +18,7 @@ class EventOut(BaseModel):
     location: Optional[str]
     direction: Optional[str]
     tags: Optional[str]
+    source: Optional[str] = None
     deadline_burning: bool = False
     user_status: Optional[str] = None
     user_role: Optional[str] = None

@@ -12,6 +12,7 @@ from app.config import get_settings
 from app.models import CareerEvent, EventParticipation, User
 from app.schemas.event import EventOut
 from app.services.etu import ETUClient
+from app.services.kudago import KudaGoClient, RawKudaGoEvent
 from app.services.notifications import NotificationService, PushPayload
 from app.services.researchinspb import RawCareerEvent, ResearchInSpbClient
 
@@ -20,27 +21,41 @@ settings = get_settings()
 
 
 async def refresh_events(db: Session) -> int:
-    client = ResearchInSpbClient()
-    raw_events = await client.fetch_events()
-    if not raw_events:
-        return 0
-
     existing = {e.external_id: e for e in db.scalars(select(CareerEvent)).all()}
     saved = 0
-    for raw in raw_events:
+
+    # --- Источник 1: researchinspb (мероприятия ЕПНиВШ / ПНВШ) ---
+    research_events = await ResearchInSpbClient().fetch_events()
+    for raw in research_events:
         if not raw.external_id:
             continue
         target = existing.get(raw.external_id)
         if target is None:
             target = CareerEvent(external_id=raw.external_id)
             db.add(target)
-        _apply_raw(target, raw)
+            existing[raw.external_id] = target
+        _apply_research_raw(target, raw)
         saved += 1
+
+    # --- Источник 2: KudaGo (лекции, конференции, воркшопы в СПб) ---
+    kudago_events = await KudaGoClient().fetch_events()
+    for raw in kudago_events:
+        if not raw.external_id:
+            continue
+        target = existing.get(raw.external_id)
+        if target is None:
+            target = CareerEvent(external_id=raw.external_id)
+            db.add(target)
+            existing[raw.external_id] = target
+        _apply_kudago_raw(target, raw)
+        saved += 1
+
     db.commit()
     return saved
 
 
-def _apply_raw(model: CareerEvent, raw: RawCareerEvent) -> None:
+def _apply_research_raw(model: CareerEvent, raw: RawCareerEvent) -> None:
+    model.source = "researchinspb"
     model.title = raw.title
     model.description = raw.description
     model.url = raw.url
@@ -51,6 +66,25 @@ def _apply_raw(model: CareerEvent, raw: RawCareerEvent) -> None:
     model.has_prize = raw.has_prize
     model.location = raw.location
     model.direction = raw.direction
+    model.tags = raw.tags
+    try:
+        model.raw_payload = json.dumps(raw.raw, ensure_ascii=False)[:8000]
+    except Exception:
+        model.raw_payload = None
+
+
+def _apply_kudago_raw(model: CareerEvent, raw: RawKudaGoEvent) -> None:
+    model.source = "kudago"
+    model.title = raw.title
+    model.description = raw.description
+    model.url = raw.url
+    model.starts_at = raw.starts_at
+    model.ends_at = raw.ends_at
+    model.registration_deadline = None
+    model.is_online = raw.is_online
+    model.has_prize = False
+    model.location = raw.location
+    model.direction = None
     model.tags = raw.tags
     try:
         model.raw_payload = json.dumps(raw.raw, ensure_ascii=False)[:8000]
@@ -155,6 +189,7 @@ def attach_user_state(
                 location=ev.location,
                 direction=ev.direction,
                 tags=ev.tags,
+                source=ev.source,
                 deadline_burning=burning,
                 user_status=part.status if part else None,
                 user_role=part.role if part else None,

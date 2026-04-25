@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     yandex_router_url: str = "https://api.routing.yandex.net/v2/route"
 
     researchinspb_api_base: str = "https://researchinspb.ru/api/v1/public"
+    kudago_api_base: str = "https://kudago.com/public-api/v1.4"
 
     jwt_secret: str = "change-me-please"
     jwt_algorithm: str = "HS256"
