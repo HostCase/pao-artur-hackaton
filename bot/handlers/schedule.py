@@ -8,7 +8,6 @@ router = Router()
 
 @router.message(Command("today"))
 async def cmd_today(message: Message):
-    """Расписание на сегодня"""
     # TODO: брать группу из БД по telegram_id
     group = "0304"
 
@@ -24,24 +23,33 @@ async def cmd_today(message: Message):
         await message.answer("🎉 Сегодня пар нет!")
         return
 
-    departure = data.get("departure")
-    lines = []
+    lines: list[str] = []
 
+    departure = data.get("departure")
     if departure:
-        lines.append(f"🚌 *Выходи в {departure['leaveAt']}* (в пути ~{departure['durationMin']} мин)\n")
+        lines.append(
+            f"🚌 *Выходи в {departure['leave_at']}*"
+            f" (в пути ~{departure['duration_min']} мин)\n"
+        )
 
     for lesson in lessons:
-        building = lesson.get("building", {}) or {}
-        lines.append(
-            f"⏰ *{lesson['timeStart']}–{lesson['timeEnd']}*\n"
+        building = lesson.get("building") or {}
+
+        line = (
+            f"⏰ *{lesson['time_start']}–{lesson['time_end']}*\n"
             f"   {lesson['subject']}"
-            + (f" ({lesson['type']})" if lesson.get("type") else "")
-            + f"\n   📍 {building.get('name', '?')} · ауд. {lesson.get('room', '?')}"
-            + (f"\n   👤 {lesson['teacher']}" if lesson.get("teacher") else "")
         )
-        if lesson.get("transitionFromPrev"):
-            tr = lesson["transitionFromPrev"]
+        if lesson.get("type"):
+            line += f" ({lesson['type']})"
+        line += f"\n   📍 {building.get('name', '?')} · ауд. {lesson.get('room', '?')}"
+        if lesson.get("teacher"):
+            line += f"\n   👤 {lesson['teacher']}"
+
+        tr = lesson.get("transition_from_prev")
+        if tr:
             warn = f" ⚠️ {tr['warning']}" if tr.get("warning") else ""
-            lines[-1] += f"\n   🚶 Переход {tr['durationMin']} мин{warn}"
+            line += f"\n   🚶 Переход {tr['duration_min']} мин{warn}"
+
+        lines.append(line)
 
     await message.answer("\n\n".join(lines), parse_mode="Markdown")
