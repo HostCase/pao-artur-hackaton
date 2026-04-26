@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 
 class EventOut(BaseModel):
-    id: int
+    id: Optional[int] = None
     external_id: str
     title: str
     description: Optional[str]

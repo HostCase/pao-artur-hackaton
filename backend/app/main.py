@@ -4,7 +4,7 @@ import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import auth, career, portfolio, schedule
+from app.api import auth, career, places, portfolio, schedule
 from app.config import get_settings
 from app.database import init_db
 from app.tasks.scheduler import build_scheduler
@@ -41,6 +41,7 @@ app.include_router(auth.router)
 app.include_router(schedule.router)
 app.include_router(career.router)
 app.include_router(portfolio.router)
+app.include_router(places.router)
 
 
 @app.get("/health", tags=["meta"])

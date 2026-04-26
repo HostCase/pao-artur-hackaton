@@ -19,6 +19,7 @@ class Settings(BaseSettings):
 
     researchinspb_api_base: str = "https://researchinspb.ru/api/v1/public"
     kudago_api_base: str = "https://kudago.com/public-api/v1.4"
+    twogis_api_key: str = ""
 
     jwt_secret: str = "change-me-please"
     jwt_algorithm: str = "HS256"

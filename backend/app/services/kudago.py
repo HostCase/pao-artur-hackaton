@@ -52,10 +52,19 @@ class KudaGoClient:
         s = get_settings()
         self.base_url = (base_url or getattr(s, "kudago_api_base", self.BASE_URL)).rstrip("/")
 
-    async def fetch_events(self, pages: int = 3) -> List[RawKudaGoEvent]:
-        """Загружает карьерно-релевантные события из KudaGo (СПб)."""
+    async def fetch_events(
+        self,
+        pages: int = 3,
+        lat: Optional[float] = None,
+        lon: Optional[float] = None,
+        radius_m: Optional[int] = None,
+    ) -> List[RawKudaGoEvent]:
+        """Загружает карьерно-релевантные события из KudaGo (СПб).
+
+        Если переданы lat/lon/radius_m — возвращает события в заданном радиусе.
+        """
         results: List[RawKudaGoEvent] = []
-        params = {
+        params: dict = {
             "location": "spb",
             "lang": "ru",
             "expand": "place,tags",
@@ -63,6 +72,10 @@ class KudaGoClient:
             "page_size": 100,
             "actual_since": int(datetime.now().timestamp()),
         }
+        if lat is not None and lon is not None and radius_m is not None:
+            params["lat"] = lat
+            params["lon"] = lon
+            params["radius"] = radius_m
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
                 for page in range(1, pages + 1):
@@ -133,7 +146,6 @@ def _from_ts(value) -> Optional[datetime]:
 
 
 def _strip_html(text: str) -> str:
-    """Убирает HTML-теги из описания KudaGo."""
     import re
     return re.sub(r"<[^>]+>", "", text).strip()
 

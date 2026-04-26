@@ -1,3 +1,6 @@
+from datetime import datetime
+from typing import Optional
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
@@ -9,7 +12,8 @@ from app.core.career_logic import (
     upsert_participation,
 )
 from app.models import CareerEvent, User
-from app.schemas.event import CareerFeed, ParticipationIn, ParticipationOut
+from app.schemas.event import CareerFeed, EventOut, ParticipationIn, ParticipationOut
+from app.services.kudago import KudaGoClient, RawKudaGoEvent
 
 router = APIRouter(prefix="/api/career", tags=["career"])
 
@@ -20,7 +24,23 @@ async def feed(
     current: User = Depends(get_current_user),
     limit: int = Query(50, ge=1, le=200),
     only_upcoming: bool = Query(True),
+    lat: Optional[float] = Query(default=None, description="Широта для гео-фильтра"),
+    lon: Optional[float] = Query(default=None, description="Долгота для гео-фильтра"),
+    radius_km: Optional[float] = Query(
+        default=None, ge=0.1, le=50.0, description="Радиус поиска в км (требует lat и lon)"
+    ),
 ):
+    """
+    Без lat/lon/radius_km — возвращает мероприятия из базы (весь СПб).
+    С lat+lon+radius_km — живой запрос к KudaGo с гео-фильтром по радиусу.
+    """
+    if lat is not None and lon is not None and radius_km is not None:
+        raw = await KudaGoClient().fetch_events(
+            lat=lat, lon=lon, radius_m=int(radius_km * 1000)
+        )
+        items = [_raw_to_out(r) for r in raw][:limit]
+        return CareerFeed(items=items, total=len(items))
+
     scored = relevant_events_for_user(db, current, only_upcoming=only_upcoming, limit=limit)
     if not scored:
         # Lazy bootstrap: если база ещё не синхронизировалась фоновым джобом,
@@ -64,3 +84,23 @@ async def set_participation(
         db, current, event_id, payload.status, payload.role, payload.note
     )
     return part
+
+
+def _raw_to_out(raw: RawKudaGoEvent) -> EventOut:
+    return EventOut(
+        id=None,
+        external_id=raw.external_id,
+        title=raw.title,
+        description=raw.description,
+        url=raw.url,
+        starts_at=raw.starts_at,
+        ends_at=raw.ends_at,
+        registration_deadline=None,
+        is_online=raw.is_online,
+        has_prize=False,
+        location=raw.location,
+        direction=None,
+        tags=raw.tags,
+        source="kudago",
+        deadline_burning=False,
+    )
