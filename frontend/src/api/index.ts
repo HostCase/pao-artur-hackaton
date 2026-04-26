@@ -16,7 +16,6 @@ import type {
   WindowResponse,
 } from './types'
 
-// ── Auth ─────────────────────────────────────────────────────────────────────
 export async function login(email: string, password: string): Promise<void> {
   const data = await api.postForm<TokenResponse>('/api/auth/token', {
     username: email,
@@ -48,7 +47,6 @@ export const updateMe = (payload: UserUpdate): Promise<UserProfile> =>
 export const checkGroup = (group: string): Promise<GroupCheckResponse> =>
   api.get(`/api/auth/check-group?group=${encodeURIComponent(group)}`)
 
-// ── Schedule ─────────────────────────────────────────────────────────────────
 export const getScheduleToday = (): Promise<DayScheduleOut> =>
   api.get('/api/schedule/today')
 
@@ -67,14 +65,12 @@ export const getToUniRoute = (date?: string): Promise<ToUniRouteOut> =>
 export const refreshSchedule = (): Promise<void> =>
   api.post('/api/schedule/refresh')
 
-// ── Window ───────────────────────────────────────────────────────────────────
 export const getWindowToday = (): Promise<WindowResponse> =>
   api.get('/api/v1/window/today')
 
 export const getWindowDay = (date: string): Promise<WindowResponse> =>
   api.get(`/api/v1/window/day?date=${date}`)
 
-// ── Career ───────────────────────────────────────────────────────────────────
 export const getCareerFeed = (
   onlyUpcoming = true,
   category?: 'it' | null
@@ -98,7 +94,6 @@ export const setParticipation = (
 
 export const refreshCareer = (): Promise<void> => api.post('/api/career/refresh')
 
-// ── Places ───────────────────────────────────────────────────────────────────
 export const getNearbyPlaces = (
   lat: number,
   lon: number,

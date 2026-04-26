@@ -7,14 +7,14 @@ from typing import List, Optional
 
 logger = logging.getLogger(__name__)
 
-# ---------------------------------------------------------------------------
-# Regex for extracting closing time from Russian working-hours strings.
-# Handles formats like:
-#   "пн–пт 10:00–20:00, сб 11:00–18:00"
-#   "ежедневно с 9.00 до 21.00"
-#   "Режим работы: 10:00 - 22:00"
-#   "пн, ср, пт 9-18; вт, чт 12-20"
-# ---------------------------------------------------------------------------
+                                                                             
+                                                                       
+                       
+                                       
+                               
+                                 
+                                   
+                                                                             
 _TIME_RE = re.compile(
     r"""
     (?:                                  # optional weekday/prefix
@@ -50,7 +50,7 @@ def parse_open_until(text: str) -> Optional[str]:
     matches = _TIME_RE.findall(text)
     if not matches:
         return None
-    # Each match: (open_h, open_m, close_h, close_m) — m groups may be ""
+                                                                         
     _, _, close_h, close_m = matches[0]
     cm = int(close_m) if close_m else 0
     return f"{int(close_h):02d}:{cm:02d}"
@@ -67,10 +67,10 @@ class LibraryInfo:
     working_hours_raw: Optional[str] = None
 
 
-# ---------------------------------------------------------------------------
-# Fallback static list – major SPb libraries accessible from LETI area.
-# Coordinates verified against OSM.
-# ---------------------------------------------------------------------------
+                                                                             
+                                                                       
+                                   
+                                                                             
 _FALLBACK: List[LibraryInfo] = [
     LibraryInfo(1,  "Библиотека Маяковского (ЦГПБ)",    "наб. р. Фонтанки, 46, СПб",        59.9279, 30.3402, "20:00"),
     LibraryInfo(2,  "Науч. библиотека ЛЭТИ",             "ул. Профессора Попова, 5, СПб",     59.9722, 30.3223, "20:00"),

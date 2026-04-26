@@ -11,8 +11,8 @@ from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-# KudaGo categories-slugs периодически меняются и могут ломать запрос 400.
-# Поэтому получаем актуальные события по СПб и фильтруем релевантные локально.
+                                                                          
+                                                                              
 CAREER_KEYWORDS = (
     "лекц",
     "конференц",
@@ -29,7 +29,7 @@ CAREER_KEYWORDS = (
     "стажиров",
 )
 
-# Категории для свободного времени: выставки, экскурсии, показы
+                                                               
 WINDOW_CATEGORIES = "exhibition,cinema,tour,performance,show,education,science"
 
 
@@ -129,7 +129,7 @@ class KudaGoClient:
                 for item in r.json().get("results", []):
                     try:
                         event = self._parse_one(item)
-                        # Only keep events with a physical location and coords
+                                                                              
                         place = item.get("place") or {}
                         coords = place.get("coords") or {}
                         if coords.get("lat") and coords.get("lon"):

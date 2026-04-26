@@ -131,7 +131,7 @@ async def register_token(
 async def _resolve_home_coords(user: User) -> None:
     from app.services import petersburg_geo
 
-    # Сбрасываем старые координаты, чтобы не использовались при смене адреса
+                                                                            
     user.home_lat = None
     user.home_lon = None
 

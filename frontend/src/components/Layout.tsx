@@ -42,7 +42,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="layout">
-      {/* ── Desktop sidebar ─────────────────────────────────────────── */}
+      {}
       <aside className="sidebar">
         <div className="sidebar-logo">
           <LogoMark size={26} />
@@ -79,7 +79,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
-      {/* ── Mobile top bar ──────────────────────────────────────────── */}
+      {}
       <header className="mobile-header">
         <div className="mobile-header-logo">
           <LogoMark size={20} />
@@ -92,7 +92,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
       <main className="main-content">{children}</main>
 
-      {/* ── Mobile bottom nav ───────────────────────────────────────── */}
+      {}
       <nav className="mobile-nav" aria-label="Навигация">
         {NAV.map(({ to, icon, label }) => (
           <NavLink

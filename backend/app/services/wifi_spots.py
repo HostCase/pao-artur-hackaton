@@ -8,8 +8,8 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-# api.petersburg.ru open-data REST endpoint — dataset 2212 (public WiFi points).
-# Docs: https://api.petersburg.ru  (registration not required for public datasets)
+                                                                                
+                                                                                  
 _API_URL = "https://api.petersburg.ru/rest/2212/"
 
 
@@ -22,10 +22,10 @@ class WifiSpot:
     lon: float
 
 
-# ---------------------------------------------------------------------------
-# Fallback: popular cafes / co-working spots with free WiFi near LETI.
-# Coordinates from OSM.
-# ---------------------------------------------------------------------------
+                                                                             
+                                                                      
+                       
+                                                                             
 _FALLBACK: List[WifiSpot] = [
     WifiSpot(1,  "Surf Coffee (Петроградская)",    "Большой пр. П.С., 29, СПб",   59.9605, 30.3029),
     WifiSpot(2,  "Cofix (Кронверкская)",           "Кронверкская ул., 1, СПб",    59.9553, 30.3159),
@@ -48,8 +48,8 @@ async def fetch_wifi_spots() -> List[WifiSpot]:
 
 
 async def _fetch_from_api() -> List[WifiSpot]:
-    # verify=False — api.petersburg.ru использует сертификат от российского CA,
-    # который не входит в стандартный набор доверенных корневых сертификатов.
+                                                                               
+                                                                             
     async with httpx.AsyncClient(timeout=15.0, verify=False) as client:
         r = await client.get(_API_URL, params={"limit": 300, "offset": 0})
         r.raise_for_status()
@@ -71,7 +71,7 @@ async def _fetch_from_api() -> List[WifiSpot]:
             lat, lon = 0.0, 0.0
 
         if lat == 0.0 and lon == 0.0:
-            # Try nested coords dict
+                                    
             coords = rec.get("coords") or rec.get("coordinates") or {}
             if isinstance(coords, dict):
                 try:

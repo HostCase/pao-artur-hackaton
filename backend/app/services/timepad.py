@@ -12,8 +12,8 @@ from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-# Timepad category IDs for IT events
-# 452 = "Интернет и технологии", 376 = "Наука", 374 = "Образование"
+                                    
+                                                                   
 IT_CATEGORY_IDS = [452, 376, 374]
 
 
@@ -145,7 +145,7 @@ def _extract_price(ticket_types: list) -> Optional[str]:
     unique = list(dict.fromkeys(prices))
     if len(unique) == 1:
         return unique[0]
-    # Multiple ticket types — show range
+                                        
     non_free = [p for p in unique if p != "Бесплатно"]
     if not non_free:
         return "Бесплатно"

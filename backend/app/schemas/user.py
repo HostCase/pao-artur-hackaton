@@ -51,4 +51,4 @@ class NotificationTokenIn(BaseModel):
 
 class GroupCheckResponse(BaseModel):
     group: str
-    exists: Optional[bool]  # None = не удалось проверить (ETU API недоступно)
+    exists: Optional[bool]                                                    

@@ -40,13 +40,13 @@ class TwoGisClient:
                 try:
                     params = {
                         "q": query,
-                        "location": f"{lon},{lat}",  # 2GIS: lon,lat
+                        "location": f"{lon},{lat}",                 
                         "radius": radius_m,
                         "key": self.api_key,
-                        # Keep a minimal fields set: some API keys return empty items
-                        # when requesting extended fields like schedule/contact_groups.
+                                                                                     
+                                                                                       
                         "fields": "items.point,items.address",
-                        # Public 2GIS keys may return empty result for large page_size values.
+                                                                                              
                         "page_size": 10,
                         "lang": "ru",
                     }
@@ -60,7 +60,7 @@ class TwoGisClient:
                         seen.add(item_id)
                         try:
                             place = _parse(item)
-                            # 2GIS demo key ignores radius — filter by haversine distance
+                                                                                         
                             if place.lat is not None and place.lon is not None:
                                 if _distance_m(lat, lon, place.lat, place.lon) > radius_m:
                                     continue

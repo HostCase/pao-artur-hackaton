@@ -21,7 +21,7 @@ def _strip_city(address: str) -> str:
         address.strip(),
         flags=re.IGNORECASE,
     )
-    # Убираем индекс в начале (6 цифр)
+                                      
     cleaned = re.sub(r"^\d{6}[,\s]+", "", cleaned)
     return cleaned.strip()
 
@@ -51,7 +51,7 @@ async def geocode(address: str) -> Optional[GeoPoint]:
         logger.warning("petersburg geocode failed for %r: %s", street, exc)
         return None
 
-    # Ответ может быть списком или объектом
+                                           
     if isinstance(data, list):
         if not data:
             return None

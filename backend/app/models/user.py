@@ -28,7 +28,7 @@ class User(Base):
 
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
-    participations: Mapped[list["EventParticipation"]] = relationship(  # noqa: F821
+    participations: Mapped[list["EventParticipation"]] = relationship(              
         back_populates="user", cascade="all, delete-orphan"
     )
     notification_tokens: Mapped[list["NotificationToken"]] = relationship(

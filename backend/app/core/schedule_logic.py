@@ -251,7 +251,7 @@ async def _calc_transitions(
 _LETI_MAIN = GeoPoint(lat=59.9722, lon=30.3223)
 _LETI_MAIN_ADDRESS = "ул. Профессора Попова, 5, Санкт-Петербург"
 
-# Хардкод координат общежитий ЛЭТИ — работают без ключа Яндекса
+                                                               
 _KNOWN_ADDRESSES: list[tuple[str, GeoPoint]] = [
     ("1-й муринский проспект, 1",      GeoPoint(60.0012, 30.3418)),
     ("студенческая улица, 3",          GeoPoint(60.0014, 30.3421)),
@@ -284,7 +284,7 @@ async def build_home_route(
 
     yandex = yandex or YandexClient()
 
-    # Определяем координаты дома: профиль → хардкод → Петербург геокодер → Яндекс
+                                                                                 
     home: Optional[GeoPoint] = None
     if user.home_lat is not None and user.home_lon is not None:
         home = GeoPoint(user.home_lat, user.home_lon)
@@ -294,7 +294,7 @@ async def build_home_route(
         from app.services import petersburg_geo
         home = await petersburg_geo.geocode(user.home_address)
 
-    # Определяем откуда едем: последний корпус дня или главный ЛЭТИ
+                                                                   
     origin = _LETI_MAIN
     from_address = _LETI_MAIN_ADDRESS
     if user.etu_group:
@@ -309,7 +309,7 @@ async def build_home_route(
                         origin = GeoPoint(building.lat, building.lon)
                         from_address = building.address
         except Exception:
-            pass  # Если расписание недоступно — едем от главного корпуса
+            pass                                                         
 
     if home is None:
         return None
@@ -354,7 +354,7 @@ async def build_to_uni_route(
     if home is None:
         return None
 
-    # Определяем куда едем: первый корпус дня или главный ЛЭТИ
+                                                              
     destination = _LETI_MAIN
     to_address = _LETI_MAIN_ADDRESS
     first_lesson_at: Optional[datetime] = None

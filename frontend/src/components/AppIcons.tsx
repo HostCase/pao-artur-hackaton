@@ -1,8 +1,4 @@
-/**
- * AppIcons — полный набор SVG-иконок для приложения.
- * Стиль: 24×24, stroke-based, strokeWidth 1.75, round caps/joins, currentColor.
- * Не использовать для иконок вуза ЛЭТИ — они в LetiEmblem/LetiLogo.
- */
+
 
 type P = { size?: number; className?: string }
 
@@ -13,8 +9,6 @@ const base = {
   strokeLinecap: 'round' as const,
   strokeLinejoin: 'round' as const,
 }
-
-// ── Время / маршруты ─────────────────────────────────────────────────────
 
 export function IconClock({ size = 22, className = '' }: P) {
   return (
@@ -94,8 +88,6 @@ export function IconNavigation({ size = 22, className = '' }: P) {
   )
 }
 
-// ── Учёба ────────────────────────────────────────────────────────────────
-
 export function IconBook({ size = 22, className = '' }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden className={className} {...base}>
@@ -140,8 +132,6 @@ export function IconGroup({ size = 22, className = '' }: P) {
     </svg>
   )
 }
-
-// ── События / мероприятия ────────────────────────────────────────────────
 
 export function IconTicket({ size = 22, className = '' }: P) {
   return (
@@ -201,8 +191,6 @@ export function IconAlarm({ size = 22, className = '' }: P) {
     </svg>
   )
 }
-
-// ── Места ────────────────────────────────────────────────────────────────
 
 export function IconCoffee({ size = 22, className = '' }: P) {
   return (
@@ -271,8 +259,6 @@ export function IconPin({ size = 22, className = '' }: P) {
     </svg>
   )
 }
-
-// ── Интерфейс ────────────────────────────────────────────────────────────
 
 export function IconChevronUp({ size = 16, className = '' }: P) {
   return (

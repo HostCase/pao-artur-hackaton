@@ -19,13 +19,13 @@ from app.services.yandex import GeoPoint, RouteInfo, YandexClient, _haversine_m
 
 logger = logging.getLogger(__name__)
 
-MIN_WINDOW_MIN = 120          # окно должно быть длиннее 2 ч
-MIN_USEFUL_MIN_LIBRARY = 30   # минимум времени в библиотеке, чтобы предложить её
-MIN_USEFUL_MIN_EVENT = 20     # минимум для события
-MAX_CANDIDATES_PER_TYPE = 5   # максимум кандидатов каждого типа
-MAX_WIFI_ROUTE_CALLS = 10     # сколько ближайших wifi точек считать маршруты
+MIN_WINDOW_MIN = 120                                        
+MIN_USEFUL_MIN_LIBRARY = 30                                                      
+MIN_USEFUL_MIN_EVENT = 20                          
+MAX_CANDIDATES_PER_TYPE = 5                                     
+MAX_WIFI_ROUTE_CALLS = 10                                                    
 
-# Центр ЛЭТИ — запасная точка отправления
+                                         
 _LETI = GeoPoint(lat=59.9722, lon=30.3223)
 
 
@@ -54,9 +54,9 @@ class ScheduleWindow:
     candidates: List[WindowCandidate] = field(default_factory=list)
 
 
-# ---------------------------------------------------------------------------
-# Public API
-# ---------------------------------------------------------------------------
+                                                                             
+            
+                                                                             
 
 async def detect_windows(db: Session, user: User, day: date) -> List[ScheduleWindow]:
     """Находит окна >2 ч в расписании пользователя на день.
@@ -73,7 +73,7 @@ async def detect_windows(db: Session, user: User, day: date) -> List[ScheduleWin
         active = [l for l in db_lessons if not l.is_cancelled]
         return _windows_from_db_lessons(active, db)
     else:
-        # БД пуста для этого дня — идём в живой ETU API
+                                                       
         raw = await ETUClient().fetch_day_schedule(user.etu_group, day)
         return _windows_from_raw_lessons(raw, db)
 
@@ -118,13 +118,13 @@ async def enrich_windows(windows: List[ScheduleWindow]) -> List[ScheduleWindow]:
 
     yandex = YandexClient()
 
-    # Все источники кроме KudaGo загружаем один раз для всех окон
+                                                                 
     libraries_raw, wifi_spots = await asyncio.gather(
         fetch_libraries(),
         fetch_wifi_spots(),
     )
 
-    # Геокодируем библиотеки без координат (результат скрапера)
+                                                               
     libraries = await _geocode_missing(libraries_raw, yandex)
 
     enriched = await asyncio.gather(
@@ -133,9 +133,9 @@ async def enrich_windows(windows: List[ScheduleWindow]) -> List[ScheduleWindow]:
     return list(enriched)
 
 
-# ---------------------------------------------------------------------------
-# Per-window enrichment
-# ---------------------------------------------------------------------------
+                                                                             
+                       
+                                                                             
 
 async def _enrich_window(
     window: ScheduleWindow,
@@ -157,9 +157,9 @@ async def _enrich_window(
     return window
 
 
-# ---------------------------------------------------------------------------
-# Library candidates
-# ---------------------------------------------------------------------------
+                                                                             
+                    
+                                                                             
 
 async def _library_candidates(
     origin: GeoPoint,
@@ -186,7 +186,7 @@ async def _library_candidates(
         if useful < MIN_USEFUL_MIN_LIBRARY:
             continue
 
-        # Skip if library closes before window ends
+                                                   
         if lib.open_until and not _is_open_until(lib.open_until, window.ends_at):
             continue
 
@@ -207,9 +207,9 @@ async def _library_candidates(
     return results[:MAX_CANDIDATES_PER_TYPE]
 
 
-# ---------------------------------------------------------------------------
-# Wi-Fi candidates
-# ---------------------------------------------------------------------------
+                                                                             
+                  
+                                                                             
 
 async def _wifi_candidates(
     origin: GeoPoint,
@@ -221,7 +221,7 @@ async def _wifi_candidates(
     if not valid:
         return []
 
-    # Pre-filter by haversine to avoid excess route API calls
+                                                             
     nearby = sorted(valid, key=lambda s: _haversine_m(origin.lat, origin.lon, s.lat, s.lon))
     nearby = nearby[:MAX_WIFI_ROUTE_CALLS]
 
@@ -256,9 +256,9 @@ async def _wifi_candidates(
     return results[:MAX_CANDIDATES_PER_TYPE]
 
 
-# ---------------------------------------------------------------------------
-# KudaGo event candidates
-# ---------------------------------------------------------------------------
+                                                                             
+                         
+                                                                             
 
 async def _event_candidates(
     origin: GeoPoint,
@@ -273,8 +273,8 @@ async def _event_candidates(
     if not events:
         return []
 
-    # Extract coords from raw KudaGo place object
-    located: List[Tuple] = []  # (event, lat, lon)
+                                                 
+    located: List[Tuple] = []                     
     for event in events:
         place  = event.raw.get("place") or {}
         coords = place.get("coords") or {}
@@ -304,7 +304,7 @@ async def _event_candidates(
         if useful < MIN_USEFUL_MIN_EVENT:
             continue
 
-        # Event must start early enough to be reachable and end before window closes
+                                                                                    
         if event.starts_at and event.starts_at > window.ends_at - _timedelta_min(t_back):
             continue
 
@@ -333,9 +333,9 @@ async def _event_candidates(
     return results[:MAX_CANDIDATES_PER_TYPE]
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+                                                                             
+         
+                                                                             
 
 async def _routes_parallel(
     origin: GeoPoint,
@@ -387,7 +387,7 @@ def _is_open_until(open_until: str, window_end: dt) -> bool:
         close = time(h, m)
         return window_end.time() <= close
     except Exception:
-        return True  # при неверном формате не отфильтровываем
+        return True                                           
 
 
 def _timedelta_min(minutes: int):

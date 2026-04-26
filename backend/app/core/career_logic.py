@@ -26,7 +26,7 @@ async def refresh_events(db: Session) -> int:
     existing = {e.external_id: e for e in db.scalars(select(CareerEvent)).all()}
     saved = 0
 
-    # --- Источник 1: researchinspb ---
+                                       
     try:
         research_events = await ResearchInSpbClient().fetch_events()
         logger.info("researchinspb: получено %d событий", len(research_events))
@@ -43,7 +43,7 @@ async def refresh_events(db: Session) -> int:
     except Exception:
         logger.exception("researchinspb: ошибка при синхронизации")
 
-    # --- Источник 2: KudaGo ---
+                                
     try:
         kudago_events = await KudaGoClient().fetch_events()
         logger.info("kudago: получено %d событий", len(kudago_events))
@@ -60,7 +60,7 @@ async def refresh_events(db: Session) -> int:
     except Exception:
         logger.exception("kudago: ошибка при синхронизации")
 
-    # --- Источник 3: Timepad ---
+                                 
     try:
         timepad_events = await TimepadClient().fetch_events()
         logger.info("timepad: получено %d событий", len(timepad_events))
@@ -176,7 +176,7 @@ def relevant_events_for_user(
     if only_upcoming:
         cutoff = datetime.now()
         stmt = stmt.where(
-            (CareerEvent.starts_at == None) | (CareerEvent.starts_at >= cutoff)  # noqa: E711
+            (CareerEvent.starts_at == None) | (CareerEvent.starts_at >= cutoff)              
         )
     if category == "it":
         it_conditions = [CareerEvent.source == "timepad", CareerEvent.direction == "it"]

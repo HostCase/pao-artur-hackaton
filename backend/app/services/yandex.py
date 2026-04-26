@@ -10,8 +10,8 @@ from app.config import get_settings
 
 logger = logging.getLogger(__name__)
 
-# In-memory route cache: (lat1, lon1, lat2, lon2, mode) → RouteInfo
-# Координаты округляются до 4 знаков (~11 м) — достаточно для маршрутов по городу.
+                                                                   
+                                                                                  
 _route_cache: Dict[Tuple, "RouteInfo"] = {}
 
 _PLACEHOLDER_KEYS = {"", "replace-me", "your-key-here"}
@@ -30,12 +30,12 @@ class RouteInfo:
     is_estimate: bool = False
 
 
-# Local calibration for frequent ETU routes (fallback mode, no paid routing API).
-# Values are one-way transit durations in minutes.
+                                                                                 
+                                                  
 _TRANSIT_CALIBRATIONS: list[tuple["GeoPoint", "GeoPoint", int]] = [
-    # LETI main <-> MSG (Новоизмайловский пр., 16)
+                                                  
     (GeoPoint(59.9722, 30.3223), GeoPoint(59.8684, 30.3076), 57),
-    # LETI main <-> Кузнецовская, 9 (близкий кластер общежитий)
+                                                               
     (GeoPoint(59.9722, 30.3223), GeoPoint(59.8698, 30.3112), 55),
 ]
 
@@ -100,7 +100,7 @@ class YandexClient:
         if cache_key in _route_cache:
             return _route_cache[cache_key]
 
-        # Если ключ не задан — сразу Haversine, без HTTP
+                                                        
         if not self._router_key_valid():
             result = self._fallback_route(origin, destination, mode)
             _route_cache[cache_key] = result
@@ -110,7 +110,7 @@ class YandexClient:
             "apikey": self.router_key,
             "waypoints": f"{origin.lat},{origin.lon}|{destination.lat},{destination.lon}",
             "mode": mode,
-            # Request alternatives and pick the fastest one in code.
+                                                                    
             "alternatives": "true",
         }
         try:
@@ -138,7 +138,7 @@ class YandexClient:
         if mode == "transit":
             calibrated_min = _calibrated_transit_minutes(o, d)
             if calibrated_min is not None:
-                # Keep distance plausible for UI, but lock duration to calibrated value.
+                                                                                        
                 distance_m = int(beeline_m * 1.35)
                 return RouteInfo(
                     duration_sec=calibrated_min * 60,
@@ -146,8 +146,8 @@ class YandexClient:
                     is_estimate=True,
                 )
 
-            # For public transport, straight-line error is higher on short trips,
-            # and lower on long trunk routes.
+                                                                                 
+                                             
             if beeline_m < 3000:
                 route_factor = 1.60
                 speed_kmh = 14.5
@@ -164,7 +164,7 @@ class YandexClient:
             duration_sec = int((distance_m / 1000) / speed_kmh * 3600) + wait_min * 60
             min_floor_sec = 6 * 60
         else:
-            # Beeline underestimates real roads/walk paths.
+                                                           
             route_factor = {"walking": 1.25, "driving": 1.35}.get(mode, 1.5)
             distance_m = int(beeline_m * route_factor)
             speed_kmh = {"walking": 4.7, "driving": 22}.get(mode, 16)
@@ -199,8 +199,8 @@ class YandexClient:
             if mode == "transit" and YandexClient._is_public_transport_route(route):
                 transit_candidates.append(candidate)
 
-        # For transit prefer explicit public-transport routes;
-        # if response structure doesn't expose legs/steps, use all alternatives.
+                                                              
+                                                                                
         candidates = transit_candidates if mode == "transit" and transit_candidates else all_candidates
         if not candidates:
             raise ValueError("No suitable routes in response")

@@ -48,7 +48,7 @@ class WeekScheduleOut(BaseModel):
 
 
 class HomeRouteOut(BaseModel):
-    travel_minutes: Optional[int] = None   # None если нет координат (только ссылка)
+    travel_minutes: Optional[int] = None                                            
     distance_m: Optional[int] = None
     is_estimate: bool = False
     from_address: str

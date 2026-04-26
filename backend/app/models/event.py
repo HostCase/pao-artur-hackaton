@@ -57,5 +57,5 @@ class EventParticipation(Base):
 
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
-    user: Mapped["User"] = relationship(back_populates="participations")  # noqa: F821
+    user: Mapped["User"] = relationship(back_populates="participations")              
     event: Mapped[CareerEvent] = relationship(back_populates="participations")

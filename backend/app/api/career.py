@@ -51,8 +51,8 @@ async def feed(
         db, current, only_upcoming=only_upcoming, limit=limit, category=category
     )
     if not scored:
-        # Lazy bootstrap: если база ещё не синхронизировалась фоновым джобом,
-        # пробуем подтянуть события прямо при первом открытии ленты.
+                                                                             
+                                                                    
         await refresh_events(db)
         scored = relevant_events_for_user(
             db, current, only_upcoming=only_upcoming, limit=limit, category=category

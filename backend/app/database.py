@@ -23,7 +23,7 @@ def get_db():
 
 
 def init_db() -> None:
-    from app.models import building, event, lesson, user  # noqa: F401
+    from app.models import building, event, lesson, user              
 
     Base.metadata.create_all(bind=engine)
     _run_migrations()
@@ -35,7 +35,7 @@ def _run_migrations() -> None:
 
     inspector = inspect(engine)
     with engine.connect() as conn:
-        # career_events.price
+                             
         if "career_events" in inspector.get_table_names():
             cols = {c["name"] for c in inspector.get_columns("career_events")}
             if "price" not in cols:

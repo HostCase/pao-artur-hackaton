@@ -1,4 +1,4 @@
-// ── Auth ────────────────────────────────────────────────────────────────────
+
 export interface TokenResponse {
   access_token: string
   token_type: string
@@ -29,7 +29,6 @@ export interface GroupCheckResponse {
   exists: boolean | null
 }
 
-// ── Schedule ─────────────────────────────────────────────────────────────────
 export interface LessonOut {
   id: number
   subject: string
@@ -70,7 +69,6 @@ export interface WeekScheduleOut {
   days: DayScheduleOut[]
 }
 
-// ── Window ───────────────────────────────────────────────────────────────────
 export interface Coords {
   lat: number
   lon: number
@@ -126,7 +124,6 @@ export interface ToUniRouteOut {
   first_lesson_at: string | null
 }
 
-// ── Career ───────────────────────────────────────────────────────────────────
 export interface EventOut {
   id: number | null
   external_id: string
@@ -169,7 +166,6 @@ export interface ParticipationOut {
   completed_at: string | null
 }
 
-// ── Places ───────────────────────────────────────────────────────────────────
 export interface PlaceOut {
   external_id: string
   title: string

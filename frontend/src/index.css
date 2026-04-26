@@ -1,11 +1,9 @@
-/* ──────────────────────────────────────────────────────────────────────────
-   ЛЭТИ · Помощник студента — design system
-   ────────────────────────────────────────────────────────────────────────── */
+
 
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  /* Brand */
+  
   --brand-50:  #eef1ff;
   --brand-100: #dde3ff;
   --brand-200: #b8c4ff;
@@ -22,7 +20,7 @@
   --gold-500: #f4b53d;
   --gold-600: #d99312;
 
-  /* Surfaces */
+  
   --bg:        #f4f5fb;
   --bg-soft:   #eceffa;
   --surface:   #ffffff;
@@ -30,13 +28,13 @@
   --border:    #e6e8f3;
   --border-strong: #d0d4ea;
 
-  /* Text */
+  
   --text:        #14163a;
   --text-muted:  #6b7194;
   --text-faint:  #9aa0bf;
   --on-brand:    #ffffff;
 
-  /* Semantic */
+  
   --accent:        var(--brand-600);
   --accent-hover:  var(--brand-700);
   --accent-light:  var(--brand-50);
@@ -51,13 +49,13 @@
   --purple:        #7c4dff;
   --pink:          #ff5da2;
 
-  /* Course colors */
+  
   --kind-lecture:   #4254ff;
   --kind-lab:       #d63384;
   --kind-practice:  #15b079;
   --kind-seminar:   #d99312;
 
-  /* Shape & motion */
+  
   --radius-xs: 6px;
   --radius-sm: 10px;
   --radius:    14px;
@@ -82,7 +80,6 @@
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 }
 
-/* ── Reset ──────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body, #root { height: 100%; overscroll-behavior: none; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -111,20 +108,17 @@ button { -webkit-tap-highlight-color: transparent; }
 *::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
 *::-webkit-scrollbar-thumb:hover { background: var(--text-faint); background-clip: padding-box; }
 
-/* ── Animations ─────────────────────────────────────────────────────────── */
 @keyframes spin  { to { transform: rotate(360deg); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
 .spinning { animation: spin .7s linear infinite; }
 
-/* ── Layout ─────────────────────────────────────────────────────────────── */
 .layout {
   display: flex;
   height: 100%;
   min-height: 100vh;
 }
 
-/* ── Sidebar ─────────────────────────────────────────────────────────────── */
 .sidebar {
   width: var(--sidebar-w);
   min-height: 100vh;
@@ -270,7 +264,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .brand-tag b { color: var(--gold-400); font-weight: 700; }
 
-/* ── Mobile header ───────────────────────────────────────────────────────── */
 .mobile-header {
   display: none;
   align-items: center;
@@ -317,7 +310,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .mobile-logout-btn:hover { background: rgba(229, 73, 86, .25); color: #ffd2d6; }
 
-/* ── Mobile bottom nav ───────────────────────────────────────────────────── */
 .mobile-nav {
   display: none;
   position: fixed;
@@ -373,7 +365,6 @@ button { -webkit-tap-highlight-color: transparent; }
   letter-spacing: .01em;
 }
 
-/* ── Main content ────────────────────────────────────────────────────────── */
 .main-content {
   flex: 1;
   overflow-y: auto;
@@ -382,7 +373,6 @@ button { -webkit-tap-highlight-color: transparent; }
   min-width: 0;
 }
 
-/* ── Page ───────────────────────────────────────────────────────────────── */
 .page { max-width: var(--content-max); margin: 0 auto; }
 
 .page-header {
@@ -434,7 +424,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .date-label svg { color: var(--gold-500); flex-shrink: 0; }
 
-/* ── Buttons ────────────────────────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -483,7 +472,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 10px; }
 .btn-icon { padding: 9px; }
 
-/* ── Segmented ──────────────────────────────────────────────────────────── */
 .segmented {
   display: flex;
   background: var(--surface);
@@ -511,7 +499,6 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: 0 4px 12px -4px rgba(45, 62, 220, .5);
 }
 
-/* ── Date input ─────────────────────────────────────────────────────────── */
 .date-input {
   padding: 8px 14px;
   border: 1px solid var(--border);
@@ -527,7 +514,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .date-input:hover { border-color: var(--border-strong); }
 .date-input:focus { outline: none; border-color: var(--brand-400); box-shadow: var(--ring); }
 
-/* ── Cards ──────────────────────────────────────────────────────────────── */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -536,7 +522,6 @@ button { -webkit-tap-highlight-color: transparent; }
   box-shadow: var(--shadow);
 }
 
-/* ── Lessons ────────────────────────────────────────────────────────────── */
 .lessons-list { display: flex; flex-direction: column; gap: 6px; }
 
 .lesson-card {
@@ -642,7 +627,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .transition-walk svg { color: var(--brand-400); }
 .transition-dist { font-size: 11px; font-weight: 700; color: var(--text-faint); font-feature-settings: "tnum"; }
 
-/* ── Banner ─────────────────────────────────────────────────────────────── */
 .banner {
   display: flex;
   align-items: center;
@@ -670,7 +654,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .banner-lines { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
 .banner-home { font-size: 13px; font-weight: 500; color: var(--brand-600); opacity: .85; }
 
-/* ── Badges ─────────────────────────────────────────────────────────────── */
 .badge {
   display: inline-flex;
   align-items: center;
@@ -699,7 +682,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .badge-it          { background: #ece5ff; color: #5b21b6; }
 
-/* ── Window cards ───────────────────────────────────────────────────────── */
 .window-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -834,7 +816,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .stat-key { display: block; font-size: 10px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .07em; margin-top: 4px; font-weight: 700; }
 .stat-sep { width: 1px; align-self: stretch; background: var(--border); }
 
-/* ── Tabs ───────────────────────────────────────────────────────────────── */
 .tabs { display: flex; gap: 4px; border-bottom: 2px solid var(--border); margin-bottom: 22px; }
 .tab {
   padding: 10px 20px;
@@ -848,7 +829,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .tab:hover { color: var(--text); }
 .tab-active { color: var(--brand-600); border-bottom-color: var(--brand-600); }
 
-/* ── Events ─────────────────────────────────────────────────────────────── */
 .events-list { display: flex; flex-direction: column; gap: 12px; }
 
 .tab-bar {
@@ -954,7 +934,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .event-actions-label { color: var(--text-muted); font-size: 13px; font-weight: 600; margin-right: 4px; }
 
-/* ── Week view ──────────────────────────────────────────────────────────── */
 .week-view { display: flex; flex-direction: column; gap: 28px; }
 .week-day-title {
   font-size: 13px; font-weight: 800; color: var(--brand-700);
@@ -971,7 +950,6 @@ button { -webkit-tap-highlight-color: transparent; }
   flex-shrink: 0;
 }
 
-/* ── Route card ─────────────────────────────────────────────────────────── */
 .home-route-card {
   background: linear-gradient(135deg, var(--surface), var(--surface-2));
   border: 1px solid var(--border);
@@ -1008,7 +986,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .home-route-min { display: block; font-size: 24px; font-weight: 800; color: var(--brand-600); line-height: 1; font-feature-settings: "tnum"; letter-spacing: -.02em; }
 .home-route-km { display: block; font-size: 11px; color: var(--text-faint); text-transform: uppercase; letter-spacing: .08em; margin-top: 4px; font-weight: 700; }
 
-/* ── Auth ───────────────────────────────────────────────────────────────── */
 .auth-page {
   min-height: 100vh;
   display: flex;
@@ -1109,7 +1086,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .auth-footer { text-align: center; color: var(--text-muted); font-size: 14px; margin-top: 24px; }
 .auth-footer a { font-weight: 700; }
 
-/* ── Fields ─────────────────────────────────────────────────────────────── */
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: baseline; gap: 6px; }
 .field-hint { color: var(--text-faint); font-weight: 400; font-size: 12px; }
@@ -1132,7 +1108,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .field input:focus, .field select:focus { border-color: var(--brand-400); box-shadow: var(--ring); background: #fff; }
 .field input[type="range"] { padding: 4px 0; border: none; accent-color: var(--brand-500); background: transparent; box-shadow: none; }
 
-/* ── Profile ────────────────────────────────────────────────────────────── */
 .profile-hero {
   display: flex; align-items: center; gap: 18px;
   margin-bottom: 24px; padding: 20px 24px;
@@ -1165,7 +1140,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .form-section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border), transparent); }
 
-/* ── Places ─────────────────────────────────────────────────────────────── */
 .places-form { display: flex; flex-direction: column; gap: 18px; margin-bottom: 24px; }
 .places-btns { display: flex; gap: 8px; flex-wrap: wrap; }
 .places-location-row {
@@ -1206,7 +1180,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .places-summary-wifi svg { flex-shrink: 0; }
 
-/* ── Place cards ────────────────────────────────────────────────────────── */
 .place-card {
   display: flex;
   align-items: flex-start;
@@ -1306,7 +1279,6 @@ button { -webkit-tap-highlight-color: transparent; }
 
 .badge-wifi { background: #e0f2fe; color: #0369a1; }
 
-/* ── Dorm select ────────────────────────────────────────────────────────── */
 .dorm-select-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
 .dorm-select-hint { font-size: 12px; color: var(--text-muted); white-space: nowrap; font-weight: 600; }
 .dorm-select {
@@ -1319,7 +1291,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .dorm-select:hover { border-color: var(--border-strong); }
 .dorm-select:focus { border-color: var(--brand-400); outline: none; box-shadow: var(--ring); }
 
-/* ── Alerts ─────────────────────────────────────────────────────────────── */
 .alert {
   padding: 12px 16px; border-radius: 12px; font-size: 14px;
   margin-bottom: 8px; font-weight: 500;
@@ -1336,7 +1307,6 @@ button { -webkit-tap-highlight-color: transparent; }
   font-family: var(--font-mono);
 }
 
-/* ── Spinner ────────────────────────────────────────────────────────────── */
 .spinner-wrap { display: flex; flex-direction: column; align-items: center; padding: 56px 24px; gap: 14px; }
 .spinner {
   width: 38px; height: 38px;
@@ -1349,7 +1319,6 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 .spinner-text { color: var(--text-muted); font-size: 13px; font-weight: 600; }
 
-/* ── Empty state ────────────────────────────────────────────────────────── */
 .empty-state {
   text-align: center; padding: 56px 24px; color: var(--text-muted);
   background: var(--surface); border: 1px dashed var(--border-strong);
@@ -1358,7 +1327,6 @@ button { -webkit-tap-highlight-color: transparent; }
 .empty-state.small { padding: 22px; background: transparent; border: none; }
 .empty-hint { font-size: 13px; margin-top: 6px; color: var(--text-faint); }
 
-/* ── Toggle ─────────────────────────────────────────────────────────────── */
 .toggle {
   display: inline-flex; align-items: center; gap: 10px; cursor: pointer;
   font-size: 13px; font-weight: 600; color: var(--text-muted);
@@ -1370,12 +1338,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .toggle:hover { border-color: var(--border-strong); color: var(--text); }
 .toggle input { accent-color: var(--brand-500); width: 16px; height: 16px; }
 
-/* ── Day view ───────────────────────────────────────────────────────────── */
 .day-view { display: flex; flex-direction: column; gap: 0; }
 
-/* ════════════════════════════════════════════════════════════════════════════
-   MOBILE
-   ════════════════════════════════════════════════════════════════════════════ */
 @media (max-width: 900px) {
   .auth-aside { display: none; }
   .auth-page {
@@ -1395,10 +1359,10 @@ button { -webkit-tap-highlight-color: transparent; }
     padding-bottom: var(--mobile-nav-h);
   }
 
-  /* Hide desktop sidebar */
+  
   .sidebar { display: none; }
 
-  /* Show mobile header & bottom nav */
+  
   .mobile-header { display: flex; }
   .mobile-nav    { display: flex; }
 
@@ -1407,49 +1371,49 @@ button { -webkit-tap-highlight-color: transparent; }
     overflow-y: visible;
   }
 
-  /* Page */
+  
   .page-title { font-size: 26px; }
   .page-header { margin-bottom: 20px; }
   .page-actions { gap: 6px; }
   .segmented button { padding: 7px 12px; }
 
-  /* Auth */
+  
   .auth-aside { display: none; }
   .auth-main { padding: 24px 16px; }
   .auth-card { padding: 28px 22px; border-radius: var(--radius-lg); }
   .auth-title { font-size: 24px; }
 
-  /* Lessons */
+  
   .lesson-card { padding: 14px 16px 14px 18px; gap: 12px; }
   .lesson-time { min-width: 52px; }
   .time-start { font-size: 16px; }
   .lesson-subject { font-size: 14px; }
 
-  /* Route card */
+  
   .home-route-card { padding: 14px 16px; }
   .home-route-icon { width: 40px; height: 40px; border-radius: 12px; }
   .home-route-min { font-size: 20px; }
 
-  /* Window */
+  
   .window-header { padding: 14px 16px; gap: 10px; }
   .candidate-card { flex-wrap: wrap; }
   .candidate-stats { flex: 1 0 100%; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 2px; }
   .stat-sep { display: none; }
 
-  /* Cards */
+  
   .card { padding: 18px; }
   .event-header { padding: 14px 16px; }
   .event-body { padding: 0 16px 14px; }
 
-  /* Profile */
+  
   .profile-hero { flex-direction: column; text-align: center; padding: 18px; gap: 12px; }
   .profile-avatar { width: 56px; height: 56px; font-size: 20px; }
 
-  /* Dorm select */
+  
   .dorm-select-row { flex-direction: column; align-items: flex-start; }
   .dorm-select { min-width: 100%; }
 
-  /* Places */
+  
   .places-btns { gap: 6px; }
   .places-btns .btn { font-size: 13px; padding: 7px 11px; }
   .place-card { gap: 10px; padding: 12px 12px 12px 17px; }
@@ -1457,13 +1421,13 @@ button { -webkit-tap-highlight-color: transparent; }
   .place-dist-val { font-size: 15px; }
   .place-card-title { font-size: 14px; }
 
-  /* Date label */
+  
   .date-label { font-size: 12px; }
 
-  /* Badges */
+  
   .event-badges { gap: 4px; }
 
-  /* Toggle */
+  
   .toggle { font-size: 12px; padding: 5px 10px; }
 }
 

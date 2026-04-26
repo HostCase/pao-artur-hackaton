@@ -18,7 +18,7 @@ class BuildingRefOut(BaseModel):
 
 
 class WindowCandidateOut(BaseModel):
-    type: str  # "library" | "wifi_spot" | "kudago_event"
+    type: str                                            
     id: int
     title: str
     address: Optional[str] = None

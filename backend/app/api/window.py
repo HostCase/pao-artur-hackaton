@@ -56,9 +56,9 @@ async def window_day(
     return WindowResponseOut(windows=[_to_out(w) for w in windows])
 
 
-# ---------------------------------------------------------------------------
-# Serialisers
-# ---------------------------------------------------------------------------
+                                                                             
+             
+                                                                             
 
 def _to_out(w: ScheduleWindow) -> ScheduleWindowOut:
     return ScheduleWindowOut(

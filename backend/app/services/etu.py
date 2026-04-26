@@ -12,26 +12,26 @@ import httpx
 from app.config import get_settings
 
 _publicated_cache: Dict[int, Tuple[float, list]] = {}
-_CACHE_TTL = 300  # 5 minutes
+_CACHE_TTL = 300             
 
 logger = logging.getLogger(__name__)
 
-# Маппинг слотов ETU → время начала пары
+                                        
 SLOT_START = {
     100: "08:00", 101: "09:50", 102: "11:40", 103: "13:40",
     104: "15:30", 105: "17:20", 106: "19:05", 107: "20:50",
-    # почасовые слоты
+                     
     208: "08:00", 209: "09:00", 210: "10:00", 211: "11:00",
     212: "12:00", 213: "13:00", 214: "14:00", 215: "15:00",
     216: "16:00", 217: "17:00", 218: "18:00", 219: "19:00",
     220: "20:00", 221: "21:00", 222: "22:00",
 }
 
-# Маппинг слотов ETU → время конца пары
+                                       
 SLOT_END = {
     1100: "09:30", 1101: "11:20", 1102: "13:10", 1103: "15:10",
     1104: "17:00", 1105: "18:50", 1106: "20:35",
-    # почасовые — конец через час
+                                 
     1208: "09:00", 1209: "10:00", 1210: "11:00", 1211: "12:00",
     1212: "13:00", 1213: "14:00", 1214: "15:00", 1215: "16:00",
     1216: "17:00", 1217: "18:00", 1218: "19:00", 1219: "20:00",
@@ -100,7 +100,7 @@ class ETUClient:
         except ValueError:
             return []
 
-        # Чётность недели (1 или 2) относительно начала семестра
+                                                                
         weeks_from_start = (day - semester_start).days // 7
         week_parity = "1" if weeks_from_start % 2 == 0 else "2"
         day_name = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"][day.weekday()]
@@ -194,7 +194,7 @@ class ETUClient:
             if res_time.get("weekDay") != day_name:
                 continue
 
-            # week=null → пара идёт каждую неделю
+                                                 
             lesson_week = res_time.get("week")
             if lesson_week is not None and lesson_week != week_parity:
                 continue
