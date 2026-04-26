@@ -83,6 +83,9 @@ export const getCareerFeed = (
 export const getEventDetail = (id: number): Promise<EventOut> =>
   api.get(`/api/career/events/${id}`)
 
+export const getMyEvents = (): Promise<CareerFeed> =>
+  api.get('/api/career/my')
+
 export const setParticipation = (
   eventId: number,
   payload: ParticipationIn

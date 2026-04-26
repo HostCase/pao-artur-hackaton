@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { getCareerFeed, setParticipation, refreshCareer } from '../api'
+import { getCareerFeed, getMyEvents, setParticipation, refreshCareer } from '../api'
 import type { EventOut } from '../api/types'
 import Spinner from '../components/Spinner'
 import { IconMapPin, IconCalendar, IconTicket, IconTrophy, IconFire, IconLaptop, IconRefresh, IconInbox } from '../components/AppIcons'
@@ -131,7 +131,66 @@ function EventCard({ event, onStatusChange }: {
   )
 }
 
+const STATUS_ORDER: Array<keyof typeof STATUS_META> = ['going', 'planning', 'attended', 'skipped']
+
+function MyEventsTab({ onStatusChange }: { onStatusChange: (id: number, status: string) => void }) {
+  const [events, setEvents] = useState<EventOut[]>([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setLoading(true); setError('')
+    getMyEvents()
+      .then((feed) => setEvents(feed.items))
+      .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)))
+      .finally(() => setLoading(false))
+  }, [])
+
+  function handleChange(id: number, status: string) {
+    setEvents((prev) => prev.map((e) => (e.id === id ? { ...e, user_status: status } : e)))
+    onStatusChange(id, status)
+  }
+
+  if (loading) return <Spinner />
+  if (error) return <div className="alert alert-error"><strong>Ошибка:</strong> {error}</div>
+
+  if (events.length === 0) {
+    return (
+      <div className="empty-state">
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, opacity: 0.4 }}>
+          <IconInbox size={48} />
+        </div>
+        <p>Нет отмеченных мероприятий</p>
+        <p className="empty-hint">Отметьте статус в ленте — событие появится здесь</p>
+      </div>
+    )
+  }
+
+  const grouped = STATUS_ORDER.reduce<Record<string, EventOut[]>>((acc, s) => {
+    acc[s] = events.filter((e) => e.user_status === s)
+    return acc
+  }, {} as Record<string, EventOut[]>)
+
+  return (
+    <div className="events-list">
+      {STATUS_ORDER.map((s) =>
+        grouped[s].length === 0 ? null : (
+          <div key={s}>
+            <div className="events-group-header" style={{ color: STATUS_META[s].color }}>
+              {STATUS_META[s].label} · {grouped[s].length}
+            </div>
+            {grouped[s].map((event, i) => (
+              <EventCard key={event.id ?? event.external_id ?? i} event={event} onStatusChange={handleChange} />
+            ))}
+          </div>
+        )
+      )}
+    </div>
+  )
+}
+
 export default function CareerPage() {
+  const [tab, setTab] = useState<'feed' | 'my'>('feed')
   const [events, setEvents] = useState<EventOut[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
@@ -152,7 +211,7 @@ export default function CareerPage() {
     }
   }, [onlyUpcoming])
 
-  useEffect(() => { load() }, [load])
+  useEffect(() => { if (tab === 'feed') load() }, [load, tab])
 
   async function handleRefresh() {
     setRefreshing(true); setDebugInfo('')
@@ -176,42 +235,61 @@ export default function CareerPage() {
       <div className="page-header">
         <div>
           <h2 className="page-title">Мероприятия</h2>
-          <p className="page-subtitle">{events.length} найдено</p>
+          <p className="page-subtitle">{tab === 'feed' ? `${events.length} найдено` : 'Мои мероприятия'}</p>
         </div>
         <div className="page-actions">
-          <label className="toggle">
-            <input type="checkbox" checked={onlyUpcoming} onChange={(e) => setOnlyUpcoming(e.target.checked)} />
-            <span>Только предстоящие</span>
-          </label>
-          <button className="btn btn-ghost" onClick={handleRefresh} disabled={refreshing}>
-            <IconRefresh size={15} className={refreshing ? 'spinning' : ''} />
-            {refreshing ? 'Загрузка...' : 'Обновить'}
-          </button>
+          {tab === 'feed' && (
+            <>
+              <label className="toggle">
+                <input type="checkbox" checked={onlyUpcoming} onChange={(e) => setOnlyUpcoming(e.target.checked)} />
+                <span>Предстоящие</span>
+              </label>
+              <button className="btn btn-ghost" onClick={handleRefresh} disabled={refreshing}>
+                <IconRefresh size={15} className={refreshing ? 'spinning' : ''} />
+                {refreshing ? 'Загрузка...' : 'Обновить'}
+              </button>
+            </>
+          )}
         </div>
       </div>
 
-      {debugInfo && <div className="debug-info">{debugInfo}</div>}
-      {loading && <Spinner />}
-      {error && <div className="alert alert-error"><strong>Ошибка:</strong> {error}</div>}
+      <div className="tab-bar">
+        <button className={`tab-btn ${tab === 'feed' ? 'active' : ''}`} onClick={() => setTab('feed')}>
+          Лента
+        </button>
+        <button className={`tab-btn ${tab === 'my' ? 'active' : ''}`} onClick={() => setTab('my')}>
+          Мои
+        </button>
+      </div>
 
-      {!loading && !error && events.length === 0 && (
-        <div className="empty-state">
-          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, opacity: 0.4 }}>
-            <IconInbox size={48} />
+      {tab === 'my' ? (
+        <MyEventsTab onStatusChange={handleStatusChange} />
+      ) : (
+        <>
+          {debugInfo && <div className="debug-info">{debugInfo}</div>}
+          {loading && <Spinner />}
+          {error && <div className="alert alert-error"><strong>Ошибка:</strong> {error}</div>}
+
+          {!loading && !error && events.length === 0 && (
+            <div className="empty-state">
+              <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, opacity: 0.4 }}>
+                <IconInbox size={48} />
+              </div>
+              <p>Событий не найдено</p>
+              <p className="empty-hint">Нажмите «Обновить» для загрузки мероприятий</p>
+              <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={handleRefresh} disabled={refreshing}>
+                Загрузить
+              </button>
+            </div>
+          )}
+
+          <div className="events-list">
+            {events.map((event, i) => (
+              <EventCard key={event.id ?? event.external_id ?? i} event={event} onStatusChange={handleStatusChange} />
+            ))}
           </div>
-          <p>Событий не найдено</p>
-          <p className="empty-hint">Нажмите «Обновить» для загрузки мероприятий</p>
-          <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={handleRefresh} disabled={refreshing}>
-            Загрузить
-          </button>
-        </div>
+        </>
       )}
-
-      <div className="events-list">
-        {events.map((event, i) => (
-          <EventCard key={event.id ?? event.external_id ?? i} event={event} onStatusChange={handleStatusChange} />
-        ))}
-      </div>
     </div>
   )
 }

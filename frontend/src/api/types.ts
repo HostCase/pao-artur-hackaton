@@ -172,4 +172,5 @@ export interface PlaceOut {
   schedule: string | null
   phone: string | null
   rubrics: string | null
+  has_wifi: boolean
 }

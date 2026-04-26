@@ -1,3 +1,4 @@
+import asyncio
 from math import asin, cos, radians, sin, sqrt
 from typing import List, Optional
 
@@ -7,8 +8,11 @@ from pydantic import BaseModel
 from app.api.deps import get_current_user
 from app.models import User
 from app.services.twogis import TwoGisClient
+from app.services.wifi_spots import fetch_wifi_spots
 
 router = APIRouter(prefix="/api/places", tags=["places"])
+
+_WIFI_RADIUS_M = 150
 
 
 class PlaceOut(BaseModel):
@@ -21,6 +25,7 @@ class PlaceOut(BaseModel):
     schedule: Optional[str]
     phone: Optional[str]
     rubrics: Optional[str]
+    has_wifi: bool = False
 
 
 @router.get("/nearby", response_model=List[PlaceOut])
@@ -32,21 +37,33 @@ async def nearby_places(
 ):
     """Кафе, антикафе и коворкинги рядом с точкой (через 2GIS)."""
     radius_m = int(radius_km * 1000)
-    raw = await TwoGisClient().fetch_places(lat=lat, lon=lon, radius_m=radius_m)
-    items = [
-        PlaceOut(
+    raw, wifi_spots = await asyncio.gather(
+        TwoGisClient().fetch_places(lat=lat, lon=lon, radius_m=radius_m),
+        fetch_wifi_spots(),
+    )
+
+    items = []
+    for p in raw:
+        dist = _distance_m(lat, lon, p.lat, p.lon) if p.lat is not None and p.lon is not None else None
+        has_wifi = False
+        if p.lat is not None and p.lon is not None:
+            for ws in wifi_spots:
+                if _distance_m(p.lat, p.lon, ws.lat, ws.lon) <= _WIFI_RADIUS_M:
+                    has_wifi = True
+                    break
+        items.append(PlaceOut(
             external_id=p.external_id,
             title=p.title,
             address=p.address,
             lat=p.lat,
             lon=p.lon,
-            distance_m=_distance_m(lat, lon, p.lat, p.lon) if p.lat is not None and p.lon is not None else None,
+            distance_m=dist,
             schedule=p.schedule,
             phone=p.phone,
             rubrics=p.rubrics,
-        )
-        for p in raw
-    ]
+            has_wifi=has_wifi,
+        ))
+
     items.sort(key=lambda x: x.distance_m if x.distance_m is not None else 10**9)
     return items
 

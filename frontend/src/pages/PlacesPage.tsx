@@ -4,14 +4,33 @@ import type { PlaceOut } from '../api/types'
 import Spinner from '../components/Spinner'
 import { mapsUrl } from '../utils/maps'
 import {
-  IconMapPin, IconMapRoute, IconDistance, IconOpenHours,
+  IconMapPin, IconMapRoute, IconOpenHours,
   IconPhone, IconPin, IconSearch, IconGraduation, IconBuilding,
+  IconWifi, IconCoffee,
 } from '../components/AppIcons'
 
 const PRESETS = [
   { label: 'ЛЭТИ (гл.)',    lat: 59.9722, lon: 30.3223, Icon: IconGraduation },
   { label: 'ЛЭТИ 6 корп.', lat: 59.971,  lon: 30.298,  Icon: IconBuilding },
 ]
+
+type Category = {
+  Icon: typeof IconCoffee
+  bg: string
+  color: string
+  accent: string
+}
+
+function categorize(rubrics: string | null): Category {
+  const r = (rubrics || '').toLowerCase()
+  if (r.includes('коворкинг') || r.includes('антикафе')) {
+    return { Icon: IconBuilding, bg: 'rgba(66,84,255,.1)', color: 'var(--brand-600)', accent: 'var(--brand-400)' }
+  }
+  if (r.includes('кафе') || r.includes('кофе') || r.includes('ресторан')) {
+    return { Icon: IconCoffee, bg: 'rgba(217,147,18,.12)', color: 'var(--gold-600)', accent: 'var(--gold-500)' }
+  }
+  return { Icon: IconMapPin, bg: 'var(--bg-soft)', color: 'var(--text-muted)', accent: 'var(--border-strong)' }
+}
 
 function PlaceCard({ place }: { place: PlaceOut }) {
   const url = mapsUrl(place.lat, place.lon, place.address, place.title)
@@ -20,33 +39,42 @@ function PlaceCard({ place }: { place: PlaceOut }) {
     : place.distance_m < 1000
       ? `${place.distance_m} м`
       : `${(place.distance_m / 1000).toFixed(1)} км`
+  const cat = categorize(place.rubrics)
 
   return (
-    <div className="event-card">
-      <div className="event-header">
-        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 }}>
-          <h3 className="event-title">{place.title}</h3>
-          {url && (
-            <a href={url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm" style={{ flexShrink: 0 }}>
-              <IconMapRoute size={14} /> Карты
-            </a>
-          )}
+    <div className="place-card">
+      <div className="place-card-accent" style={{ background: cat.accent }} />
+      <div className="place-card-icon" style={{ background: cat.bg, color: cat.color }}>
+        <cat.Icon size={20} />
+      </div>
+      <div className="place-card-body">
+        <div className="place-card-header">
+          <h3 className="place-card-title">{place.title}</h3>
+          <div className="place-card-badges">
+            {place.has_wifi && (
+              <span className="badge badge-wifi"><IconWifi size={11} /> Wi-Fi</span>
+            )}
+            {place.rubrics && <span className="event-source">{place.rubrics}</span>}
+          </div>
         </div>
-        <div className="event-meta">
-          {distanceLabel && (
-            <span><IconDistance size={13} /> {distanceLabel}</span>
-          )}
-          {place.address && (
-            <span><IconMapPin size={13} /> {place.address}</span>
-          )}
-          {place.schedule && (
-            <span><IconOpenHours size={13} /> {place.schedule}</span>
-          )}
-          {place.phone && (
-            <span><IconPhone size={13} /> {place.phone}</span>
-          )}
-          {place.rubrics && <span className="event-source">{place.rubrics}</span>}
+        <div className="place-card-meta">
+          {place.address && <span><IconMapPin size={12} /> {place.address}</span>}
+          {place.schedule && <span><IconOpenHours size={12} /> {place.schedule}</span>}
+          {place.phone && <span><IconPhone size={12} /> {place.phone}</span>}
         </div>
+      </div>
+      <div className="place-card-right">
+        {distanceLabel && (
+          <div className="place-card-dist">
+            <span className="place-dist-val">{distanceLabel}</span>
+            <span className="place-dist-key">от точки</span>
+          </div>
+        )}
+        {url && (
+          <a href={url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm btn-icon" title="Открыть в картах">
+            <IconMapRoute size={15} />
+          </a>
+        )}
       </div>
     </div>
   )
@@ -92,6 +120,8 @@ export default function PlacesPage() {
     setLat(preset.lat); setLon(preset.lon)
     setLocationLabel(preset.label); setIsMyLocation(false)
   }
+
+  const wifiCount = places.filter(p => p.has_wifi).length
 
   return (
     <div className="page">
@@ -147,10 +177,15 @@ export default function PlacesPage() {
       {error && <div className="alert alert-error">{error}</div>}
       {loading && <Spinner />}
 
-      {!loading && searched && (
-        <p className="page-subtitle" style={{ marginBottom: 12 }}>
-          Найдено: {places.length}
-        </p>
+      {!loading && searched && places.length > 0 && (
+        <div className="places-summary">
+          <span>Найдено: <b>{places.length}</b></span>
+          {wifiCount > 0 && (
+            <span className="places-summary-wifi">
+              <IconWifi size={13} /> Wi-Fi: {wifiCount}
+            </span>
+          )}
+        </div>
       )}
 
       {!loading && searched && places.length === 0 && (
