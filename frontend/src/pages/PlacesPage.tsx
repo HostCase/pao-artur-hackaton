@@ -11,6 +11,11 @@ const PRESETS = [
 
 function PlaceCard({ place }: { place: PlaceOut }) {
   const url = mapsUrl(place.lat, place.lon, place.address, place.title)
+  const distanceLabel = place.distance_m == null
+    ? null
+    : place.distance_m < 1000
+      ? `${place.distance_m} м`
+      : `${(place.distance_m / 1000).toFixed(1)} км`
   return (
     <div className="event-card">
       <div className="event-header">
@@ -23,6 +28,7 @@ function PlaceCard({ place }: { place: PlaceOut }) {
           )}
         </div>
         <div className="event-meta">
+          {distanceLabel && <span>📏 {distanceLabel}</span>}
           {place.address && <span>📍 {place.address}</span>}
           {place.schedule && <span>🕐 {place.schedule}</span>}
           {place.phone && <span>📞 {place.phone}</span>}
@@ -87,6 +93,9 @@ export default function PlacesPage() {
       <form onSubmit={handleSearch} className="places-form card">
         <div className="places-location-row">
           <span className="places-location-label">📍 {locationLabel}</span>
+          <span className="page-subtitle">
+            {lat.toFixed(4)}, {lon.toFixed(4)}
+          </span>
         </div>
         <div className="field">
           <label>Радиус: {radius} км</label>

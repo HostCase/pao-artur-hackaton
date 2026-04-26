@@ -103,6 +103,7 @@ export interface WindowResponse {
 export interface HomeRouteOut {
   travel_minutes: number | null
   distance_m: number | null
+  is_estimate: boolean
   from_address: string
   maps_url: string
 }
@@ -157,6 +158,7 @@ export interface PlaceOut {
   address: string | null
   lat: number | null
   lon: number | null
+  distance_m: number | null
   schedule: string | null
   phone: string | null
   rubrics: string | null

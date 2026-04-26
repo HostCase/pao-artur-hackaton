@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import math
 from datetime import date, datetime, timedelta
 from typing import Iterable, List, Optional, Tuple
 
@@ -326,12 +327,14 @@ async def build_home_route(
         return None
 
     route = await yandex.route(origin, home, mode="transit")
-    travel_min = max(1, route.duration_sec // 60) if route else None
+    travel_min = max(1, math.ceil(route.duration_sec / 60)) if route else None
     distance_m = route.distance_m if route else None
+    is_estimate = route.is_estimate if route else False
 
     return HomeRouteOut(
         travel_minutes=travel_min,
         distance_m=distance_m,
+        is_estimate=is_estimate,
         from_address=from_address,
         maps_url=maps_url,
     )
@@ -359,7 +362,7 @@ async def _calc_leave_banner(
     if not route:
         return DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
 
-    travel_min = max(1, route.duration_sec // 60)
+    travel_min = max(1, math.ceil(route.duration_sec / 60))
     leave_at = first.starts_at - timedelta(minutes=travel_min + user.leave_buffer_minutes)
     return DayBanner(
         leave_at=leave_at,

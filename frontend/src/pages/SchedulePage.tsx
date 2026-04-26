@@ -106,7 +106,7 @@ function HomeRouteCard({ date }: { date: string }) {
   if (error) return null
   if (!route) return null
 
-  const km = route.distance_m ? (route.distance_m / 1000).toFixed(1) : null
+  const km = route.distance_m != null ? (route.distance_m / 1000).toFixed(1) : null
 
   return (
     <div className="home-route-card">

@@ -43,9 +43,11 @@ class TwoGisClient:
                         "location": f"{lon},{lat}",  # 2GIS: lon,lat
                         "radius": radius_m,
                         "key": self.api_key,
-                        "type": "branch",
-                        "fields": "items.point,items.address,items.schedule,items.contact_groups,items.rubrics",
-                        "page_size": 20,
+                        # Keep a minimal fields set: some API keys return empty items
+                        # when requesting extended fields like schedule/contact_groups.
+                        "fields": "items.point,items.address",
+                        # Public 2GIS keys may return empty result for large page_size values.
+                        "page_size": 10,
                         "lang": "ru",
                     }
                     r = await client.get(self.BASE_URL, params=params)
