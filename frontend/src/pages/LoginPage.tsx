@@ -1,6 +1,8 @@
 import { useState, FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../api'
+import LetiLogo from '../components/LetiLogo'
+import LetiEmblem from '../components/LetiEmblem'
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -27,11 +29,7 @@ export default function LoginPage() {
     <div className="auth-page">
       <aside className="auth-aside">
         <div className="auth-brand">
-          <div className="logo-mark">Э</div>
-          <div className="auth-brand-text">
-            <b>ЛЭТИ</b>
-            <span>Помощник студента</span>
-          </div>
+          <LetiLogo width={180} color="rgba(255,255,255,0.92)" />
         </div>
 
         <div className="auth-hero">
@@ -70,7 +68,9 @@ export default function LoginPage() {
 
       <section className="auth-main">
         <div className="auth-card">
-          <div className="auth-logo">🎓</div>
+          <div className="auth-logo">
+            <LetiEmblem size={32} color="#ffffff" />
+          </div>
           <h1 className="auth-title">С возвращением!</h1>
           <p className="auth-subtitle">Войди, чтобы открыть своё расписание</p>
 

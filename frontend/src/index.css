@@ -252,11 +252,19 @@ button { -webkit-tap-highlight-color: transparent; }
 }
 
 .nav-icon {
-  font-size: 18px;
   width: 24px;
-  text-align: center;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .1));
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .12));
+  /* плавный переход для SVG-stroke */
+  transition: filter var(--dur) var(--ease);
+}
+.nav-item:hover .nav-icon,
+.nav-item.active .nav-icon {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, .35));
 }
 .nav-label { font-size: 14px; }
 
