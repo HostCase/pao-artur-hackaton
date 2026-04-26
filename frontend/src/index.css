@@ -84,7 +84,7 @@
 
 /* ── Reset ──────────────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body, #root { height: 100%; }
+html, body, #root { height: 100%; overscroll-behavior: none; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body {
   font-family: var(--font);
@@ -377,6 +377,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .main-content {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 36px 40px 60px;
   min-width: 0;
 }

@@ -29,8 +29,6 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
   if (schedule.lessons.length === 0) {
     return <div className="empty-state">Пар нет — можно отдыхать</div>
   }
-  const active = schedule.lessons.filter((l) => !l.is_cancelled)
-
   return (
     <div className="day-view">
       {schedule.banner && (
@@ -46,9 +44,18 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
       )}
       <div className="lessons-list">
         {schedule.lessons.map((lesson, i) => {
-          const trans = schedule.transitions.find(
-            (t) => t.from_building === lesson.building_code
-          )
+          const nextActive = schedule.lessons.slice(i + 1).find((l) => !l.is_cancelled)
+          const needsTransition =
+            !lesson.is_cancelled &&
+            nextActive &&
+            lesson.building_code &&
+            nextActive.building_code &&
+            lesson.building_code !== nextActive.building_code
+          const trans = needsTransition
+            ? schedule.transitions.find(
+                (t) => t.from_building === lesson.building_code && t.to_building === nextActive!.building_code
+              )
+            : null
           return (
             <div key={lesson.id ?? i}>
               <div className={`lesson-card ${lesson.is_cancelled ? 'cancelled' : ''}`}>
@@ -83,7 +90,7 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
                   </div>
                 </div>
               </div>
-              {trans && i < active.length - 1 && (
+              {trans && (
                 <div className="transition">
                   <span className="transition-walk">
                     <IconWalking size={14} />
@@ -275,7 +282,7 @@ export default function SchedulePage() {
 
       {!loading && !error && view === 'week' && weekData && (
         <div className="week-view">
-          {weekData.days.map((day) => (
+          {weekData.days.filter((day) => day.lessons.length > 0).map((day) => (
             <div key={day.date} className="week-day">
               <h3 className="week-day-title">{fmtDate(day.date)}</h3>
               <DayView schedule={day} />

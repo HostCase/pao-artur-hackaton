@@ -300,14 +300,15 @@ async def build_home_route(
     if user.etu_group:
         try:
             raw_lessons = await ETUClient().fetch_day_schedule(user.etu_group, day)
-            active = [l for l in raw_lessons if not l.is_cancelled]
-            if active:
-                last = active[-1]
-                if last.building_code:
-                    building = _building(db, last.building_code)
-                    if building:
-                        origin = GeoPoint(building.lat, building.lon)
-                        from_address = building.address
+            in_person = [l for l in raw_lessons if not l.is_cancelled and not l.is_distant and not l.is_online]
+            if not in_person:
+                return None
+            last = in_person[-1]
+            if last.building_code:
+                building = _building(db, last.building_code)
+                if building:
+                    origin = GeoPoint(building.lat, building.lon)
+                    from_address = building.address
         except Exception:
             pass  # Если расписание недоступно — едем от главного корпуса
 
@@ -361,15 +362,16 @@ async def build_to_uni_route(
     if user.etu_group:
         try:
             raw_lessons = await ETUClient().fetch_day_schedule(user.etu_group, day)
-            active = [l for l in raw_lessons if not l.is_cancelled]
-            if active:
-                first = active[0]
-                first_lesson_at = first.starts_at
-                if first.building_code:
-                    building = _building(db, first.building_code)
-                    if building:
-                        destination = GeoPoint(building.lat, building.lon)
-                        to_address = building.address
+            in_person = [l for l in raw_lessons if not l.is_cancelled and not l.is_distant and not l.is_online]
+            if not in_person:
+                return None
+            first = in_person[0]
+            first_lesson_at = first.starts_at
+            if first.building_code:
+                building = _building(db, first.building_code)
+                if building:
+                    destination = GeoPoint(building.lat, building.lon)
+                    to_address = building.address
         except Exception:
             pass
 
