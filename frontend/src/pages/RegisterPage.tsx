@@ -3,6 +3,30 @@ import { Link, useNavigate } from 'react-router-dom'
 import { register } from '../api'
 import LetiLogo from '../components/LetiLogo'
 import LetiEmblem from '../components/LetiEmblem'
+import { IconBolt, IconShield, IconGift, IconRocket } from '../components/AppIcons'
+
+const FEATURES = [
+  {
+    icon: <IconBolt size={20} />,
+    title: 'Быстрый старт',
+    desc: 'Только email и группа',
+  },
+  {
+    icon: <IconShield size={20} />,
+    title: 'Безопасно',
+    desc: 'Пароли не уходят наружу',
+  },
+  {
+    icon: <IconGift size={20} />,
+    title: 'Бесплатно',
+    desc: 'Для всех студентов ЛЭТИ',
+  },
+  {
+    icon: <IconRocket size={20} />,
+    title: 'Один клик',
+    desc: 'Маршруты домой и в вуз',
+  },
+]
 
 export default function RegisterPage() {
   const navigate = useNavigate()
@@ -53,26 +77,13 @@ export default function RegisterPage() {
           </p>
 
           <div className="auth-features">
-            <div className="auth-feature">
-              <div className="ico">⚡</div>
-              <b>Быстрый старт</b>
-              <span>Только email и группа</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">🔒</div>
-              <b>Безопасно</b>
-              <span>Пароли не уходят наружу</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">🎁</div>
-              <b>Бесплатно</b>
-              <span>Для всех студентов ЛЭТИ</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">🚀</div>
-              <b>Один клик</b>
-              <span>Маршруты домой и в вуз</span>
-            </div>
+            {FEATURES.map(({ icon, title, desc }) => (
+              <div className="auth-feature" key={title}>
+                <div className="ico">{icon}</div>
+                <b>{title}</b>
+                <span>{desc}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -139,7 +150,7 @@ export default function RegisterPage() {
             {error && <div className="alert alert-error">{error}</div>}
 
             <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-              {loading ? 'Создаём аккаунт...' : 'Зарегистрироваться →'}
+              {loading ? 'Создаём аккаунт...' : 'Зарегистрироваться'}
             </button>
           </form>
 

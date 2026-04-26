@@ -3,6 +3,30 @@ import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../api'
 import LetiLogo from '../components/LetiLogo'
 import LetiEmblem from '../components/LetiEmblem'
+import { IconCalendar, IconClock, IconTicket, IconMapPin } from '../components/AppIcons'
+
+const FEATURES = [
+  {
+    icon: <IconCalendar size={20} />,
+    title: 'Расписание',
+    desc: 'Свежие данные с серверов ЛЭТИ',
+  },
+  {
+    icon: <IconClock size={20} />,
+    title: 'Окна',
+    desc: 'Куда сходить за 2+ часа',
+  },
+  {
+    icon: <IconTicket size={20} />,
+    title: 'Карьера',
+    desc: 'IT-события и стажировки',
+  },
+  {
+    icon: <IconMapPin size={20} />,
+    title: 'Места',
+    desc: 'Кафе и коворкинги рядом',
+  },
+]
 
 export default function LoginPage() {
   const navigate = useNavigate()
@@ -40,26 +64,13 @@ export default function LoginPage() {
           </p>
 
           <div className="auth-features">
-            <div className="auth-feature">
-              <div className="ico">📅</div>
-              <b>Расписание</b>
-              <span>Свежие данные с серверов ЛЭТИ</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">⏳</div>
-              <b>Окна</b>
-              <span>Куда сходить за 2+ часа</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">🎯</div>
-              <b>Карьера</b>
-              <span>IT-события и стажировки</span>
-            </div>
-            <div className="auth-feature">
-              <div className="ico">📍</div>
-              <b>Места</b>
-              <span>Кафе и коворкинги рядом</span>
-            </div>
+            {FEATURES.map(({ icon, title, desc }) => (
+              <div className="auth-feature" key={title}>
+                <div className="ico">{icon}</div>
+                <b>{title}</b>
+                <span>{desc}</span>
+              </div>
+            ))}
           </div>
         </div>
 
@@ -102,7 +113,7 @@ export default function LoginPage() {
             {error && <div className="alert alert-error">{error}</div>}
 
             <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-              {loading ? 'Входим...' : 'Войти →'}
+              {loading ? 'Входим...' : 'Войти'}
             </button>
           </form>
 

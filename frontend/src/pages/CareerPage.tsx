@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { getCareerFeed, setParticipation, refreshCareer } from '../api'
 import type { EventOut } from '../api/types'
 import Spinner from '../components/Spinner'
+import { IconMapPin, IconCalendar, IconTicket, IconTrophy, IconFire, IconLaptop, IconRefresh, IconInbox } from '../components/AppIcons'
 
 const SOURCE_LABEL: Record<string, string> = {
   timepad:       'Timepad',
@@ -11,16 +12,14 @@ const SOURCE_LABEL: Record<string, string> = {
 
 function fmt(iso: string | null): string {
   if (!iso) return '—'
-  return new Date(iso).toLocaleDateString('ru-RU', {
-    day: 'numeric', month: 'short', year: 'numeric',
-  })
+  return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
 const STATUS_META: Record<string, { label: string; color: string }> = {
-  going:    { label: 'Пойду',     color: 'var(--blue)' },
-  attended: { label: 'Был',       color: 'var(--green)' },
-  planning: { label: 'В планах',  color: 'var(--amber)' },
-  skipped:  { label: 'Пропустил', color: 'var(--muted)' },
+  going:    { label: 'Пойду',     color: 'var(--brand-600)' },
+  attended: { label: 'Был',       color: 'var(--success)' },
+  planning: { label: 'В планах',  color: 'var(--warning)' },
+  skipped:  { label: 'Пропустил', color: 'var(--text-muted)' },
 }
 
 function EventCard({ event, onStatusChange }: {
@@ -47,10 +46,22 @@ function EventCard({ event, onStatusChange }: {
     <div className={`event-card ${event.deadline_burning ? 'burning' : ''}`}>
       <div className="event-header" onClick={() => setExpanded((v) => !v)}>
         <div className="event-badges">
-          {event.is_it_event && <span className="badge badge-it">💻 IT</span>}
+          {event.is_it_event && (
+            <span className="badge badge-it">
+              <IconLaptop size={11} /> IT
+            </span>
+          )}
           {event.is_online && <span className="badge badge-online">Онлайн</span>}
-          {event.has_prize && <span className="badge badge-prize">🏆 Призы</span>}
-          {event.deadline_burning && <span className="badge badge-burning">🔥 Срочно</span>}
+          {event.has_prize && (
+            <span className="badge badge-prize">
+              <IconTrophy size={11} /> Призы
+            </span>
+          )}
+          {event.deadline_burning && (
+            <span className="badge badge-burning">
+              <IconFire size={11} /> Срочно
+            </span>
+          )}
           {statusMeta && (
             <span className="badge" style={{ background: statusMeta.color + '22', color: statusMeta.color }}>
               {statusMeta.label}
@@ -59,11 +70,15 @@ function EventCard({ event, onStatusChange }: {
         </div>
         <h3 className="event-title">{event.title}</h3>
         <div className="event-meta">
-          {event.location && <span>📍 {event.location}</span>}
-          {event.starts_at && <span>📅 {fmt(event.starts_at)}</span>}
+          {event.location && (
+            <span><IconMapPin size={13} /> {event.location}</span>
+          )}
+          {event.starts_at && (
+            <span><IconCalendar size={13} /> {fmt(event.starts_at)}</span>
+          )}
           {event.price && (
             <span className={`event-price ${event.price === 'Бесплатно' ? 'event-price-free' : ''}`}>
-              🎟 {event.price}
+              <IconTicket size={13} /> {event.price}
             </span>
           )}
           {sourceLabel && <span className="event-source">{sourceLabel}</span>}
@@ -74,7 +89,7 @@ function EventCard({ event, onStatusChange }: {
         <div className="event-body">
           {event.registration_deadline && (
             <p className="event-deadline">
-              ⏰ Регистрация до: <strong>{fmt(event.registration_deadline)}</strong>
+              Регистрация до: <strong>{fmt(event.registration_deadline)}</strong>
             </p>
           )}
           {event.description && (
@@ -92,7 +107,7 @@ function EventCard({ event, onStatusChange }: {
           )}
           {event.url && (
             <a href={event.url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm">
-              Открыть →
+              Открыть
             </a>
           )}
           {event.id && (
@@ -125,17 +140,13 @@ export default function CareerPage() {
   const [debugInfo, setDebugInfo] = useState('')
 
   const load = useCallback(async () => {
-    setLoading(true)
-    setError('')
-    setDebugInfo('')
+    setLoading(true); setError(''); setDebugInfo('')
     try {
       const feed = await getCareerFeed(onlyUpcoming)
       setEvents(feed.items)
       setDebugInfo(`Загружено: ${feed.items.length} из ${feed.total}`)
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : String(e)
-      setError(msg)
-      console.error('[CareerPage] load error:', e)
+      setError(e instanceof Error ? e.message : String(e))
     } finally {
       setLoading(false)
     }
@@ -144,25 +155,20 @@ export default function CareerPage() {
   useEffect(() => { load() }, [load])
 
   async function handleRefresh() {
-    setRefreshing(true)
-    setDebugInfo('')
+    setRefreshing(true); setDebugInfo('')
     try {
       await refreshCareer()
       setDebugInfo('Синхронизация завершена')
       await load()
     } catch (e: unknown) {
-      const msg = e instanceof Error ? e.message : String(e)
-      setError(`Ошибка синхронизации: ${msg}`)
-      console.error('[CareerPage] refresh error:', e)
+      setError(`Ошибка синхронизации: ${e instanceof Error ? e.message : String(e)}`)
     } finally {
       setRefreshing(false)
     }
   }
 
   function handleStatusChange(id: number, status: string) {
-    setEvents((prev) =>
-      prev.map((e) => (e.id === id ? { ...e, user_status: status } : e))
-    )
+    setEvents((prev) => prev.map((e) => (e.id === id ? { ...e, user_status: status } : e)))
   }
 
   return (
@@ -174,34 +180,29 @@ export default function CareerPage() {
         </div>
         <div className="page-actions">
           <label className="toggle">
-            <input
-              type="checkbox"
-              checked={onlyUpcoming}
-              onChange={(e) => setOnlyUpcoming(e.target.checked)}
-            />
+            <input type="checkbox" checked={onlyUpcoming} onChange={(e) => setOnlyUpcoming(e.target.checked)} />
             <span>Только предстоящие</span>
           </label>
           <button className="btn btn-ghost" onClick={handleRefresh} disabled={refreshing}>
-            {refreshing ? '⏳ Загрузка...' : '🔄 Обновить'}
+            <IconRefresh size={15} className={refreshing ? 'spinning' : ''} />
+            {refreshing ? 'Загрузка...' : 'Обновить'}
           </button>
         </div>
       </div>
 
       {debugInfo && <div className="debug-info">{debugInfo}</div>}
       {loading && <Spinner />}
-      {error && (
-        <div className="alert alert-error">
-          <strong>Ошибка:</strong> {error}
-        </div>
-      )}
+      {error && <div className="alert alert-error"><strong>Ошибка:</strong> {error}</div>}
 
       {!loading && !error && events.length === 0 && (
         <div className="empty-state">
-          <div style={{ fontSize: 48 }}>📭</div>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12, opacity: 0.4 }}>
+            <IconInbox size={48} />
+          </div>
           <p>Событий не найдено</p>
           <p className="empty-hint">Нажмите «Обновить» для загрузки мероприятий</p>
-          <button className="btn btn-primary" onClick={handleRefresh} disabled={refreshing}>
-            {refreshing ? '⏳' : 'Загрузить'}
+          <button className="btn btn-primary" style={{ marginTop: 12 }} onClick={handleRefresh} disabled={refreshing}>
+            Загрузить
           </button>
         </div>
       )}

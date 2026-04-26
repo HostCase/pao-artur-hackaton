@@ -8,6 +8,7 @@ import {
   IconProfile,
   IconLogout,
 } from './NavIcons'
+import { IconCalendar } from './AppIcons'
 
 type NavEntry = {
   to: string
@@ -16,43 +17,11 @@ type NavEntry = {
 }
 
 const NAV: NavEntry[] = [
-  {
-    to: '/schedule',
-    label: 'Расписание',
-    icon: (
-      <svg width={22} height={22} viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round"
-        aria-hidden>
-        <rect x="3" y="5" width="18" height="16" rx="3" />
-        <path d="M16 3v4M8 3v4M3 10h18" />
-        <rect x="7" y="14" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
-        <rect x="11" y="14" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
-        <rect x="15" y="14" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
-        <rect x="7" y="17.5" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
-        <rect x="11" y="17.5" width="2" height="2" rx="0.5" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-  },
-  {
-    to: '/window',
-    label: 'Окна',
-    icon: <IconWindow size={22} />,
-  },
-  {
-    to: '/career',
-    label: 'Мероприятия',
-    icon: <IconEvents size={22} />,
-  },
-  {
-    to: '/places',
-    label: 'Места',
-    icon: <IconPlaces size={22} />,
-  },
-  {
-    to: '/profile',
-    label: 'Профиль',
-    icon: <IconProfile size={22} />,
-  },
+  { to: '/schedule', label: 'Расписание', icon: <IconCalendar size={22} /> },
+  { to: '/window',   label: 'Окна',        icon: <IconWindow size={22} /> },
+  { to: '/career',   label: 'Мероприятия', icon: <IconEvents size={22} /> },
+  { to: '/places',   label: 'Места',       icon: <IconPlaces size={22} /> },
+  { to: '/profile',  label: 'Профиль',     icon: <IconProfile size={22} /> },
 ]
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -65,6 +34,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="layout">
+      {/* ── Desktop sidebar ─────────────────────────────────────────── */}
       <aside className="sidebar">
         <div className="sidebar-logo">
           <div className="logo-mark" aria-hidden>
@@ -103,7 +73,34 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
 
+      {/* ── Mobile top bar ──────────────────────────────────────────── */}
+      <header className="mobile-header">
+        <div className="mobile-header-logo">
+          <div className="logo-mark" aria-hidden>
+            <LetiEmblem size={20} color="#1d2b6b" />
+          </div>
+          <span className="logo-title">ЛЭТИ</span>
+        </div>
+        <button className="mobile-logout-btn" onClick={handleLogout} aria-label="Выйти">
+          <IconLogout size={20} />
+        </button>
+      </header>
+
       <main className="main-content">{children}</main>
+
+      {/* ── Mobile bottom nav ───────────────────────────────────────── */}
+      <nav className="mobile-nav" aria-label="Навигация">
+        {NAV.map(({ to, icon, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            className={({ isActive }) => 'mobile-nav-item' + (isActive ? ' active' : '')}
+          >
+            <span className="mobile-nav-icon">{icon}</span>
+            <span className="mobile-nav-label">{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   )
 }

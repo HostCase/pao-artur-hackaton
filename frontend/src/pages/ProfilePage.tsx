@@ -2,6 +2,7 @@ import { useState, useEffect, FormEvent } from 'react'
 import { getMe, updateMe, getHomeRoute } from '../api'
 import type { HomeRouteOut, UserProfile } from '../api/types'
 import Spinner from '../components/Spinner'
+import { IconHome, IconMapRoute, IconGraduation, IconGroup } from '../components/AppIcons'
 
 const DORMS = [
   { label: 'Общ. №1/2/3 — 1-й Муринский пр., 1',   address: '1-й Муринский проспект, 1, Санкт-Петербург' },
@@ -56,9 +57,7 @@ export default function ProfilePage() {
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault()
-    setSaving(true)
-    setError('')
-    setSuccess('')
+    setSaving(true); setError(''); setSuccess('')
     try {
       const updated = await updateMe({
         full_name: form.full_name || undefined,
@@ -67,9 +66,8 @@ export default function ProfilePage() {
         leave_buffer_minutes: form.leave_buffer_minutes,
       })
       setProfile(updated)
-      setSuccess('Профиль обновлён ✓')
-      setHomeRoute(null)
-      setHomeRouteError('')
+      setSuccess('Профиль обновлён')
+      setHomeRoute(null); setHomeRouteError('')
       if (form.home_address) {
         getHomeRoute()
           .then((r) => { setHomeRoute(r); setHomeRouteError('') })
@@ -93,7 +91,7 @@ export default function ProfilePage() {
       {profile && (
         <div className="profile-hero">
           <div className="profile-avatar" aria-hidden>
-            {(profile.full_name?.trim()?.[0] ?? profile.email[0] ?? '🎓').toUpperCase()}
+            {(profile.full_name?.trim()?.[0] ?? profile.email[0] ?? '?').toUpperCase()}
           </div>
           <div>
             <div className="profile-email">{profile.full_name || profile.email}</div>
@@ -101,10 +99,14 @@ export default function ProfilePage() {
               <div className="profile-speciality">{profile.email}</div>
             )}
             {profile.speciality && (
-              <div className="profile-speciality">🎓 {profile.speciality}</div>
+              <div className="profile-speciality">
+                <IconGraduation size={14} /> {profile.speciality}
+              </div>
             )}
             {profile.etu_group && (
-              <div className="profile-speciality">📚 Группа {profile.etu_group}</div>
+              <div className="profile-speciality">
+                <IconGroup size={14} /> Группа {profile.etu_group}
+              </div>
             )}
           </div>
         </div>
@@ -150,9 +152,7 @@ export default function ProfilePage() {
             <select
               className="dorm-select"
               value={DORMS.find((d) => d.address === form.home_address)?.address ?? ''}
-              onChange={(e) => {
-                setForm((f) => ({ ...f, home_address: e.target.value }))
-              }}
+              onChange={(e) => setForm((f) => ({ ...f, home_address: e.target.value }))}
             >
               <option value="">— выбрать общежитие —</option>
               {DORMS.map((d) => (
@@ -161,20 +161,16 @@ export default function ProfilePage() {
             </select>
           </div>
         </div>
+
         <div className="field">
           <label>
             Запас времени перед выходом
             <span className="field-hint">{form.leave_buffer_minutes} мин</span>
           </label>
           <input
-            type="range"
-            min={0}
-            max={60}
-            step={5}
+            type="range" min={0} max={60} step={5}
             value={form.leave_buffer_minutes}
-            onChange={(e) =>
-              setForm((f) => ({ ...f, leave_buffer_minutes: Number(e.target.value) }))
-            }
+            onChange={(e) => setForm((f) => ({ ...f, leave_buffer_minutes: Number(e.target.value) }))}
           />
         </div>
 
@@ -187,15 +183,13 @@ export default function ProfilePage() {
       </form>
 
       {homeRouteError && (
-        <div className="alert alert-error" style={{ marginTop: 16 }}>
-          {homeRouteError}
-        </div>
+        <div className="alert alert-error" style={{ marginTop: 16 }}>{homeRouteError}</div>
       )}
 
       {homeRoute && (
         <div className="home-route-card" style={{ marginTop: 16 }}>
           <div className="home-route-header">
-            <span className="home-route-icon">🏠</span>
+            <span className="home-route-icon"><IconHome size={22} /></span>
             <div>
               <div className="home-route-title">Дорога домой от ЛЭТИ</div>
               <div className="home-route-meta">{homeRoute.from_address}</div>
@@ -204,21 +198,13 @@ export default function ProfilePage() {
               <div className="home-route-time">
                 <span className="home-route-min">~{homeRoute.travel_minutes} мин</span>
                 {homeRoute.distance_m && (
-                  <span className="home-route-km">
-                    {(homeRoute.distance_m / 1000).toFixed(1)} км
-                  </span>
+                  <span className="home-route-km">{(homeRoute.distance_m / 1000).toFixed(1)} км</span>
                 )}
               </div>
             )}
           </div>
-          <a
-            href={homeRoute.maps_url}
-            target="_blank"
-            rel="noreferrer"
-            className="btn btn-ghost btn-sm"
-            style={{ marginTop: 10 }}
-          >
-            🗺 Открыть маршрут
+          <a href={homeRoute.maps_url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm" style={{ marginTop: 10 }}>
+            <IconMapRoute size={15} /> Открыть маршрут
           </a>
         </div>
       )}
