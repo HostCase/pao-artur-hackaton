@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Building, Lesson, ScheduleSnapshot, User
-from app.schemas.schedule import DayBanner, DayScheduleOut, HomeRouteOut, LessonOut, PublicDayScheduleOut, PublicLessonOut, TransitionInfo, WeekScheduleOut
+from app.schemas.schedule import DayBanner, DayScheduleOut, HomeRouteOut, LessonOut, PublicDayScheduleOut, PublicLessonOut, ToUniRouteOut, TransitionInfo, WeekScheduleOut
 from app.services.etu import ETUClient, RawLesson
 from app.services.notifications import NotificationService, PushPayload
 from app.services.yandex import GeoPoint, YandexClient
@@ -311,20 +311,10 @@ async def build_home_route(
         except Exception:
             pass  # Если расписание недоступно — едем от главного корпуса
 
-    # Ссылка на карты — работает всегда (даже без координат дома)
-    if home:
-        maps_url = (
-            f"https://yandex.ru/maps/?rtext={origin.lat},{origin.lon}"
-            f"~{home.lat},{home.lon}&rtt=mt"
-        )
-    else:
-        maps_url = (
-            f"https://yandex.ru/maps/?rtext={origin.lat},{origin.lon}"
-            f"~{user.home_address}&rtt=mt"
-        )
-
     if home is None:
         return None
+
+    maps_url = _yandex_route_url(origin, home)
 
     route = await yandex.route(origin, home, mode="transit")
     travel_min = max(1, math.ceil(route.duration_sec / 60)) if route else None
@@ -337,6 +327,71 @@ async def build_home_route(
         is_estimate=is_estimate,
         from_address=from_address,
         maps_url=maps_url,
+    )
+
+
+async def build_to_uni_route(
+    db: Session,
+    user: User,
+    day: date,
+    yandex: Optional[YandexClient] = None,
+) -> Optional[ToUniRouteOut]:
+    """Маршрут от домашнего адреса до корпуса первой пары."""
+    if not user.home_address:
+        return None
+
+    yandex = yandex or YandexClient()
+
+    home: Optional[GeoPoint] = None
+    if user.home_lat is not None and user.home_lon is not None:
+        home = GeoPoint(user.home_lat, user.home_lon)
+    if home is None:
+        home = _lookup_known_address(user.home_address)
+    if home is None:
+        from app.services import petersburg_geo
+        home = await petersburg_geo.geocode(user.home_address)
+
+    if home is None:
+        return None
+
+    # Определяем куда едем: первый корпус дня или главный ЛЭТИ
+    destination = _LETI_MAIN
+    to_address = _LETI_MAIN_ADDRESS
+    first_lesson_at: Optional[datetime] = None
+    if user.etu_group:
+        try:
+            raw_lessons = await ETUClient().fetch_day_schedule(user.etu_group, day)
+            active = [l for l in raw_lessons if not l.is_cancelled]
+            if active:
+                first = active[0]
+                first_lesson_at = first.starts_at
+                if first.building_code:
+                    building = _building(db, first.building_code)
+                    if building:
+                        destination = GeoPoint(building.lat, building.lon)
+                        to_address = building.address
+        except Exception:
+            pass
+
+    maps_url = _yandex_route_url(home, destination)
+
+    route = await yandex.route(home, destination, mode="transit")
+    travel_min = max(1, math.ceil(route.duration_sec / 60)) if route else None
+    distance_m = route.distance_m if route else None
+    is_estimate = route.is_estimate if route else False
+
+    leave_at: Optional[datetime] = None
+    if travel_min is not None and first_lesson_at is not None:
+        leave_at = first_lesson_at - timedelta(minutes=travel_min + user.leave_buffer_minutes)
+
+    return ToUniRouteOut(
+        travel_minutes=travel_min,
+        distance_m=distance_m,
+        is_estimate=is_estimate,
+        to_address=to_address,
+        maps_url=maps_url,
+        leave_at=leave_at,
+        first_lesson_at=first_lesson_at,
     )
 
 
@@ -373,5 +428,14 @@ async def _calc_leave_banner(
 
 def _building(db: Session, code: str) -> Optional[Building]:
     return db.scalar(select(Building).where(Building.code == code))
+
+
+def _yandex_route_url(
+    from_pt: GeoPoint,
+    to_pt: GeoPoint,
+    mode: str = "mt",
+) -> str:
+    rtext = f"{from_pt.lat:.6f},{from_pt.lon:.6f}~{to_pt.lat:.6f},{to_pt.lon:.6f}"
+    return f"https://yandex.ru/maps/?rtext={rtext}&rtt={mode}"
 
 

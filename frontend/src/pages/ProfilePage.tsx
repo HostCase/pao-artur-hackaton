@@ -91,10 +91,23 @@ export default function ProfilePage() {
       </div>
 
       {profile && (
-        <div className="profile-email">{profile.email}</div>
-      )}
-      {profile?.speciality && (
-        <div className="profile-speciality">🎓 {profile.speciality}</div>
+        <div className="profile-hero">
+          <div className="profile-avatar" aria-hidden>
+            {(profile.full_name?.trim()?.[0] ?? profile.email[0] ?? '🎓').toUpperCase()}
+          </div>
+          <div>
+            <div className="profile-email">{profile.full_name || profile.email}</div>
+            {profile.full_name && (
+              <div className="profile-speciality">{profile.email}</div>
+            )}
+            {profile.speciality && (
+              <div className="profile-speciality">🎓 {profile.speciality}</div>
+            )}
+            {profile.etu_group && (
+              <div className="profile-speciality">📚 Группа {profile.etu_group}</div>
+            )}
+          </div>
+        </div>
       )}
 
       <form onSubmit={handleSubmit} className="profile-form card">

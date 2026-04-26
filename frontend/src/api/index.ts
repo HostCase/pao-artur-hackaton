@@ -7,6 +7,7 @@ import type {
   ParticipationIn,
   ParticipationOut,
   PlaceOut,
+  ToUniRouteOut,
   TokenResponse,
   UserProfile,
   UserUpdate,
@@ -55,6 +56,9 @@ export const getScheduleWeek = (weekStart?: string): Promise<WeekScheduleOut> =>
 
 export const getHomeRoute = (date?: string): Promise<HomeRouteOut> =>
   api.get(`/api/schedule/home-route${date ? `?date=${date}` : ''}`)
+
+export const getToUniRoute = (date?: string): Promise<ToUniRouteOut> =>
+  api.get(`/api/schedule/to-uni-route${date ? `?date=${date}` : ''}`)
 
 export const refreshSchedule = (): Promise<void> =>
   api.post('/api/schedule/refresh')

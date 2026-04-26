@@ -108,6 +108,16 @@ export interface HomeRouteOut {
   maps_url: string
 }
 
+export interface ToUniRouteOut {
+  travel_minutes: number | null
+  distance_m: number | null
+  is_estimate: boolean
+  to_address: string
+  maps_url: string
+  leave_at: string | null
+  first_lesson_at: string | null
+}
+
 // ── Career ───────────────────────────────────────────────────────────────────
 export interface EventOut {
   id: number | null

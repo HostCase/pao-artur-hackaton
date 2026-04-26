@@ -25,48 +25,93 @@ export default function LoginPage() {
 
   return (
     <div className="auth-page">
-      <div className="auth-card">
-        <div className="auth-logo">🎓</div>
-        <h1 className="auth-title">ЕТУ Помощник</h1>
-        <p className="auth-subtitle">Войдите в свой аккаунт</p>
-
-        <form onSubmit={handleSubmit} className="auth-form">
-          <div className="field">
-            <label htmlFor="email">Email</label>
-            <input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
-              required
-              autoFocus
-            />
+      <aside className="auth-aside">
+        <div className="auth-brand">
+          <div className="logo-mark">Э</div>
+          <div className="auth-brand-text">
+            <b>ЛЭТИ</b>
+            <span>Помощник студента</span>
           </div>
-          <div className="field">
-            <label htmlFor="password">Пароль</label>
-            <input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••"
-              required
-            />
+        </div>
+
+        <div className="auth-hero">
+          <h2>Учёба <em>без хаоса</em>.<br />Расписание под рукой.</h2>
+          <p>
+            Расписание, окна между парами, мероприятия и места рядом —
+            всё, что нужно студенту СПбГЭТУ «ЛЭТИ», в одном уютном интерфейсе.
+          </p>
+
+          <div className="auth-features">
+            <div className="auth-feature">
+              <div className="ico">📅</div>
+              <b>Расписание</b>
+              <span>Свежие данные с серверов ЛЭТИ</span>
+            </div>
+            <div className="auth-feature">
+              <div className="ico">⏳</div>
+              <b>Окна</b>
+              <span>Куда сходить за 2+ часа</span>
+            </div>
+            <div className="auth-feature">
+              <div className="ico">🎯</div>
+              <b>Карьера</b>
+              <span>IT-события и стажировки</span>
+            </div>
+            <div className="auth-feature">
+              <div className="ico">📍</div>
+              <b>Места</b>
+              <span>Кафе и коворкинги рядом</span>
+            </div>
           </div>
+        </div>
 
-          {error && <div className="alert alert-error">{error}</div>}
+        <div className="auth-foot">© СПбГЭТУ «ЛЭТИ» · студенческий проект</div>
+      </aside>
 
-          <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
-            {loading ? 'Входим...' : 'Войти'}
-          </button>
-        </form>
+      <section className="auth-main">
+        <div className="auth-card">
+          <div className="auth-logo">🎓</div>
+          <h1 className="auth-title">С возвращением!</h1>
+          <p className="auth-subtitle">Войди, чтобы открыть своё расписание</p>
 
-        <p className="auth-footer">
-          Нет аккаунта?{' '}
-          <Link to="/register">Зарегистрироваться</Link>
-        </p>
-      </div>
+          <form onSubmit={handleSubmit} className="auth-form">
+            <div className="field">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@etu.ru"
+                required
+                autoFocus
+              />
+            </div>
+            <div className="field">
+              <label htmlFor="password">Пароль</label>
+              <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••"
+                required
+              />
+            </div>
+
+            {error && <div className="alert alert-error">{error}</div>}
+
+            <button type="submit" className="btn btn-primary btn-full" disabled={loading}>
+              {loading ? 'Входим...' : 'Войти →'}
+            </button>
+          </form>
+
+          <p className="auth-footer">
+            Нет аккаунта?{' '}
+            <Link to="/register">Зарегистрироваться</Link>
+          </p>
+        </div>
+      </section>
     </div>
   )
 }

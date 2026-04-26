@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
-import { getScheduleDay, getScheduleWeek, getHomeRoute, refreshSchedule } from '../api'
-import type { DayScheduleOut, HomeRouteOut, WeekScheduleOut } from '../api/types'
+import { getScheduleDay, getScheduleWeek, getHomeRoute, getToUniRoute, refreshSchedule } from '../api'
+import type { DayScheduleOut, HomeRouteOut, ToUniRouteOut, WeekScheduleOut } from '../api/types'
 import Spinner from '../components/Spinner'
 
 type View = 'day' | 'week'
@@ -59,7 +59,11 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
                     {lesson.subject}
                   </div>
                   <div className="lesson-meta">
-                    {lesson.kind && <span className="badge badge-kind">{kindLabel(lesson.kind)}</span>}
+                    {lesson.kind && (
+                      <span className={`badge badge-kind kind-${lesson.kind}`}>
+                        {kindLabel(lesson.kind)}
+                      </span>
+                    )}
                     {lesson.teacher && <span className="lesson-teacher">{lesson.teacher}</span>}
                     {lesson.room && (
                       <span className="lesson-room">
@@ -79,6 +83,74 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
           )
         })}
       </div>
+    </div>
+  )
+}
+
+function ToUniRouteCard({ date }: { date: string }) {
+  const [route, setRoute] = useState<ToUniRouteOut | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setRoute(null)
+    setError('')
+    setLoading(true)
+    getToUniRoute(date)
+      .then(setRoute)
+      .catch((e: unknown) => {
+        const msg = e instanceof Error ? e.message : String(e)
+        if (!msg.includes('400')) setError(msg)
+      })
+      .finally(() => setLoading(false))
+  }, [date])
+
+  if (loading) return <div className="home-route-card"><Spinner /></div>
+  if (error) return null
+  if (!route) return null
+
+  const km = route.distance_m != null ? (route.distance_m / 1000).toFixed(1) : null
+
+  return (
+    <div className="home-route-card">
+      <div className="home-route-header">
+        <span className="home-route-icon">🎓</span>
+        <div>
+          <div className="home-route-title">Дорога в вуз</div>
+          <div className="home-route-meta">до {route.to_address}</div>
+        </div>
+        {route.travel_minutes != null && (
+          <div className="home-route-time">
+            <span className="home-route-min">~{route.travel_minutes} мин</span>
+            {km && <span className="home-route-km">{km} км</span>}
+          </div>
+        )}
+      </div>
+      {route.leave_at && (
+        <div className="home-route-meta" style={{ marginTop: 6 }}>
+          Выходи в{' '}
+          <strong>
+            {new Date(route.leave_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+          </strong>
+          {route.first_lesson_at && (
+            <> — первая пара в{' '}
+              <strong>
+                {new Date(route.first_lesson_at).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })}
+              </strong>
+            </>
+          )}
+          {route.is_estimate && <span className="badge badge-kind" style={{ marginLeft: 6 }}>≈</span>}
+        </div>
+      )}
+      <a
+        href={route.maps_url}
+        target="_blank"
+        rel="noreferrer"
+        className="btn btn-ghost btn-sm"
+        style={{ marginTop: 10 }}
+      >
+        🗺 Открыть маршрут
+      </a>
     </div>
   )
 }
@@ -225,6 +297,7 @@ export default function SchedulePage() {
       {!loading && !error && view === 'day' && dayData && (
         <>
           <p className="date-label">{fmtDate(date)}</p>
+          <ToUniRouteCard date={date} />
           <DayView schedule={dayData} />
           <HomeRouteCard date={date} />
         </>

@@ -52,6 +52,16 @@ class HomeRouteOut(BaseModel):
     maps_url: str
 
 
+class ToUniRouteOut(BaseModel):
+    travel_minutes: Optional[int] = None
+    distance_m: Optional[int] = None
+    is_estimate: bool = False
+    to_address: str
+    maps_url: str
+    leave_at: Optional[datetime] = None
+    first_lesson_at: Optional[datetime] = None
+
+
 class PublicLessonOut(BaseModel):
     subject: str
     kind: Optional[str]

@@ -109,7 +109,11 @@ export default function PlacesPage() {
           />
         </div>
         <div className="places-btns">
-          <button type="button" className="btn btn-ghost" onClick={useCurrentLocation}>
+          <button
+            type="button"
+            className={`btn btn-ghost ${locationLabel === '📌 Моя геопозиция' ? 'btn-ghost-active' : ''}`}
+            onClick={useCurrentLocation}
+          >
             📌 Моя геопозиция
           </button>
           {PRESETS.map((p) => (
