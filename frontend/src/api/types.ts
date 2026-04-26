@@ -24,6 +24,11 @@ export interface UserUpdate {
   leave_buffer_minutes?: number
 }
 
+export interface GroupCheckResponse {
+  group: string
+  exists: boolean | null
+}
+
 // ── Schedule ─────────────────────────────────────────────────────────────────
 export interface LessonOut {
   id: number
@@ -48,6 +53,9 @@ export interface DayBanner {
   leave_at: string | null
   travel_minutes: number | null
   text: string
+  arrive_home_at: string | null
+  home_travel_minutes: number | null
+  home_text: string | null
 }
 
 export interface DayScheduleOut {

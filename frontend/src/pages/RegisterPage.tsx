@@ -1,9 +1,11 @@
 import { useState, FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { register } from '../api'
+import { checkGroup, register } from '../api'
 import LetiLogo from '../components/LetiLogo'
 import LetiEmblem from '../components/LetiEmblem'
 import { IconBolt, IconShield, IconGift, IconRocket } from '../components/AppIcons'
+
+type GroupCheck = 'idle' | 'checking' | 'ok' | 'unknown' | 'invalid'
 
 const FEATURES = [
   {
@@ -38,10 +40,32 @@ export default function RegisterPage() {
   })
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [groupCheck, setGroupCheck] = useState<GroupCheck>('idle')
 
   function set(key: keyof typeof form) {
-    return (e: React.ChangeEvent<HTMLInputElement>) =>
+    return (e: React.ChangeEvent<HTMLInputElement>) => {
       setForm((f) => ({ ...f, [key]: e.target.value }))
+      if (key === 'etu_group') setGroupCheck('idle')
+    }
+  }
+
+  async function validateGroup(value: string): Promise<GroupCheck> {
+    const trimmed = value.trim()
+    if (!trimmed) return 'idle'
+    setGroupCheck('checking')
+    try {
+      const res = await checkGroup(trimmed)
+      if (res.exists === true) return 'ok'
+      if (res.exists === false) return 'invalid'
+      return 'unknown'
+    } catch {
+      return 'unknown'
+    }
+  }
+
+  async function handleGroupBlur() {
+    const next = await validateGroup(form.etu_group)
+    setGroupCheck(next)
   }
 
   async function handleSubmit(e: FormEvent) {
@@ -50,6 +74,14 @@ export default function RegisterPage() {
     if (form.password.length < 6) {
       setError('Пароль должен быть не короче 6 символов')
       return
+    }
+    if (form.etu_group.trim()) {
+      const next = await validateGroup(form.etu_group)
+      setGroupCheck(next)
+      if (next === 'invalid') {
+        setError(`Группа «${form.etu_group}» не найдена в расписании ЛЭТИ`)
+        return
+      }
     }
     setLoading(true)
     try {
@@ -143,8 +175,26 @@ export default function RegisterPage() {
                 type="text"
                 value={form.etu_group}
                 onChange={set('etu_group')}
+                onBlur={handleGroupBlur}
                 placeholder="3372"
+                aria-invalid={groupCheck === 'invalid'}
               />
+              {groupCheck === 'checking' && (
+                <span className="field-hint">Проверяем группу…</span>
+              )}
+              {groupCheck === 'ok' && (
+                <span className="field-hint field-hint-ok">Группа найдена</span>
+              )}
+              {groupCheck === 'invalid' && (
+                <span className="field-hint field-hint-error">
+                  Группа не найдена в расписании ЛЭТИ
+                </span>
+              )}
+              {groupCheck === 'unknown' && (
+                <span className="field-hint">
+                  Не удалось проверить — продолжайте, проверим при регистрации
+                </span>
+              )}
             </div>
 
             {error && <div className="alert alert-error">{error}</div>}

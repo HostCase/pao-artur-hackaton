@@ -395,34 +395,67 @@ async def build_to_uni_route(
     )
 
 
+async def _route_minutes(
+    yandex: YandexClient, frm: GeoPoint, to: GeoPoint
+) -> Optional[int]:
+    route = await yandex.route(frm, to, mode="transit")
+    if not route:
+        return None
+    return max(1, math.ceil(route.duration_sec / 60))
+
+
 async def _calc_leave_banner(
     db: Session, user: User, lessons: List[RawLesson], yandex: YandexClient
 ) -> Optional[DayBanner]:
     if not lessons:
         return None
     first = lessons[0]
+    fallback = DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
+
     if user.home_lat is None or user.home_lon is None:
-        return DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
-    if not first.building_code:
-        return DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
-    building = _building(db, first.building_code)
-    if not building:
-        return DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
+        return fallback
 
-    route = await yandex.route(
-        GeoPoint(user.home_lat, user.home_lon),
-        GeoPoint(building.lat, building.lon),
-        mode="transit",
-    )
-    if not route:
-        return DayBanner(text=f"Первая пара в {first.starts_at.strftime('%H:%M')}")
+    home = GeoPoint(user.home_lat, user.home_lon)
 
-    travel_min = max(1, math.ceil(route.duration_sec / 60))
-    leave_at = first.starts_at - timedelta(minutes=travel_min + user.leave_buffer_minutes)
+    leave_at: Optional[datetime] = None
+    travel_min: Optional[int] = None
+    text = fallback.text
+    if first.building_code:
+        first_building = _building(db, first.building_code)
+        if first_building:
+            travel_min = await _route_minutes(
+                yandex, home, GeoPoint(first_building.lat, first_building.lon)
+            )
+            if travel_min is not None:
+                leave_at = first.starts_at - timedelta(
+                    minutes=travel_min + user.leave_buffer_minutes
+                )
+                text = f"Выходи в {leave_at.strftime('%H:%M')} (~{travel_min} мин в пути)"
+
+    arrive_home_at: Optional[datetime] = None
+    home_travel_min: Optional[int] = None
+    home_text: Optional[str] = None
+    last = lessons[-1]
+    if last.building_code:
+        last_building = _building(db, last.building_code)
+        if last_building:
+            home_travel_min = await _route_minutes(
+                yandex, GeoPoint(last_building.lat, last_building.lon), home
+            )
+            if home_travel_min is not None:
+                arrive_home_at = last.ends_at + timedelta(minutes=home_travel_min)
+                home_text = (
+                    f"Будешь дома примерно в {arrive_home_at.strftime('%H:%M')} "
+                    f"(~{home_travel_min} мин в пути)"
+                )
+
     return DayBanner(
         leave_at=leave_at,
         travel_minutes=travel_min,
-        text=f"Выходи в {leave_at.strftime('%H:%M')} (~{travel_min} мин в пути)",
+        text=text,
+        arrive_home_at=arrive_home_at,
+        home_travel_minutes=home_travel_min,
+        home_text=home_text,
     )
 
 

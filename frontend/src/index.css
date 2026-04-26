@@ -666,6 +666,8 @@ button { -webkit-tap-highlight-color: transparent; }
   color: var(--brand-600);
   flex-shrink: 0;
 }
+.banner-lines { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; }
+.banner-home { font-size: 13px; font-weight: 500; color: var(--brand-600); opacity: .85; }
 
 /* ── Badges ─────────────────────────────────────────────────────────────── */
 .badge {
@@ -1110,6 +1112,8 @@ button { -webkit-tap-highlight-color: transparent; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .field label { font-size: 13px; font-weight: 600; color: var(--text); display: flex; align-items: baseline; gap: 6px; }
 .field-hint { color: var(--text-faint); font-weight: 400; font-size: 12px; }
+.field-hint-ok { color: #2da45c; }
+.field-hint-error { color: #c0392b; }
 
 .field input, .field select {
   padding: 11px 14px;

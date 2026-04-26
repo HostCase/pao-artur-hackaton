@@ -30,6 +30,9 @@ class DayBanner(BaseModel):
     leave_at: Optional[datetime] = None
     travel_minutes: Optional[int] = None
     text: str
+    arrive_home_at: Optional[datetime] = None
+    home_travel_minutes: Optional[int] = None
+    home_text: Optional[str] = None
 
 
 class DayScheduleOut(BaseModel):

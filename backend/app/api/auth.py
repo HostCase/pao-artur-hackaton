@@ -1,4 +1,4 @@
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -8,6 +8,7 @@ from app.core.career_logic import sync_user_trajectory
 from app.core.security import create_access_token, hash_password, verify_password
 from app.models import NotificationToken, User
 from app.schemas.user import (
+    GroupCheckResponse,
     NotificationTokenIn,
     TokenResponse,
     UserLogin,
@@ -15,8 +16,16 @@ from app.schemas.user import (
     UserRegister,
     UserUpdate,
 )
+from app.services.etu import ETUClient
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
+
+
+@router.get("/check-group", response_model=GroupCheckResponse)
+async def check_group(group: str = Query(..., min_length=1, max_length=64)):
+    """Проверяет, существует ли группа в актуальном расписании ETU."""
+    exists = await ETUClient().group_exists(group.strip())
+    return GroupCheckResponse(group=group, exists=exists)
 
 
 @router.post("/register", response_model=TokenResponse, status_code=201)
@@ -27,6 +36,13 @@ async def register(
 ):
     if db.scalar(select(User).where(User.email == payload.email)):
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="email already in use")
+    if payload.etu_group:
+        exists = await ETUClient().group_exists(payload.etu_group.strip())
+        if exists is False:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Группа «{payload.etu_group}» не найдена в расписании ЛЭТИ",
+            )
     user = User(
         email=payload.email,
         hashed_password=hash_password(payload.password),
@@ -76,7 +92,15 @@ async def update_me(
     if payload.full_name is not None:
         current.full_name = payload.full_name
     if payload.etu_group is not None:
-        current.etu_group = payload.etu_group
+        new_group = payload.etu_group.strip()
+        if new_group:
+            exists = await ETUClient().group_exists(new_group)
+            if exists is False:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Группа «{new_group}» не найдена в расписании ЛЭТИ",
+                )
+        current.etu_group = new_group or None
     if payload.home_address is not None:
         current.home_address = payload.home_address
         await _resolve_home_coords(current)

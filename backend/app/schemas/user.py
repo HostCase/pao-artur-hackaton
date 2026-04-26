@@ -47,3 +47,8 @@ class UserUpdate(BaseModel):
 class NotificationTokenIn(BaseModel):
     token: str
     platform: str = "fcm"
+
+
+class GroupCheckResponse(BaseModel):
+    group: str
+    exists: Optional[bool]  # None = не удалось проверить (ETU API недоступно)

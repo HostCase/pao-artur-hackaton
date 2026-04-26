@@ -24,6 +24,14 @@ const NAV: NavEntry[] = [
   { to: '/profile',  label: 'Профиль',     icon: <IconProfile size={22} /> },
 ]
 
+function LogoMark({ size }: { size: number }) {
+  return (
+    <div className="logo-mark" aria-hidden>
+      <LetiEmblem size={size} color="#1d2b6b" />
+    </div>
+  )
+}
+
 export default function Layout({ children }: { children: React.ReactNode }) {
   const navigate = useNavigate()
 
@@ -37,9 +45,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* ── Desktop sidebar ─────────────────────────────────────────── */}
       <aside className="sidebar">
         <div className="sidebar-logo">
-          <div className="logo-mark" aria-hidden>
-            <LetiEmblem size={26} color="#1d2b6b" />
-          </div>
+          <LogoMark size={26} />
           <div className="logo-text">
             <span className="logo-title">ЛЭТИ</span>
             <span className="logo-sub">Помощник</span>
@@ -76,9 +82,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* ── Mobile top bar ──────────────────────────────────────────── */}
       <header className="mobile-header">
         <div className="mobile-header-logo">
-          <div className="logo-mark" aria-hidden>
-            <LetiEmblem size={20} color="#1d2b6b" />
-          </div>
+          <LogoMark size={20} />
           <span className="logo-title">ЛЭТИ</span>
         </div>
         <button className="mobile-logout-btn" onClick={handleLogout} aria-label="Выйти">

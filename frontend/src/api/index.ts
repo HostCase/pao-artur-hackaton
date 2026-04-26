@@ -3,6 +3,7 @@ import type {
   CareerFeed,
   DayScheduleOut,
   EventOut,
+  GroupCheckResponse,
   HomeRouteOut,
   ParticipationIn,
   ParticipationOut,
@@ -43,6 +44,9 @@ export const getMe = (): Promise<UserProfile> => api.get('/api/auth/me')
 
 export const updateMe = (payload: UserUpdate): Promise<UserProfile> =>
   api.patch('/api/auth/me', payload)
+
+export const checkGroup = (group: string): Promise<GroupCheckResponse> =>
+  api.get(`/api/auth/check-group?group=${encodeURIComponent(group)}`)
 
 // ── Schedule ─────────────────────────────────────────────────────────────────
 export const getScheduleToday = (): Promise<DayScheduleOut> =>

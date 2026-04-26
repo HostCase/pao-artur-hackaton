@@ -36,7 +36,12 @@ function DayView({ schedule }: { schedule: DayScheduleOut }) {
       {schedule.banner && (
         <div className="banner">
           <span className="banner-icon"><IconHome size={18} /></span>
-          <span>{schedule.banner.text}</span>
+          <div className="banner-lines">
+            <span>{schedule.banner.text}</span>
+            {schedule.banner.home_text && (
+              <span className="banner-home">{schedule.banner.home_text}</span>
+            )}
+          </div>
         </div>
       )}
       <div className="lessons-list">

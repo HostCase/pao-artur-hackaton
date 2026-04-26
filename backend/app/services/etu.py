@@ -120,6 +120,19 @@ class ETUClient:
         """Устаревший метод — сохранён для совместимости с refresh_group_schedule."""
         return []
 
+    async def group_exists(self, group_number: str) -> Optional[bool]:
+        """True/False если ETU API доступно; None если не удалось проверить."""
+        current = await self._get_current()
+        if not current:
+            return None
+        semester_id = (current.get("semester") or {}).get("id")
+        if not semester_id:
+            return None
+        data = await self._fetch_publicated(semester_id)
+        if data is None:
+            return None
+        return any(g.get("number") == group_number for g in data)
+
     async def fetch_trajectory(self, etu_student_id: str) -> Optional[TrajectoryProfile]:
         url = f"{self.trajectories_url}/students/{etu_student_id}"
         try:
