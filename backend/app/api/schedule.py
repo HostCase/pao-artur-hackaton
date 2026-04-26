@@ -11,7 +11,7 @@ from app.core.schedule_logic import (
     refresh_group_schedule,
 )
 from app.models import User
-from app.schemas.schedule import DayScheduleOut, WeekScheduleOut
+from app.schemas.schedule import DayScheduleOut, PublicDayScheduleOut, WeekScheduleOut
 from app.services.notifications import NotificationService
 
 router = APIRouter(prefix="/api/schedule", tags=["schedule"])
@@ -52,7 +52,7 @@ async def week(
     return await build_week_schedule(db, current, week_start)
 
 
-@router.get("/by-group", response_model=DayScheduleOut)
+@router.get("/by-group", response_model=PublicDayScheduleOut)
 async def by_group(
     group: str = Query(..., description="Номер группы ЛЭТИ, например 1234"),
     target: date | None = Query(default=None, alias="date"),

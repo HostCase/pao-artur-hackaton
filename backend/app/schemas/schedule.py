@@ -42,3 +42,22 @@ class DayScheduleOut(BaseModel):
 class WeekScheduleOut(BaseModel):
     week_start: date
     days: List[DayScheduleOut]
+
+
+class PublicLessonOut(BaseModel):
+    subject: str
+    kind: Optional[str]
+    teacher: Optional[str]
+    starts_at: datetime
+    ends_at: datetime
+    room: Optional[str]
+    building_code: Optional[str]
+    building_lat: Optional[float]
+    building_lon: Optional[float]
+    is_distant: bool
+    is_online: bool
+
+
+class PublicDayScheduleOut(BaseModel):
+    date: date
+    lessons: List[PublicLessonOut]

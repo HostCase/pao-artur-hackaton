@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.models import Building, Lesson, ScheduleSnapshot, User
-from app.schemas.schedule import DayBanner, DayScheduleOut, LessonOut, TransitionInfo, WeekScheduleOut
+from app.schemas.schedule import DayBanner, DayScheduleOut, LessonOut, PublicDayScheduleOut, PublicLessonOut, TransitionInfo, WeekScheduleOut
 from app.services.etu import ETUClient, RawLesson
 from app.services.notifications import NotificationService, PushPayload
 from app.services.yandex import GeoPoint, YandexClient
@@ -139,24 +139,28 @@ def _notify_changes(
         notifier.send_to_tokens(tokens, payload)
 
 
-async def get_or_refresh_group(db: Session, group: str) -> None:
-    interval = timedelta(minutes=settings.schedule_refresh_interval_min)
-    latest = db.scalar(
-        select(ScheduleSnapshot)
-        .where(ScheduleSnapshot.etu_group == group)
-        .order_by(ScheduleSnapshot.fetched_at.desc())
-    )
-    if latest is None or datetime.utcnow() - latest.fetched_at > interval:
-        await refresh_group_schedule(db, group)
+async def build_day_schedule_for_group(db: Session, group: str, day: date) -> PublicDayScheduleOut:
+    client = ETUClient()
+    raw_lessons = await client.fetch_day_schedule(group, day)
 
+    items: List[PublicLessonOut] = []
+    for raw in raw_lessons:
+        building = _building(db, raw.building_code) if raw.building_code else None
+        items.append(PublicLessonOut(
+            subject=raw.subject,
+            kind=raw.kind,
+            teacher=raw.teacher,
+            starts_at=raw.starts_at,
+            ends_at=raw.ends_at,
+            room=raw.room,
+            building_code=raw.building_code,
+            building_lat=building.lat if building else None,
+            building_lon=building.lon if building else None,
+            is_distant=raw.is_distant,
+            is_online=raw.is_online,
+        ))
 
-async def build_day_schedule_for_group(db: Session, group: str, day: date) -> DayScheduleOut:
-    await get_or_refresh_group(db, group)
-    lessons = lessons_for_day(db, group, day)
-    return DayScheduleOut(
-        date=day,
-        lessons=[LessonOut.model_validate(l) for l in lessons],
-    )
+    return PublicDayScheduleOut(date=day, lessons=items)
 
 
 def lessons_for_day(db: Session, group: str, day: date) -> List[Lesson]:
