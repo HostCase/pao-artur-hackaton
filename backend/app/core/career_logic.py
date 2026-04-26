@@ -268,6 +268,17 @@ def attach_user_state(
     return out
 
 
+def my_events(db: Session, user: User) -> List[EventOut]:
+    parts = db.scalars(
+        select(EventParticipation).where(EventParticipation.user_id == user.id)
+    ).all()
+    if not parts:
+        return []
+    event_ids = [p.event_id for p in parts]
+    events = db.scalars(select(CareerEvent).where(CareerEvent.id.in_(event_ids))).all()
+    return attach_user_state(db, user, list(events))
+
+
 def upsert_participation(
     db: Session,
     user: User,

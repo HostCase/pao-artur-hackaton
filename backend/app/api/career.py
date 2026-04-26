@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, get_db
 from app.core.career_logic import (
     attach_user_state,
+    my_events,
     refresh_events,
     relevant_events_for_user,
     upsert_participation,
@@ -57,6 +58,15 @@ async def feed(
             db, current, only_upcoming=only_upcoming, limit=limit, category=category
         )
     items = attach_user_state(db, current, [e for e, _ in scored])
+    return CareerFeed(items=items, total=len(items))
+
+
+@router.get("/my", response_model=CareerFeed)
+async def my_events_endpoint(
+    db: Session = Depends(get_db),
+    current: User = Depends(get_current_user),
+):
+    items = my_events(db, current)
     return CareerFeed(items=items, total=len(items))
 
 
